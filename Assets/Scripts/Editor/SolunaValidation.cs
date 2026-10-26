@@ -76,7 +76,8 @@ namespace Soluna.Editor
             }
             Check(SolunaAndroidManifest.AppId=="ca-app-pub-8011674951494696~5628616561","Wrong AdMob app ID.");
             Check(SolunaDaily.Index(SolunaDaily.Epoch)==1&&SolunaDaily.Index(SolunaDaily.Epoch.AddDays(SolunaDaily.PoolSize))==1,"Daily rotation invalid.");
-            Check(!SolunaShare.Text(10).Contains("500"),"Sharing claims unfinished campaign.");
+            Check(!SolunaShare.Text(levels.Length).Contains("500"),"Sharing claims unfinished campaign.");
+            Check(SolunaShare.Text(60).Contains("Level 60"),"Old final level still claims campaign completion.");
             Directory.CreateDirectory("Docs");
             File.WriteAllText("Docs/unity-validation.txt","PASS: "+assertions+" assertions. "+levels.Length+" unique puzzles, direct-rule solve walkthroughs, immutable givens, cycle/Undo/Clear, atomic drag, revision-safe saves, row/column quotas, triples, links, ad thresholds/gap, daily rotation, and share copy.\n");
             Debug.Log("SOLUNA VALIDATION PASSED: "+assertions+" assertions.");
@@ -92,15 +93,17 @@ namespace Soluna.Editor
             var keys=new List<string>{SolunaGame.SavePrefix+"Selected",SolunaHintWallet.Key};
             for(int id=1;id<=count;id++)keys.AddRange(new[]{SolunaGame.SavePrefix+"Complete."+id,SolunaGame.SavePrefix+"Board."+id,SolunaMastery.Prefix+"Stars."+id,SolunaMastery.Prefix+"Hints."+id,SolunaLevelTime.Key(id)+".Elapsed",SolunaLevelTime.Key(id)+".Best"});
             var snapshots=keys.ToDictionary(k=>k,k=>EditorJsonUtility.ToJson(new Pref{exists=PlayerPrefs.HasKey(k),text=PlayerPrefs.GetString(k,""),number=PlayerPrefs.GetInt(k,0),real=PlayerPrefs.GetFloat(k,0)}));
-            var rendered=new HashSet<int>{1,10,11,15,20,21,25,30,31,35,40,41,45,50,51,55,60};
+            var rendered=new HashSet<int>{1,10,11,15,20,21,25,30,31,35,40,41,45,50,51,55,60,61,65,70,71,75,80,81,85,90,91,95,100,101,105,110};
             try
             {
                 typeof(SolunaGame).GetProperty("SelectedDailyDate").SetValue(null,null);
                 PlayerPrefs.SetInt(SolunaGame.SavePrefix+"Complete.10",0);Check(!SolunaGame.Unlocked(11),"Level 11 unlocked before level 10.");
                 PlayerPrefs.SetInt(SolunaGame.SavePrefix+"Complete.10",1);Check(SolunaGame.Unlocked(11),"Existing level-10 win did not unlock level 11.");
+                PlayerPrefs.SetInt(SolunaGame.SavePrefix+"Complete.60",0);Check(!SolunaGame.Unlocked(61),"Level 61 unlocked before level 60.");
+                PlayerPrefs.SetInt(SolunaGame.SavePrefix+"Complete.60",1);Check(SolunaGame.Unlocked(61),"Existing level-60 win did not unlock level 61.");
                 for(int id=1;id<=count;id++)PlayerPrefs.SetInt(SolunaGame.SavePrefix+"Complete."+id,1);
                 Check(!SolunaGame.Unlocked(count+1),"Unimplemented level unlocked.");
-                PlayerPrefs.SetInt(SolunaHintWallet.Key,100);
+                PlayerPrefs.SetInt(SolunaHintWallet.Key,count+10);
                 for(int id=1;id<=count;id++)
                 {
                     PlayerPrefs.SetInt(SolunaGame.SavePrefix+"Complete."+id,0);

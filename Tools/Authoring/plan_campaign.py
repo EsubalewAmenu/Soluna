@@ -282,7 +282,7 @@ def build():
         '| Levels | Chapter | Grid | Target difficulty | Design purpose |','|---|---|---|---|---|',
         '| 1–10 | Opening lessons | 4×4 → 6×6 | Guided easy → easy–medium | Implemented; balance, pairs, gaps, links, crossing deductions. |']
     for i,(name,focus,size,tier,landmark,goal) in enumerate(CHAPTERS):lines.append(f'| {11+i*10}–{20+i*10} | {name} | {size}×{size} | {tier} | {goal} |')
-    lines+=['','## Level table','','Givens and link counts are exact for implemented rows and flexible targets for future rows. “Proof / implementation gate” is an acceptance requirement, not a claim that a planned board already exists. Detailed grids and steps are in [OpeningLevels.md](OpeningLevels.md) and [Levels11-60.md](Levels11-60.md).','',
+    lines+=['','## Level table','','Givens and link counts are exact for implemented rows and flexible targets for future rows. “Proof / implementation gate” is an acceptance requirement, not a claim that a planned board already exists. Detailed grids and steps are in [OpeningLevels.md](OpeningLevels.md) , [Levels11-60.md](Levels11-60.md), and [Levels61-110.md](Levels61-110.md).','',
         '| ID | Level idea | Grid | Target difficulty | Focus | Puzzle brief | Spatial premise | Givens | Links | Proof / implementation gate | Status |',
         '|---:|---|---|---|---|---|---|---|---|---|---|']
     for r in rows:lines.append('| '+' | '.join(str(r[k]).replace('|','/') for k in ['id','title','size','difficulty','focus','idea','layout','givens','links','proof','status'])+' |')

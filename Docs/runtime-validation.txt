@@ -1,2 +1,2 @@
-PASS: 4800 checks against the actual C# puzzle engine and ad policy. All 60 unique puzzles solve by direct rules; givens, cycle, Undo, undoable Clear, atomic drag, revision-safe restore, conflicts, and answer-independent hints, production/test unit routing, hint credits and ad thresholds pass.
+PASS: 9038 checks against the actual C# puzzle engine and ad policy. All 110 unique puzzles solve by direct rules; givens, cycle, Undo, undoable Clear, atomic drag, revision-safe restore, conflicts, and answer-independent hints, production/test unit routing, hint credits and ad thresholds pass.
 For Unity-specific interaction results, see Docs/unity-validation.txt when present.
