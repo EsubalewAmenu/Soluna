@@ -1,0 +1,12 @@
+{
+  "name": "Tango",
+  "rootNamespace": "Tango",
+  "references": [
+    "UnityEngine.UI",
+    "Unity.InputSystem",
+    "Unity.Notifications.Android",
+    "Unity.Notifications.iOS"
+  ],
+  "includePlatforms": [],
+  "autoReferenced": true
+}

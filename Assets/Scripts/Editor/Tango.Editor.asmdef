@@ -1,0 +1,14 @@
+{
+  "name": "Tango.Editor",
+  "rootNamespace": "Tango.Editor",
+  "references": [
+    "Tango",
+    "UnityEngine.UI",
+    "Unity.InputSystem",
+    "Unity.Notifications"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "autoReferenced": true
+}

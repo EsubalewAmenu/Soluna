@@ -1,0 +1,56 @@
+{
+  "id": 4,
+  "size": 4,
+  "revision": 1,
+  "title": "Equal Partners",
+  "focus": "equals",
+  "introduction": "An = sign joins matching symbols. Use a fixed clue to carry its symbol across the link.",
+  "givens": [
+    0,
+    2,
+    0,
+    0,
+    1,
+    2,
+    0,
+    0,
+    1,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "solution": [
+    2,
+    2,
+    1,
+    1,
+    1,
+    2,
+    1,
+    2,
+    1,
+    1,
+    2,
+    2,
+    2,
+    1,
+    2,
+    1
+  ],
+  "links": [
+    {
+      "a": 8,
+      "b": 9,
+      "same": true
+    },
+    {
+      "a": 7,
+      "b": 11,
+      "same": true
+    }
+  ]
+}
