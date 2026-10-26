@@ -227,8 +227,8 @@ namespace Soluna
                     int before=Puzzle.Cells[index];Puzzle.Cycle(index);Changed();
                     if(Puzzle.Cells[index]!=0&&before!=Puzzle.Cells[index]&&!Puzzle.Solved)presentation.Place(symbols[index].rectTransform);
                 });
-                marks[i]=Label("",rect,18,new Vector2(cell*.8f,28),new Vector2(0,-cell*.34f),Ink);
-                var symbol=Box("Symbol",rect,new Vector2(cell*.7f,cell*.7f),new Vector2(0,cell*.03f));
+                marks[i]=Label("",rect,14,new Vector2(cell*.8f,18),new Vector2(0,-cell*.27f),Ink);
+                var symbol=Box("Symbol",rect,new Vector2(cell*.63f,cell*.63f),new Vector2(0,cell*.06f));
                 symbols[i]=symbol.gameObject.AddComponent<CelestialGraphic>();
                 if(Puzzle.IsGiven(i))marks[i].text="FIXED";
                 outlines[i]=rect.gameObject.AddComponent<Outline>();outlines[i].effectDistance=new Vector2(5,-5);outlines[i].effectColor=new Color(.80f,.12f,.23f);outlines[i].enabled=false;

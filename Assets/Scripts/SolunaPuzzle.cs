@@ -40,6 +40,7 @@ namespace Soluna
     public static class SolunaCampaign
     {
         public const int PlannedLevelCount=500;
+        public const int ReleasedLevelCount=60;
         private static SolunaLevel[] cached;
         public static SolunaLevel[] Levels
         {
@@ -47,7 +48,7 @@ namespace Soluna
             {
                 if(cached!=null)return cached;
                 var levels=Resources.LoadAll<TextAsset>("SolunaLevels").Select(a=>JsonUtility.FromJson<SolunaLevel>(a.text)).OrderBy(l=>l.id).ToArray();
-                if(levels.Length==0)throw new ArgumentException("Campaign has no puzzles.");
+                if(levels.Length!=ReleasedLevelCount)throw new ArgumentException("Campaign asset count does not match its release catalog.");
                 for(int i=0;i<levels.Length;i++){if(levels[i].id!=i+1)throw new ArgumentException("Campaign IDs must be consecutive.");levels[i].Validate();}
                 return cached=levels;
             }

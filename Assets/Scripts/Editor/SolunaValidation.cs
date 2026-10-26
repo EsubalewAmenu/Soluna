@@ -13,12 +13,12 @@ namespace Soluna.Editor
     {
         private static int assertions;
         private static void Check(bool value,string message){assertions++;if(!value)throw new Exception(message);}
-        [MenuItem("Tools/Soluna/Validate Opening Campaign")]
+        [MenuItem("Tools/Soluna/Validate Campaign")]
         public static void Run()
         {
             assertions=0;
             var levels=SolunaCampaign.Levels;
-            Check(levels.Length==10,"Expected only the ten new puzzles.");
+            Check(levels.Length==SolunaCampaign.ReleasedLevelCount,"Campaign is missing released puzzles.");
             Check(SolunaCampaign.PlannedLevelCount==500,"Campaign roadmap lost.");
             foreach(var level in levels)
             {
@@ -75,51 +75,86 @@ namespace Soluna.Editor
                 Check(config.ResolveUnit(placement,true,false).Contains("3940256099942544"),"iOS must retain test units until configured.");
             }
             Check(SolunaAndroidManifest.AppId=="ca-app-pub-8011674951494696~5628616561","Wrong AdMob app ID.");
-            Check(SolunaDaily.Index(SolunaDaily.Epoch)==1&&SolunaDaily.Index(SolunaDaily.Epoch.AddDays(10))==1,"Daily rotation invalid.");
+            Check(SolunaDaily.Index(SolunaDaily.Epoch)==1&&SolunaDaily.Index(SolunaDaily.Epoch.AddDays(SolunaDaily.PoolSize))==1,"Daily rotation invalid.");
             Check(!SolunaShare.Text(10).Contains("500"),"Sharing claims unfinished campaign.");
             Directory.CreateDirectory("Docs");
-            File.WriteAllText("Docs/unity-validation.txt","PASS: "+assertions+" assertions. Ten unique puzzles, direct-rule solve walkthroughs, immutable givens, cycle/Undo/Clear, atomic drag, revision-safe saves, row/column quotas, triples, links, ad thresholds/gap, daily rotation, and share copy.\n");
+            File.WriteAllText("Docs/unity-validation.txt","PASS: "+assertions+" assertions. "+levels.Length+" unique puzzles, direct-rule solve walkthroughs, immutable givens, cycle/Undo/Clear, atomic drag, revision-safe saves, row/column quotas, triples, links, ad thresholds/gap, daily rotation, and share copy.\n");
             Debug.Log("SOLUNA VALIDATION PASSED: "+assertions+" assertions.");
         }
-        [MenuItem("Tools/Soluna/Preview and Check Opening Screens")]
+        [MenuItem("Tools/Soluna/Preview and Check Campaign Screens")]
         public static void Preview()
         {
+            Check(!EditorApplication.isPlayingOrWillChangePlaymode,"Run campaign UI checks with Play mode stopped.");
             Run();
             Directory.CreateDirectory("Docs/Previews");
-            // Use the regular UI buttons, snapshotting every modified preference and restoring afterward.
+            int count=SolunaCampaign.Levels.Length;
+            int priorLevel=SolunaGame.SelectedLevel;DateTime? priorDaily=SolunaGame.SelectedDailyDate;
             var keys=new List<string>{SolunaGame.SavePrefix+"Selected",SolunaHintWallet.Key};
-            for(int id=1;id<=10;id++)keys.AddRange(new[]{SolunaGame.SavePrefix+"Complete."+id,SolunaGame.SavePrefix+"Board."+id,SolunaMastery.Prefix+"Stars."+id,SolunaMastery.Prefix+"Hints."+id,SolunaLevelTime.Key(id)+".Elapsed",SolunaLevelTime.Key(id)+".Best"});
+            for(int id=1;id<=count;id++)keys.AddRange(new[]{SolunaGame.SavePrefix+"Complete."+id,SolunaGame.SavePrefix+"Board."+id,SolunaMastery.Prefix+"Stars."+id,SolunaMastery.Prefix+"Hints."+id,SolunaLevelTime.Key(id)+".Elapsed",SolunaLevelTime.Key(id)+".Best"});
             var snapshots=keys.ToDictionary(k=>k,k=>EditorJsonUtility.ToJson(new Pref{exists=PlayerPrefs.HasKey(k),text=PlayerPrefs.GetString(k,""),number=PlayerPrefs.GetInt(k,0),real=PlayerPrefs.GetFloat(k,0)}));
+            var rendered=new HashSet<int>{1,10,11,15,20,21,25,30,31,35,40,41,45,50,51,55,60};
             try
             {
-                for(int id=1;id<=10;id++)PlayerPrefs.SetInt(SolunaGame.SavePrefix+"Complete."+id,1);
+                typeof(SolunaGame).GetProperty("SelectedDailyDate").SetValue(null,null);
+                PlayerPrefs.SetInt(SolunaGame.SavePrefix+"Complete.10",0);Check(!SolunaGame.Unlocked(11),"Level 11 unlocked before level 10.");
+                PlayerPrefs.SetInt(SolunaGame.SavePrefix+"Complete.10",1);Check(SolunaGame.Unlocked(11),"Existing level-10 win did not unlock level 11.");
+                for(int id=1;id<=count;id++)PlayerPrefs.SetInt(SolunaGame.SavePrefix+"Complete."+id,1);
+                Check(!SolunaGame.Unlocked(count+1),"Unimplemented level unlocked.");
                 PlayerPrefs.SetInt(SolunaHintWallet.Key,100);
-                foreach(int id in new[]{1,4,5,7,10})
+                for(int id=1;id<=count;id++)
                 {
+                    PlayerPrefs.SetInt(SolunaGame.SavePrefix+"Complete."+id,0);
+                    PlayerPrefs.DeleteKey(SolunaGame.SavePrefix+"Board."+id);
+                    PlayerPrefs.DeleteKey(SolunaMastery.Prefix+"Hints."+id);
                     typeof(SolunaGame).GetProperty("SelectedLevel").SetValue(null,id);
                     var obj=new GameObject("Soluna preview");var game=obj.AddComponent<SolunaGame>();
                     try
                     {
                         game.Build(true);
                         var buttons=obj.GetComponentsInChildren<Button>(true);
-                        Check(buttons.Any(b=>b.name=="Undo button")&&buttons.Any(b=>b.name=="Clear button")&&buttons.Any(b=>b.name=="Hint button"),"Core buttons missing.");
-                        buttons.First(b=>b.name=="Hint button").onClick.Invoke();
-                        Render(game,"Docs/Previews/level-"+id+".png");
+                        var undo=buttons.First(b=>b.name=="Undo button");var clear=buttons.First(b=>b.name=="Clear button");var hint=buttons.First(b=>b.name=="Hint button");
+                        int n=game.Puzzle.Level.size;
+                        Func<int,Button> cellButton=i=>buttons.First(b=>b.name=="R"+(i/n+1)+" C"+(i%n+1));
+                        int given=Array.FindIndex(game.Puzzle.Level.givens,v=>v!=0),blank=Array.FindIndex(game.Puzzle.Level.givens,v=>v==0);
+                        Check(!cellButton(given).interactable,"Given button is editable: "+id);
+                        cellButton(given).onClick.Invoke();Check(game.Puzzle.Cells.SequenceEqual(game.Puzzle.Level.givens),"Fixed clue click changed board.");
+                        cellButton(blank).onClick.Invoke();Check(game.Puzzle.Cells[blank]==1,"UI first tap failed.");
+                        var saved=JsonUtility.FromJson<SolunaBoardState>(PlayerPrefs.GetString(SolunaGame.SavePrefix+"Board."+id));
+                        var resumed=new SolunaPuzzle(game.Puzzle.Level);Check(resumed.Restore(saved)&&resumed.Cells.SequenceEqual(game.Puzzle.Cells),"UI saved board failed to resume: "+id);
+                        clear.onClick.Invoke();Check(game.Puzzle.Cells.SequenceEqual(game.Puzzle.Level.givens),"UI Clear failed.");
+                        undo.onClick.Invoke();Check(game.Puzzle.Cells[blank]==1,"UI Clear could not undo.");clear.onClick.Invoke();
+                        int credits=SolunaHintWallet.Credits;var before=(int[])game.Puzzle.Cells.Clone();
+                        hint.onClick.Invoke();int charged=SolunaHintWallet.Credits;
+                        Check(before.SequenceEqual(game.Puzzle.Cells),"UI hint placed a symbol automatically.");
+                        Check(charged==credits-(id>=SolunaAdPolicy.FirstAdLevel?1:0),"Incorrect UI hint charge: "+id);
+                        hint.onClick.Invoke();Check(SolunaHintWallet.Credits==charged,"Unchanged repeated UI hint charged twice.");
+                        if(rendered.Contains(id))Render(game,"Docs/Previews/level-"+id+".png");
                         for(int i=0;i<game.Puzzle.Cells.Length;i++)if(!game.Puzzle.IsGiven(i))
-                        {
-                            int row=i/game.Puzzle.Level.size+1,col=i%game.Puzzle.Level.size+1;
-                            var button=buttons.First(b=>b.name=="R"+row+" C"+col);
-                            for(int tap=0;tap<game.Puzzle.Level.solution[i];tap++)button.onClick.Invoke();
-                        }
+                            for(int tap=0;tap<game.Puzzle.Level.solution[i];tap++)cellButton(i).onClick.Invoke();
                         Check(game.Puzzle.Solved&&game.CompletionVisible,"UI solve failed: "+id);
-                        Render(game,"Docs/Previews/level-"+id+"-solved.png");
+                        Check(SolunaGame.Completed(id),"UI completion did not persist: "+id);
+                        Check(id==count||SolunaGame.Unlocked(id+1),"Next level did not unlock: "+id);
+                        var advance=game.GetComponentsInChildren<Button>(true).First(b=>b.name=="Completion next button");
+                        Check(advance.GetComponentInChildren<Text>().text.Contains(id<count?"Next Level":"Back to your puzzles"),"Incorrect final/next completion action: "+id);
+                        var replay=SolunaGame.LoadBoard(id);Check(replay.Cells.SequenceEqual(game.Puzzle.Level.givens),"Completed replay did not start clean: "+id);
+                        if(rendered.Contains(id))Render(game,"Docs/Previews/level-"+id+"-solved.png");
                     }
                     finally{UnityEngine.Object.DestroyImmediate(obj);}
                 }
                 var home=new GameObject("Soluna home preview");
-                try{var game=home.AddComponent<SolunaGame>();game.Build(false);Render(game,"Docs/Previews/home.png");}
+                try
+                {
+                    var game=home.AddComponent<SolunaGame>();game.Build(false);
+                    Check(home.GetComponentsInChildren<Button>(true).Count(b=>b.name.StartsWith("Level ")&&b.name.EndsWith(" button"))==count,"Landing chooser lost levels.");
+                    var scroll=home.GetComponentInChildren<ScrollRect>();
+                    var tile=home.GetComponentsInChildren<Button>(true).First(b=>b.name=="Level "+count+" button").GetComponent<RectTransform>();
+                    game.ScrollToCurrent();Canvas.ForceUpdateCanvases();
+                    var bounds=RectTransformUtility.CalculateRelativeRectTransformBounds(scroll.viewport,tile);
+                    Check(bounds.min.y<scroll.viewport.rect.yMax&&bounds.max.y>scroll.viewport.rect.yMin,"Last level is not reachable in chooser.");
+                    Render(game,"Docs/Previews/home.png");
+                }
                 finally{UnityEngine.Object.DestroyImmediate(home);}
-                File.AppendAllText("Docs/unity-validation.txt","PASS: UI button solve and completion checks for levels 1, 4, 5, 7, 10; portrait previews rendered. Preferences restored.\n");
+                File.AppendAllText("Docs/unity-validation.txt","PASS: all "+count+" levels solved through UI buttons; fixed clues, undoable Clear, saved-board resume, paid/repeated hints, completion, next-level unlocks, clean replay, and chooser access to level "+count+". Representative portrait previews rendered.\n");
             }
             finally
             {
@@ -132,6 +167,8 @@ namespace Soluna.Editor
                     else PlayerPrefs.SetInt(item.Key,pref.number);
                 }
                 PlayerPrefs.Save();
+                typeof(SolunaGame).GetProperty("SelectedLevel").SetValue(null,priorLevel);
+                typeof(SolunaGame).GetProperty("SelectedDailyDate").SetValue(null,priorDaily);
             }
         }
         [Serializable] private sealed class Pref{public bool exists;public string text;public int number;public float real;}

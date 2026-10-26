@@ -1,2 +1,2 @@
-PASS: 912 assertions. Ten unique puzzles, direct-rule solve walkthroughs, immutable givens, cycle/Undo/Clear, atomic drag, revision-safe saves, row/column quotas, triples, links, ad thresholds/gap, daily rotation, and share copy.
-PASS: UI button solve and completion checks for levels 1, 4, 5, 7, 10; portrait previews rendered. Preferences restored.
+PASS: 6068 assertions. 60 unique puzzles, direct-rule solve walkthroughs, immutable givens, cycle/Undo/Clear, atomic drag, revision-safe saves, row/column quotas, triples, links, ad thresholds/gap, daily rotation, and share copy.
+PASS: all 60 levels solved through UI buttons; fixed clues, undoable Clear, saved-board resume, paid/repeated hints, completion, next-level unlocks, clean replay, and chooser access to level 60. Representative portrait previews rendered.

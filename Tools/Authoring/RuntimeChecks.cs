@@ -32,7 +32,7 @@ public static class RuntimeChecks
     static void Check(bool value,string reason){checks++;if(!value)throw new Exception(reason);}
     public static void Main()
     {
-        var levels=SolunaCampaign.Levels;Check(levels.Length==10,"Wrong campaign count");
+        var levels=SolunaCampaign.Levels;Check(levels.Length==SolunaCampaign.ReleasedLevelCount,"Wrong campaign count");
         foreach(var level in levels)
         {
             level.Validate();Check(level.CountSolutions()==1,"Nonunique");
@@ -73,7 +73,7 @@ public static class RuntimeChecks
         Check(SolunaHintWallet.TrySpend(5)&&SolunaHintWallet.Credits==2,"Hint credit spend");
         Check(SolunaAdPolicy.BannerEligible(1)&&!SolunaAdPolicy.CompletionEligible(5)&&SolunaAdPolicy.CompletionEligible(6),"Ad thresholds");
         Check(!SolunaAdPolicy.CanShowCompletion(6,false,true,59,0,false)&&SolunaAdPolicy.CanShowCompletion(6,false,true,60,0,false),"Fullscreen gap");
-        string result=$"PASS: {checks} checks against the actual C# puzzle engine and ad policy. All ten unique puzzles solve by direct rules; givens, cycle, Undo, undoable Clear, atomic drag, revision-safe restore, conflicts, and answer-independent hints, production/test unit routing, hint credits and ad thresholds pass.\nFor Unity-specific interaction results, see Docs/unity-validation.txt when present.\n";
+        string result=$"PASS: {checks} checks against the actual C# puzzle engine and ad policy. All {levels.Length} unique puzzles solve by direct rules; givens, cycle, Undo, undoable Clear, atomic drag, revision-safe restore, conflicts, and answer-independent hints, production/test unit routing, hint credits and ad thresholds pass.\nFor Unity-specific interaction results, see Docs/unity-validation.txt when present.\n";
         File.WriteAllText("Docs/runtime-validation.txt",result);Console.WriteLine(result);
     }
 }

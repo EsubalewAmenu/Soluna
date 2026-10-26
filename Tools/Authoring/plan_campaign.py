@@ -234,8 +234,11 @@ PATTERNS={
 
 def build():
     rows=[]
+    implemented={}
     for p in sorted((ROOT/'Assets/Resources/SolunaLevels').glob('*.json')):
-        level=json.loads(p.read_text());rows.append(dict(id=level['id'],title=level['title'],chapter='Opening lessons',size=f"{level['size']}×{level['size']}",difficulty='Guided easy' if level['id']<=4 else 'Easy' if level['id']<=7 else 'Easy–medium',focus=level['focus'],idea=level['introduction'],layout='See the exact grid and walkthrough in OpeningLevels.md.',givens=str(sum(bool(v) for v in level['givens'])),links=str(len(level['links'])),proof='Verified unique; direct-rule walkthrough passes.',status='Implemented'))
+        level=json.loads(p.read_text());implemented[level['id']]=level
+        if level['id']>10:continue
+        rows.append(dict(id=level['id'],title=level['title'],chapter='Opening lessons',size=f"{level['size']}×{level['size']}",difficulty='Guided easy' if level['id']<=4 else 'Easy' if level['id']<=7 else 'Easy–medium',focus=level['focus'],idea=level['introduction'],layout='See the exact grid and walkthrough in OpeningLevels.md.',givens=str(sum(bool(v) for v in level['givens'])),links=str(len(level['links'])),proof='Verified unique; direct-rule walkthrough passes.',status='Implemented'))
     for chapter_index,(name,focus,size,tier,landmark,goal) in enumerate(CHAPTERS):
         n=int(size)
         for step,(subtitle,idea) in enumerate(PATTERNS[focus]):
@@ -252,15 +255,21 @@ def build():
             proof='Unique + full explained solve; no guessing.'
             if focus in ('line','consensus','reservation','parity') or lid>=251:proof+=' Implement/test the required hint deductions before shipping.'
             rows.append(dict(id=lid,title=name+' — '+subtitle,chapter=name,size=f'{n}×{n}',difficulty=difficulty,focus=focus,idea=idea,layout=landmark.capitalize()+'. '+goal,givens=f'{givens[0]}–{givens[1]} target',links=f'{links[0]}–{links[1]} target',proof=proof,status='Planned'))
+    for row in rows:
+        if row['id'] not in implemented:continue
+        level=implemented[row['id']]
+        row.update(title=level['title'],givens=str(sum(bool(v) for v in level['givens'])),links=str(len(level['links'])),
+                   proof='Verified unique; complete direct-rule walkthrough and runtime checks.',status='Implemented')
+    shipped=len(implemented)
     assert len(rows)==500 and [r['id'] for r in rows]==list(range(1,501))
     assert len({r['title'] for r in rows})==500
-    assert sum(r['status']=='Planned' for r in rows)==490
+    assert sum(r['status']=='Planned' for r in rows)==500-shipped
     # Keep ordering and intended checkpoint pacing explicit and easy to update one level at a time.
     fields=list(rows[0])
     with (ROOT/'Docs/Soluna500LevelIdeas.csv').open('w',newline='') as f:
-        writer=csv.DictWriter(f,fieldnames=fields);writer.writeheader();writer.writerows(rows)
+        writer=csv.DictWriter(f,fieldnames=fields,lineterminator="\n");writer.writeheader();writer.writerows(rows)
     lines=['# Soluna — 500-level design table','',
-        '**10 implemented puzzles + 490 future level ideas.** IDs 1–10 summarize the playable opening; IDs 11–500 are design briefs only. Future rows are not puzzle files and have not yet been proved unique or playtested. Implement them individually in ID order.','',
+        f'**{shipped} implemented puzzles + {500-shipped} future level ideas.** IDs 1–{shipped} are playable; IDs {shipped+1}–500 are design briefs only. Future rows are not puzzle files and have not yet been proved unique or playtested. Implement them individually in ID order.','',
         '## Campaign design commitments','',
         '- Preserve the same four rules throughout: equal counts in every row and column; no three identical consecutive symbols; = matches; × differs. There are no diagonal rules, colored regions, or distinct-row requirements.',
         '- All difficulty labels and clue budgets for unimplemented levels are targets. Adjust clue placement and density until the intended proof works; fewer givens alone do not define difficulty.',
@@ -273,13 +282,13 @@ def build():
         '| Levels | Chapter | Grid | Target difficulty | Design purpose |','|---|---|---|---|---|',
         '| 1–10 | Opening lessons | 4×4 → 6×6 | Guided easy → easy–medium | Implemented; balance, pairs, gaps, links, crossing deductions. |']
     for i,(name,focus,size,tier,landmark,goal) in enumerate(CHAPTERS):lines.append(f'| {11+i*10}–{20+i*10} | {name} | {size}×{size} | {tier} | {goal} |')
-    lines+=['','## Level table','','Givens and link counts are exact for implemented rows and flexible targets for future rows. “Proof / implementation gate” is an acceptance requirement, not a claim that a planned board already exists. Detailed implemented-board grids and steps are in [OpeningLevels.md](OpeningLevels.md).','',
+    lines+=['','## Level table','','Givens and link counts are exact for implemented rows and flexible targets for future rows. “Proof / implementation gate” is an acceptance requirement, not a claim that a planned board already exists. Detailed grids and steps are in [OpeningLevels.md](OpeningLevels.md) and [Levels11-60.md](Levels11-60.md).','',
         '| ID | Level idea | Grid | Target difficulty | Focus | Puzzle brief | Spatial premise | Givens | Links | Proof / implementation gate | Status |',
         '|---:|---|---|---|---|---|---|---|---|---|---|']
     for r in rows:lines.append('| '+' | '.join(str(r[k]).replace('|','/') for k in ['id','title','size','difficulty','focus','idea','layout','givens','links','proof','status'])+' |')
     lines+=['','## Implementing the next level','',
         'Start at the next Planned row. Design the exact givens and links, author the solution, verify uniqueness and a no-guess walkthrough, then add one JSON file with the next consecutive ID. Expand any required hint technique first. Run regression checks on all shipped boards, inspect the new board on a phone-sized view, and update that row to Implemented with its actual clue counts. Do not create placeholder playable levels for the remaining ideas.','']
     (ROOT/'Docs/Soluna500LevelIdeas.md').write_text('\n'.join(lines))
-    print('Wrote 500 consecutive unique design rows: 10 implemented, 490 planned. Runtime catalog remains 10 levels.')
+    print(f'Wrote 500 design rows: {shipped} implemented, {500-shipped} planned.')
 
 if __name__=='__main__':build()

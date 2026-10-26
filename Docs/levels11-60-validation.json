@@ -1,0 +1,7461 @@
+{
+  "status": "PASS",
+  "newLevels": 50,
+  "originalLevelsUnchanged": true,
+  "canonicalPuzzleDuplicates": 0,
+  "canonicalNewAnswerDuplicates": 0,
+  "levels": [
+    {
+      "id": 11,
+      "size": 6,
+      "givens": 15,
+      "links": 3,
+      "solutions": 1,
+      "directDeductions": 21,
+      "checkpoint": false,
+      "recipe": "pairH+quotaV",
+      "proof": [
+        {
+          "cell": 0,
+          "value": 2,
+          "rule": "pair",
+          "axis": "row",
+          "line": 1,
+          "supports": [
+            1,
+            2
+          ]
+        },
+        {
+          "cell": 6,
+          "value": 1,
+          "rule": "quota",
+          "axis": "column",
+          "line": 1,
+          "supports": [
+            0,
+            18,
+            30
+          ]
+        }
+      ],
+      "walkthrough": [
+        {
+          "cell": 0,
+          "value": 2,
+          "reason": "Row 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 3,
+          "value": 2,
+          "reason": "Row 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 6,
+          "value": 1,
+          "reason": "Column 1 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 9,
+          "value": 1,
+          "reason": "Column 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 12,
+          "value": 1,
+          "reason": "Column 1 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 14,
+          "value": 1,
+          "reason": "Row 3 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 8,
+          "value": 2,
+          "reason": "Column 3 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 10,
+          "value": 1,
+          "reason": "Row 2 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 16,
+          "value": 2,
+          "reason": "= requires matching symbols."
+        },
+        {
+          "cell": 17,
+          "value": 1,
+          "reason": "Row 3 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 19,
+          "value": 1,
+          "reason": "Row 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 22,
+          "value": 1,
+          "reason": "\u00d7 requires opposite symbols."
+        },
+        {
+          "cell": 21,
+          "value": 2,
+          "reason": "Row 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 25,
+          "value": 1,
+          "reason": "Column 2 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 26,
+          "value": 2,
+          "reason": "Row 5 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 27,
+          "value": 1,
+          "reason": "Column 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 28,
+          "value": 2,
+          "reason": "Row 5 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 29,
+          "value": 2,
+          "reason": "= requires matching symbols."
+        },
+        {
+          "cell": 32,
+          "value": 1,
+          "reason": "Row 6 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 33,
+          "value": 1,
+          "reason": "Row 6 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 35,
+          "value": 1,
+          "reason": "Row 6 needs 3 suns and 3 moons."
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "size": 6,
+      "givens": 15,
+      "links": 2,
+      "solutions": 1,
+      "directDeductions": 21,
+      "checkpoint": false,
+      "recipe": "pairV+quotaH",
+      "proof": [
+        {
+          "cell": 19,
+          "value": 2,
+          "rule": "pair",
+          "axis": "column",
+          "line": 2,
+          "supports": [
+            25,
+            31
+          ]
+        },
+        {
+          "cell": 21,
+          "value": 1,
+          "rule": "quota",
+          "axis": "row",
+          "line": 4,
+          "supports": [
+            19,
+            20,
+            22
+          ]
+        }
+      ],
+      "walkthrough": [
+        {
+          "cell": 4,
+          "value": 2,
+          "reason": "Column 5 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 11,
+          "value": 2,
+          "reason": "= requires matching symbols."
+        },
+        {
+          "cell": 5,
+          "value": 1,
+          "reason": "Column 6 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 14,
+          "value": 2,
+          "reason": "\u00d7 requires opposite symbols."
+        },
+        {
+          "cell": 2,
+          "value": 1,
+          "reason": "Column 3 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 8,
+          "value": 1,
+          "reason": "Column 3 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 9,
+          "value": 2,
+          "reason": "Row 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 6,
+          "value": 1,
+          "reason": "Row 2 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 19,
+          "value": 2,
+          "reason": "Column 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 13,
+          "value": 1,
+          "reason": "Column 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 1,
+          "value": 2,
+          "reason": "Column 2 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 12,
+          "value": 2,
+          "reason": "Row 3 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 18,
+          "value": 1,
+          "reason": "Row 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 21,
+          "value": 1,
+          "reason": "Row 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 3,
+          "value": 2,
+          "reason": "Column 4 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 0,
+          "value": 1,
+          "reason": "Row 1 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 24,
+          "value": 2,
+          "reason": "Column 1 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 26,
+          "value": 1,
+          "reason": "Column 3 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 29,
+          "value": 2,
+          "reason": "Row 5 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 30,
+          "value": 2,
+          "reason": "Row 6 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 34,
+          "value": 2,
+          "reason": "Row 6 cannot contain three identical symbols together."
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "size": 6,
+      "givens": 14,
+      "links": 3,
+      "solutions": 1,
+      "directDeductions": 22,
+      "checkpoint": false,
+      "recipe": "pairH/pairH",
+      "proof": [
+        {
+          "cell": 1,
+          "value": 1,
+          "rule": "pair",
+          "axis": "row",
+          "line": 1,
+          "supports": [
+            2,
+            3
+          ]
+        },
+        {
+          "cell": 4,
+          "value": 1,
+          "rule": "pair",
+          "axis": "row",
+          "line": 1,
+          "supports": [
+            2,
+            3
+          ]
+        }
+      ],
+      "walkthrough": [
+        {
+          "cell": 1,
+          "value": 1,
+          "reason": "Row 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 4,
+          "value": 1,
+          "reason": "Row 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 0,
+          "value": 2,
+          "reason": "Row 1 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 10,
+          "value": 1,
+          "reason": "Column 5 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 15,
+          "value": 1,
+          "reason": "Row 3 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 9,
+          "value": 2,
+          "reason": "Column 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 19,
+          "value": 1,
+          "reason": "Column 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 20,
+          "value": 2,
+          "reason": "Row 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 23,
+          "value": 1,
+          "reason": "Row 4 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 11,
+          "value": 2,
+          "reason": "Column 6 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 24,
+          "value": 2,
+          "reason": "= requires matching symbols."
+        },
+        {
+          "cell": 6,
+          "value": 1,
+          "reason": "Column 1 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 7,
+          "value": 1,
+          "reason": "= requires matching symbols."
+        },
+        {
+          "cell": 8,
+          "value": 2,
+          "reason": "Row 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 12,
+          "value": 1,
+          "reason": "Column 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 13,
+          "value": 2,
+          "reason": "Column 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 14,
+          "value": 1,
+          "reason": "Row 3 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 27,
+          "value": 2,
+          "reason": "Column 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 28,
+          "value": 1,
+          "reason": "Row 5 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 32,
+          "value": 1,
+          "reason": "Column 3 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 34,
+          "value": 2,
+          "reason": "\u00d7 requires opposite symbols."
+        },
+        {
+          "cell": 35,
+          "value": 2,
+          "reason": "Row 6 needs 3 suns and 3 moons."
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "size": 6,
+      "givens": 14,
+      "links": 3,
+      "solutions": 1,
+      "directDeductions": 22,
+      "checkpoint": false,
+      "recipe": "pairH+pairV+pairH",
+      "proof": [
+        {
+          "cell": 2,
+          "value": 1,
+          "rule": "pair",
+          "axis": "row",
+          "line": 1,
+          "supports": [
+            3,
+            4
+          ]
+        },
+        {
+          "cell": 14,
+          "value": 2,
+          "rule": "pair",
+          "axis": "column",
+          "line": 3,
+          "supports": [
+            2,
+            8
+          ]
+        },
+        {
+          "cell": 16,
+          "value": 1,
+          "rule": "pair",
+          "axis": "row",
+          "line": 3,
+          "supports": [
+            14,
+            15
+          ]
+        }
+      ],
+      "walkthrough": [
+        {
+          "cell": 2,
+          "value": 1,
+          "reason": "Row 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 5,
+          "value": 1,
+          "reason": "Row 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 9,
+          "value": 1,
+          "reason": "Column 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 10,
+          "value": 2,
+          "reason": "Row 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 11,
+          "value": 2,
+          "reason": "Column 6 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 6,
+          "value": 1,
+          "reason": "Row 2 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 14,
+          "value": 2,
+          "reason": "Column 3 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 16,
+          "value": 1,
+          "reason": "Row 3 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 12,
+          "value": 2,
+          "reason": "Row 3 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 0,
+          "value": 1,
+          "reason": "Column 1 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 1,
+          "value": 2,
+          "reason": "Row 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 18,
+          "value": 1,
+          "reason": "Column 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 26,
+          "value": 2,
+          "reason": "Column 3 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 31,
+          "value": 1,
+          "reason": "Row 6 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 33,
+          "value": 1,
+          "reason": "Row 6 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 34,
+          "value": 1,
+          "reason": "Row 6 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 28,
+          "value": 1,
+          "reason": "= requires matching symbols."
+        },
+        {
+          "cell": 22,
+          "value": 2,
+          "reason": "Column 5 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 21,
+          "value": 1,
+          "reason": "\u00d7 requires opposite symbols."
+        },
+        {
+          "cell": 23,
+          "value": 2,
+          "reason": "Row 4 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 27,
+          "value": 2,
+          "reason": "\u00d7 requires opposite symbols."
+        },
+        {
+          "cell": 29,
+          "value": 1,
+          "reason": "Row 5 needs 3 suns and 3 moons."
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "size": 6,
+      "givens": 17,
+      "links": 1,
+      "solutions": 1,
+      "directDeductions": 19,
+      "checkpoint": true,
+      "recipe": "pairH/pairV",
+      "proof": [
+        {
+          "cell": 34,
+          "value": 2,
+          "rule": "pair",
+          "axis": "row",
+          "line": 6,
+          "supports": [
+            32,
+            33
+          ]
+        },
+        {
+          "cell": 35,
+          "value": 1,
+          "rule": "pair",
+          "axis": "column",
+          "line": 6,
+          "supports": [
+            23,
+            29
+          ]
+        }
+      ],
+      "walkthrough": [
+        {
+          "cell": 9,
+          "value": 1,
+          "reason": "Row 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 15,
+          "value": 2,
+          "reason": "Column 4 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 21,
+          "value": 2,
+          "reason": "Column 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 22,
+          "value": 1,
+          "reason": "\u00d7 requires opposite symbols."
+        },
+        {
+          "cell": 16,
+          "value": 2,
+          "reason": "Column 5 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 12,
+          "value": 1,
+          "reason": "Row 3 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 0,
+          "value": 2,
+          "reason": "Column 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 18,
+          "value": 2,
+          "reason": "Column 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 20,
+          "value": 1,
+          "reason": "Row 4 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 2,
+          "value": 2,
+          "reason": "Column 3 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 1,
+          "value": 1,
+          "reason": "Row 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 8,
+          "value": 2,
+          "reason": "Column 3 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 7,
+          "value": 1,
+          "reason": "Row 2 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 26,
+          "value": 2,
+          "reason": "Row 5 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 24,
+          "value": 1,
+          "reason": "Row 5 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 30,
+          "value": 2,
+          "reason": "Column 1 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 31,
+          "value": 2,
+          "reason": "Row 6 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 34,
+          "value": 2,
+          "reason": "Row 6 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 35,
+          "value": 1,
+          "reason": "Row 6 needs 3 suns and 3 moons."
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "size": 6,
+      "givens": 14,
+      "links": 3,
+      "solutions": 1,
+      "directDeductions": 22,
+      "checkpoint": false,
+      "recipe": "pairH+oppositeV+pairH",
+      "proof": [
+        {
+          "cell": 20,
+          "value": 2,
+          "rule": "pair",
+          "axis": "row",
+          "line": 4,
+          "supports": [
+            21,
+            22
+          ]
+        },
+        {
+          "cell": 14,
+          "value": 1,
+          "rule": "opposite",
+          "axis": "column",
+          "line": 3,
+          "supports": [
+            20
+          ]
+        },
+        {
+          "cell": 15,
+          "value": 2,
+          "rule": "pair",
+          "axis": "row",
+          "line": 3,
+          "supports": [
+            13,
+            14
+          ]
+        }
+      ],
+      "walkthrough": [
+        {
+          "cell": 2,
+          "value": 2,
+          "reason": "Row 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 4,
+          "value": 2,
+          "reason": "Row 1 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 5,
+          "value": 2,
+          "reason": "Row 1 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 7,
+          "value": 2,
+          "reason": "\u00d7 requires opposite symbols."
+        },
+        {
+          "cell": 9,
+          "value": 2,
+          "reason": "Column 4 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 10,
+          "value": 2,
+          "reason": "Column 5 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 6,
+          "value": 1,
+          "reason": "Row 2 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 12,
+          "value": 2,
+          "reason": "Column 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 15,
+          "value": 2,
+          "reason": "\u00d7 requires opposite symbols."
+        },
+        {
+          "cell": 19,
+          "value": 1,
+          "reason": "Column 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 18,
+          "value": 2,
+          "reason": "Row 4 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 20,
+          "value": 2,
+          "reason": "Row 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 14,
+          "value": 1,
+          "reason": "\u00d7 requires opposite symbols."
+        },
+        {
+          "cell": 17,
+          "value": 2,
+          "reason": "Row 3 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 23,
+          "value": 2,
+          "reason": "Row 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 24,
+          "value": 1,
+          "reason": "Row 5 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 28,
+          "value": 2,
+          "reason": "Column 5 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 29,
+          "value": 1,
+          "reason": "Row 5 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 32,
+          "value": 1,
+          "reason": "Row 6 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 33,
+          "value": 2,
+          "reason": "Column 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 34,
+          "value": 1,
+          "reason": "Row 6 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 35,
+          "value": 1,
+          "reason": "Row 6 needs 3 suns and 3 moons."
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "size": 6,
+      "givens": 14,
+      "links": 3,
+      "solutions": 1,
+      "directDeductions": 22,
+      "checkpoint": false,
+      "recipe": "pairH+gapV",
+      "proof": [
+        {
+          "cell": 21,
+          "value": 2,
+          "rule": "pair",
+          "axis": "row",
+          "line": 4,
+          "supports": [
+            22,
+            23
+          ]
+        },
+        {
+          "cell": 15,
+          "value": 1,
+          "rule": "gap",
+          "axis": "column",
+          "line": 4,
+          "supports": [
+            9,
+            21
+          ]
+        }
+      ],
+      "walkthrough": [
+        {
+          "cell": 2,
+          "value": 2,
+          "reason": "Row 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 3,
+          "value": 2,
+          "reason": "Row 1 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 5,
+          "value": 2,
+          "reason": "Row 1 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 10,
+          "value": 2,
+          "reason": "Column 5 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 8,
+          "value": 1,
+          "reason": "Row 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 11,
+          "value": 1,
+          "reason": "Row 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 15,
+          "value": 1,
+          "reason": "\u00d7 requires opposite symbols."
+        },
+        {
+          "cell": 17,
+          "value": 2,
+          "reason": "Column 6 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 18,
+          "value": 2,
+          "reason": "Row 4 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 21,
+          "value": 2,
+          "reason": "Row 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 27,
+          "value": 1,
+          "reason": "Column 4 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 26,
+          "value": 2,
+          "reason": "Row 5 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 14,
+          "value": 1,
+          "reason": "Column 3 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 13,
+          "value": 2,
+          "reason": "Row 3 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 12,
+          "value": 1,
+          "reason": "Row 3 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 6,
+          "value": 2,
+          "reason": "Column 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 7,
+          "value": 1,
+          "reason": "\u00d7 requires opposite symbols."
+        },
+        {
+          "cell": 25,
+          "value": 2,
+          "reason": "Column 2 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 24,
+          "value": 1,
+          "reason": "Row 5 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 30,
+          "value": 2,
+          "reason": "\u00d7 requires opposite symbols."
+        },
+        {
+          "cell": 34,
+          "value": 2,
+          "reason": "Row 6 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 35,
+          "value": 1,
+          "reason": "Row 6 needs 3 suns and 3 moons."
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "size": 6,
+      "givens": 14,
+      "links": 1,
+      "solutions": 1,
+      "directDeductions": 22,
+      "checkpoint": false,
+      "recipe": "pairV+quotaH",
+      "proof": [
+        {
+          "cell": 15,
+          "value": 2,
+          "rule": "pair",
+          "axis": "column",
+          "line": 4,
+          "supports": [
+            21,
+            27
+          ]
+        },
+        {
+          "cell": 14,
+          "value": 1,
+          "rule": "quota",
+          "axis": "row",
+          "line": 3,
+          "supports": [
+            12,
+            15,
+            16
+          ]
+        }
+      ],
+      "walkthrough": [
+        {
+          "cell": 3,
+          "value": 2,
+          "reason": "Row 1 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 5,
+          "value": 2,
+          "reason": "Row 1 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 15,
+          "value": 2,
+          "reason": "Column 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 9,
+          "value": 1,
+          "reason": "Column 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 13,
+          "value": 1,
+          "reason": "Row 3 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 7,
+          "value": 2,
+          "reason": "Column 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 14,
+          "value": 1,
+          "reason": "Row 3 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 20,
+          "value": 2,
+          "reason": "Row 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 23,
+          "value": 2,
+          "reason": "Row 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 24,
+          "value": 1,
+          "reason": "\u00d7 requires opposite symbols."
+        },
+        {
+          "cell": 29,
+          "value": 1,
+          "reason": "Column 6 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 26,
+          "value": 2,
+          "reason": "Row 5 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 8,
+          "value": 1,
+          "reason": "Column 3 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 10,
+          "value": 2,
+          "reason": "Row 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 6,
+          "value": 1,
+          "reason": "Row 2 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 18,
+          "value": 2,
+          "reason": "Column 1 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 19,
+          "value": 1,
+          "reason": "Row 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 28,
+          "value": 2,
+          "reason": "Row 5 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 30,
+          "value": 2,
+          "reason": "Column 1 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 31,
+          "value": 2,
+          "reason": "Column 2 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 33,
+          "value": 2,
+          "reason": "Column 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 34,
+          "value": 1,
+          "reason": "Row 6 needs 3 suns and 3 moons."
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "size": 6,
+      "givens": 14,
+      "links": 3,
+      "solutions": 1,
+      "directDeductions": 22,
+      "checkpoint": false,
+      "recipe": "pairH+pairV+pairH",
+      "proof": [
+        {
+          "cell": 15,
+          "value": 2,
+          "rule": "pair",
+          "axis": "row",
+          "line": 3,
+          "supports": [
+            13,
+            14
+          ]
+        },
+        {
+          "cell": 27,
+          "value": 1,
+          "rule": "pair",
+          "axis": "column",
+          "line": 4,
+          "supports": [
+            15,
+            21
+          ]
+        },
+        {
+          "cell": 29,
+          "value": 2,
+          "rule": "pair",
+          "axis": "row",
+          "line": 5,
+          "supports": [
+            27,
+            28
+          ]
+        }
+      ],
+      "walkthrough": [
+        {
+          "cell": 0,
+          "value": 1,
+          "reason": "\u00d7 requires opposite symbols."
+        },
+        {
+          "cell": 1,
+          "value": 2,
+          "reason": "Column 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 3,
+          "value": 1,
+          "reason": "Row 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 15,
+          "value": 2,
+          "reason": "Row 3 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 9,
+          "value": 1,
+          "reason": "Column 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 8,
+          "value": 2,
+          "reason": "Row 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 16,
+          "value": 1,
+          "reason": "Row 3 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 18,
+          "value": 1,
+          "reason": "Column 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 19,
+          "value": 2,
+          "reason": "Column 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 20,
+          "value": 1,
+          "reason": "Row 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 23,
+          "value": 1,
+          "reason": "Row 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 24,
+          "value": 1,
+          "reason": "Column 1 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 25,
+          "value": 2,
+          "reason": "Column 2 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 26,
+          "value": 2,
+          "reason": "Column 3 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 27,
+          "value": 1,
+          "reason": "\u00d7 requires opposite symbols."
+        },
+        {
+          "cell": 29,
+          "value": 2,
+          "reason": "Row 5 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 5,
+          "value": 1,
+          "reason": "Column 6 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 4,
+          "value": 2,
+          "reason": "Row 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 11,
+          "value": 1,
+          "reason": "Column 6 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 10,
+          "value": 2,
+          "reason": "Row 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 32,
+          "value": 1,
+          "reason": "Row 6 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 34,
+          "value": 1,
+          "reason": "\u00d7 requires opposite symbols."
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "size": 6,
+      "givens": 14,
+      "links": 4,
+      "solutions": 1,
+      "directDeductions": 22,
+      "checkpoint": false,
+      "recipe": "pairH/pairV+gapH+quotaV",
+      "proof": [
+        {
+          "cell": 20,
+          "value": 1,
+          "rule": "pair",
+          "axis": "row",
+          "line": 4,
+          "supports": [
+            21,
+            22
+          ]
+        },
+        {
+          "cell": 27,
+          "value": 1,
+          "rule": "pair",
+          "axis": "column",
+          "line": 4,
+          "supports": [
+            15,
+            21
+          ]
+        },
+        {
+          "cell": 26,
+          "value": 2,
+          "rule": "gap",
+          "axis": "row",
+          "line": 5,
+          "supports": [
+            25,
+            27
+          ]
+        },
+        {
+          "cell": 32,
+          "value": 1,
+          "rule": "quota",
+          "axis": "column",
+          "line": 3,
+          "supports": [
+            8,
+            14,
+            26
+          ]
+        }
+      ],
+      "walkthrough": [
+        {
+          "cell": 0,
+          "value": 1,
+          "reason": "Column 1 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 2,
+          "value": 1,
+          "reason": "Column 3 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 1,
+          "value": 2,
+          "reason": "Row 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 4,
+          "value": 1,
+          "reason": "\u00d7 requires opposite symbols."
+        },
+        {
+          "cell": 5,
+          "value": 2,
+          "reason": "Row 1 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 6,
+          "value": 1,
+          "reason": "Column 1 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 9,
+          "value": 1,
+          "reason": "\u00d7 requires opposite symbols."
+        },
+        {
+          "cell": 16,
+          "value": 1,
+          "reason": "\u00d7 requires opposite symbols."
+        },
+        {
+          "cell": 17,
+          "value": 1,
+          "reason": "Row 3 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 11,
+          "value": 2,
+          "reason": "Column 6 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 7,
+          "value": 1,
+          "reason": "Row 2 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 18,
+          "value": 1,
+          "reason": "Column 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 19,
+          "value": 2,
+          "reason": "Column 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 20,
+          "value": 1,
+          "reason": "\u00d7 requires opposite symbols."
+        },
+        {
+          "cell": 27,
+          "value": 1,
+          "reason": "Column 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 26,
+          "value": 2,
+          "reason": "Row 5 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 28,
+          "value": 1,
+          "reason": "Column 5 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 29,
+          "value": 2,
+          "reason": "Row 5 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 31,
+          "value": 2,
+          "reason": "Column 2 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 32,
+          "value": 1,
+          "reason": "Row 6 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 33,
+          "value": 1,
+          "reason": "Row 6 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 35,
+          "value": 1,
+          "reason": "Row 6 needs 3 suns and 3 moons."
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "size": 6,
+      "givens": 15,
+      "links": 2,
+      "solutions": 1,
+      "directDeductions": 21,
+      "checkpoint": false,
+      "recipe": "gapH+pairV",
+      "proof": [
+        {
+          "cell": 13,
+          "value": 2,
+          "rule": "gap",
+          "axis": "row",
+          "line": 3,
+          "supports": [
+            12,
+            14
+          ]
+        },
+        {
+          "cell": 1,
+          "value": 1,
+          "rule": "pair",
+          "axis": "column",
+          "line": 2,
+          "supports": [
+            7,
+            13
+          ]
+        }
+      ],
+      "walkthrough": [
+        {
+          "cell": 4,
+          "value": 1,
+          "reason": "= requires matching symbols."
+        },
+        {
+          "cell": 3,
+          "value": 2,
+          "reason": "Row 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 1,
+          "value": 1,
+          "reason": "Row 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 0,
+          "value": 2,
+          "reason": "Row 1 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 10,
+          "value": 1,
+          "reason": "Row 2 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 11,
+          "value": 1,
+          "reason": "Row 2 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 13,
+          "value": 2,
+          "reason": "Row 3 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 15,
+          "value": 1,
+          "reason": "Row 3 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 21,
+          "value": 1,
+          "reason": "Row 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 23,
+          "value": 1,
+          "reason": "Row 4 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 24,
+          "value": 1,
+          "reason": "Column 1 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 26,
+          "value": 2,
+          "reason": "Row 5 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 27,
+          "value": 2,
+          "reason": "Column 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 28,
+          "value": 1,
+          "reason": "\u00d7 requires opposite symbols."
+        },
+        {
+          "cell": 29,
+          "value": 2,
+          "reason": "Row 5 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 30,
+          "value": 1,
+          "reason": "Column 1 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 31,
+          "value": 2,
+          "reason": "Column 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 32,
+          "value": 1,
+          "reason": "Column 3 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 33,
+          "value": 1,
+          "reason": "Column 4 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 34,
+          "value": 2,
+          "reason": "Row 6 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 35,
+          "value": 2,
+          "reason": "Row 6 needs 3 suns and 3 moons."
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "size": 6,
+      "givens": 15,
+      "links": 2,
+      "solutions": 1,
+      "directDeductions": 21,
+      "checkpoint": false,
+      "recipe": "gapV+quotaH",
+      "proof": [
+        {
+          "cell": 12,
+          "value": 1,
+          "rule": "gap",
+          "axis": "column",
+          "line": 1,
+          "supports": [
+            6,
+            18
+          ]
+        },
+        {
+          "cell": 16,
+          "value": 2,
+          "rule": "quota",
+          "axis": "row",
+          "line": 3,
+          "supports": [
+            12,
+            14,
+            17
+          ]
+        }
+      ],
+      "walkthrough": [
+        {
+          "cell": 2,
+          "value": 2,
+          "reason": "Column 3 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 5,
+          "value": 2,
+          "reason": "Column 6 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 7,
+          "value": 1,
+          "reason": "Row 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 9,
+          "value": 1,
+          "reason": "\u00d7 requires opposite symbols."
+        },
+        {
+          "cell": 10,
+          "value": 2,
+          "reason": "Row 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 12,
+          "value": 1,
+          "reason": "Column 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 13,
+          "value": 2,
+          "reason": "Row 3 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 1,
+          "value": 1,
+          "reason": "Column 2 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 3,
+          "value": 2,
+          "reason": "Row 1 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 15,
+          "value": 2,
+          "reason": "Row 3 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 16,
+          "value": 2,
+          "reason": "Row 3 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 21,
+          "value": 2,
+          "reason": "Row 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 22,
+          "value": 1,
+          "reason": "Column 5 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 23,
+          "value": 2,
+          "reason": "Row 4 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 26,
+          "value": 2,
+          "reason": "Column 3 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 27,
+          "value": 1,
+          "reason": "Row 5 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 28,
+          "value": 1,
+          "reason": "\u00d7 requires opposite symbols."
+        },
+        {
+          "cell": 30,
+          "value": 2,
+          "reason": "Column 1 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 33,
+          "value": 1,
+          "reason": "Column 4 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 34,
+          "value": 2,
+          "reason": "Row 6 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 35,
+          "value": 1,
+          "reason": "Row 6 needs 3 suns and 3 moons."
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "size": 6,
+      "givens": 14,
+      "links": 4,
+      "solutions": 1,
+      "directDeductions": 22,
+      "checkpoint": false,
+      "recipe": "gapH/gapV",
+      "proof": [
+        {
+          "cell": 16,
+          "value": 2,
+          "rule": "gap",
+          "axis": "row",
+          "line": 3,
+          "supports": [
+            15,
+            17
+          ]
+        },
+        {
+          "cell": 28,
+          "value": 1,
+          "rule": "gap",
+          "axis": "column",
+          "line": 5,
+          "supports": [
+            22,
+            34
+          ]
+        }
+      ],
+      "walkthrough": [
+        {
+          "cell": 2,
+          "value": 1,
+          "reason": "Row 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 7,
+          "value": 1,
+          "reason": "Column 2 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 6,
+          "value": 2,
+          "reason": "\u00d7 requires opposite symbols."
+        },
+        {
+          "cell": 9,
+          "value": 2,
+          "reason": "Row 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 12,
+          "value": 2,
+          "reason": "Row 3 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 0,
+          "value": 1,
+          "reason": "Column 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 14,
+          "value": 2,
+          "reason": "Row 3 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 16,
+          "value": 2,
+          "reason": "= requires matching symbols."
+        },
+        {
+          "cell": 4,
+          "value": 1,
+          "reason": "Column 5 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 5,
+          "value": 2,
+          "reason": "Row 1 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 10,
+          "value": 1,
+          "reason": "Column 5 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 11,
+          "value": 2,
+          "reason": "Row 2 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 18,
+          "value": 1,
+          "reason": "Column 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 20,
+          "value": 2,
+          "reason": "Column 3 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 23,
+          "value": 1,
+          "reason": "Row 4 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 24,
+          "value": 1,
+          "reason": "Column 1 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 27,
+          "value": 2,
+          "reason": "Column 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 28,
+          "value": 1,
+          "reason": "Column 5 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 29,
+          "value": 2,
+          "reason": "Row 5 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 32,
+          "value": 2,
+          "reason": "Column 3 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 33,
+          "value": 1,
+          "reason": "\u00d7 requires opposite symbols."
+        },
+        {
+          "cell": 35,
+          "value": 1,
+          "reason": "\u00d7 requires opposite symbols."
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "size": 6,
+      "givens": 14,
+      "links": 2,
+      "solutions": 1,
+      "directDeductions": 22,
+      "checkpoint": false,
+      "recipe": "gapH+pairV",
+      "proof": [
+        {
+          "cell": 3,
+          "value": 2,
+          "rule": "gap",
+          "axis": "row",
+          "line": 1,
+          "supports": [
+            2,
+            4
+          ]
+        },
+        {
+          "cell": 15,
+          "value": 1,
+          "rule": "pair",
+          "axis": "column",
+          "line": 4,
+          "supports": [
+            3,
+            9
+          ]
+        }
+      ],
+      "walkthrough": [
+        {
+          "cell": 1,
+          "value": 1,
+          "reason": "Column 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 0,
+          "value": 2,
+          "reason": "Row 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 3,
+          "value": 2,
+          "reason": "Row 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 5,
+          "value": 2,
+          "reason": "\u00d7 requires opposite symbols."
+        },
+        {
+          "cell": 6,
+          "value": 1,
+          "reason": "Row 2 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 8,
+          "value": 1,
+          "reason": "Row 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 12,
+          "value": 1,
+          "reason": "Row 3 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 15,
+          "value": 1,
+          "reason": "Row 3 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 16,
+          "value": 2,
+          "reason": "Column 5 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 17,
+          "value": 1,
+          "reason": "Row 3 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 19,
+          "value": 1,
+          "reason": "Column 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 21,
+          "value": 2,
+          "reason": "Column 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 22,
+          "value": 1,
+          "reason": "Column 5 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 23,
+          "value": 1,
+          "reason": "Column 6 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 20,
+          "value": 2,
+          "reason": "Row 4 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 26,
+          "value": 1,
+          "reason": "Column 3 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 25,
+          "value": 2,
+          "reason": "Row 5 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 31,
+          "value": 1,
+          "reason": "Column 2 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 32,
+          "value": 2,
+          "reason": "\u00d7 requires opposite symbols."
+        },
+        {
+          "cell": 33,
+          "value": 1,
+          "reason": "Column 4 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 34,
+          "value": 2,
+          "reason": "Column 5 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 35,
+          "value": 1,
+          "reason": "Row 6 needs 3 suns and 3 moons."
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "size": 6,
+      "givens": 17,
+      "links": 3,
+      "solutions": 1,
+      "directDeductions": 19,
+      "checkpoint": true,
+      "recipe": "gapH/gapV",
+      "proof": [
+        {
+          "cell": 4,
+          "value": 2,
+          "rule": "gap",
+          "axis": "row",
+          "line": 1,
+          "supports": [
+            3,
+            5
+          ]
+        },
+        {
+          "cell": 7,
+          "value": 2,
+          "rule": "gap",
+          "axis": "column",
+          "line": 2,
+          "supports": [
+            1,
+            13
+          ]
+        }
+      ],
+      "walkthrough": [
+        {
+          "cell": 0,
+          "value": 2,
+          "reason": "Row 1 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 2,
+          "value": 2,
+          "reason": "Row 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 4,
+          "value": 2,
+          "reason": "\u00d7 requires opposite symbols."
+        },
+        {
+          "cell": 7,
+          "value": 2,
+          "reason": "Column 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 8,
+          "value": 1,
+          "reason": "Column 3 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 10,
+          "value": 2,
+          "reason": "Row 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 11,
+          "value": 1,
+          "reason": "Column 6 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 6,
+          "value": 2,
+          "reason": "Row 2 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 12,
+          "value": 1,
+          "reason": "Column 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 15,
+          "value": 2,
+          "reason": "Column 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 16,
+          "value": 1,
+          "reason": "Row 3 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 18,
+          "value": 1,
+          "reason": "Column 1 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 21,
+          "value": 2,
+          "reason": "Column 4 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 22,
+          "value": 1,
+          "reason": "\u00d7 requires opposite symbols."
+        },
+        {
+          "cell": 25,
+          "value": 2,
+          "reason": "Row 5 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 28,
+          "value": 2,
+          "reason": "Row 5 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 30,
+          "value": 1,
+          "reason": "Column 1 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 33,
+          "value": 2,
+          "reason": "Row 6 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 35,
+          "value": 2,
+          "reason": "Row 6 needs 3 suns and 3 moons."
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "size": 6,
+      "givens": 14,
+      "links": 4,
+      "solutions": 1,
+      "directDeductions": 22,
+      "checkpoint": false,
+      "recipe": "equalV+gapH",
+      "proof": [
+        {
+          "cell": 20,
+          "value": 1,
+          "rule": "equal",
+          "axis": "column",
+          "line": 3,
+          "supports": [
+            14
+          ]
+        },
+        {
+          "cell": 19,
+          "value": 2,
+          "rule": "gap",
+          "axis": "row",
+          "line": 4,
+          "supports": [
+            18,
+            20
+          ]
+        }
+      ],
+      "walkthrough": [
+        {
+          "cell": 11,
+          "value": 2,
+          "reason": "\u00d7 requires opposite symbols."
+        },
+        {
+          "cell": 12,
+          "value": 2,
+          "reason": "Row 3 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 13,
+          "value": 2,
+          "reason": "Row 3 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 15,
+          "value": 2,
+          "reason": "Row 3 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 20,
+          "value": 1,
+          "reason": "= requires matching symbols."
+        },
+        {
+          "cell": 8,
+          "value": 2,
+          "reason": "Column 3 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 19,
+          "value": 2,
+          "reason": "Row 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 7,
+          "value": 1,
+          "reason": "Column 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 21,
+          "value": 2,
+          "reason": "= requires matching symbols."
+        },
+        {
+          "cell": 9,
+          "value": 1,
+          "reason": "Column 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 25,
+          "value": 1,
+          "reason": "Column 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 24,
+          "value": 2,
+          "reason": "Row 5 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 6,
+          "value": 1,
+          "reason": "Column 1 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 10,
+          "value": 2,
+          "reason": "Row 2 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 4,
+          "value": 1,
+          "reason": "Column 5 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 1,
+          "value": 2,
+          "reason": "Row 1 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 2,
+          "value": 2,
+          "reason": "Row 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 26,
+          "value": 2,
+          "reason": "\u00d7 requires opposite symbols."
+        },
+        {
+          "cell": 29,
+          "value": 2,
+          "reason": "Row 5 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 31,
+          "value": 1,
+          "reason": "Column 2 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 32,
+          "value": 1,
+          "reason": "Column 3 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 33,
+          "value": 2,
+          "reason": "Row 6 cannot contain three identical symbols together."
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "size": 6,
+      "givens": 14,
+      "links": 2,
+      "solutions": 1,
+      "directDeductions": 22,
+      "checkpoint": false,
+      "recipe": "gapH+pairV",
+      "proof": [
+        {
+          "cell": 22,
+          "value": 1,
+          "rule": "gap",
+          "axis": "row",
+          "line": 4,
+          "supports": [
+            21,
+            23
+          ]
+        },
+        {
+          "cell": 16,
+          "value": 2,
+          "rule": "pair",
+          "axis": "column",
+          "line": 5,
+          "supports": [
+            22,
+            28
+          ]
+        }
+      ],
+      "walkthrough": [
+        {
+          "cell": 0,
+          "value": 1,
+          "reason": "Column 1 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 2,
+          "value": 2,
+          "reason": "Column 3 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 6,
+          "value": 1,
+          "reason": "Column 1 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 7,
+          "value": 2,
+          "reason": "Row 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 13,
+          "value": 2,
+          "reason": "\u00d7 requires opposite symbols."
+        },
+        {
+          "cell": 1,
+          "value": 1,
+          "reason": "Column 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 17,
+          "value": 1,
+          "reason": "Column 6 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 18,
+          "value": 1,
+          "reason": "Column 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 20,
+          "value": 2,
+          "reason": "Row 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 22,
+          "value": 1,
+          "reason": "Row 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 16,
+          "value": 2,
+          "reason": "Column 5 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 15,
+          "value": 1,
+          "reason": "Row 3 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 3,
+          "value": 2,
+          "reason": "Column 4 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 4,
+          "value": 1,
+          "reason": "Row 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 5,
+          "value": 2,
+          "reason": "Row 1 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 9,
+          "value": 2,
+          "reason": "= requires matching symbols."
+        },
+        {
+          "cell": 10,
+          "value": 2,
+          "reason": "Column 5 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 11,
+          "value": 1,
+          "reason": "Row 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 25,
+          "value": 1,
+          "reason": "Row 5 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 31,
+          "value": 2,
+          "reason": "Column 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 32,
+          "value": 1,
+          "reason": "Row 6 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 35,
+          "value": 1,
+          "reason": "Row 6 needs 3 suns and 3 moons."
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "size": 6,
+      "givens": 14,
+      "links": 3,
+      "solutions": 1,
+      "directDeductions": 22,
+      "checkpoint": false,
+      "recipe": "gapH+quotaV",
+      "proof": [
+        {
+          "cell": 2,
+          "value": 2,
+          "rule": "gap",
+          "axis": "row",
+          "line": 1,
+          "supports": [
+            1,
+            3
+          ]
+        },
+        {
+          "cell": 20,
+          "value": 1,
+          "rule": "quota",
+          "axis": "column",
+          "line": 3,
+          "supports": [
+            2,
+            8,
+            26
+          ]
+        }
+      ],
+      "walkthrough": [
+        {
+          "cell": 0,
+          "value": 1,
+          "reason": "= requires matching symbols."
+        },
+        {
+          "cell": 2,
+          "value": 2,
+          "reason": "Row 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 5,
+          "value": 2,
+          "reason": "Row 1 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 9,
+          "value": 1,
+          "reason": "Row 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 11,
+          "value": 2,
+          "reason": "= requires matching symbols."
+        },
+        {
+          "cell": 10,
+          "value": 1,
+          "reason": "Row 2 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 12,
+          "value": 2,
+          "reason": "Column 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 14,
+          "value": 1,
+          "reason": "Column 3 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 13,
+          "value": 2,
+          "reason": "Row 3 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 15,
+          "value": 2,
+          "reason": "Row 3 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 19,
+          "value": 1,
+          "reason": "Column 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 20,
+          "value": 1,
+          "reason": "Column 3 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 18,
+          "value": 2,
+          "reason": "Row 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 22,
+          "value": 2,
+          "reason": "Row 4 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 24,
+          "value": 1,
+          "reason": "Column 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 27,
+          "value": 1,
+          "reason": "Column 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 28,
+          "value": 2,
+          "reason": "Row 5 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 29,
+          "value": 2,
+          "reason": "Row 5 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 30,
+          "value": 2,
+          "reason": "Column 1 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 31,
+          "value": 2,
+          "reason": "Column 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 33,
+          "value": 2,
+          "reason": "\u00d7 requires opposite symbols."
+        },
+        {
+          "cell": 35,
+          "value": 1,
+          "reason": "Row 6 needs 3 suns and 3 moons."
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "size": 6,
+      "givens": 14,
+      "links": 4,
+      "solutions": 1,
+      "directDeductions": 22,
+      "checkpoint": false,
+      "recipe": "gapH+gapV",
+      "proof": [
+        {
+          "cell": 8,
+          "value": 2,
+          "rule": "gap",
+          "axis": "row",
+          "line": 2,
+          "supports": [
+            7,
+            9
+          ]
+        },
+        {
+          "cell": 14,
+          "value": 1,
+          "rule": "gap",
+          "axis": "column",
+          "line": 3,
+          "supports": [
+            8,
+            20
+          ]
+        }
+      ],
+      "walkthrough": [
+        {
+          "cell": 4,
+          "value": 1,
+          "reason": "Row 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 6,
+          "value": 2,
+          "reason": "Row 2 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 8,
+          "value": 2,
+          "reason": "Row 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 10,
+          "value": 2,
+          "reason": "= requires matching symbols."
+        },
+        {
+          "cell": 13,
+          "value": 2,
+          "reason": "Column 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 14,
+          "value": 1,
+          "reason": "Row 3 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 15,
+          "value": 1,
+          "reason": "Row 3 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 21,
+          "value": 2,
+          "reason": "= requires matching symbols."
+        },
+        {
+          "cell": 19,
+          "value": 1,
+          "reason": "Row 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 23,
+          "value": 2,
+          "reason": "= requires matching symbols."
+        },
+        {
+          "cell": 18,
+          "value": 1,
+          "reason": "Row 4 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 24,
+          "value": 2,
+          "reason": "Column 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 25,
+          "value": 2,
+          "reason": "= requires matching symbols."
+        },
+        {
+          "cell": 26,
+          "value": 1,
+          "reason": "Row 5 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 2,
+          "value": 2,
+          "reason": "Column 3 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 0,
+          "value": 1,
+          "reason": "Row 1 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 27,
+          "value": 1,
+          "reason": "Column 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 28,
+          "value": 2,
+          "reason": "Row 5 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 29,
+          "value": 1,
+          "reason": "Row 5 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 30,
+          "value": 2,
+          "reason": "Column 1 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 34,
+          "value": 1,
+          "reason": "Row 6 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 35,
+          "value": 1,
+          "reason": "Row 6 needs 3 suns and 3 moons."
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "size": 6,
+      "givens": 14,
+      "links": 2,
+      "solutions": 1,
+      "directDeductions": 22,
+      "checkpoint": false,
+      "recipe": "equalH+gapV+pairH",
+      "proof": [
+        {
+          "cell": 20,
+          "value": 1,
+          "rule": "equal",
+          "axis": "row",
+          "line": 4,
+          "supports": [
+            19
+          ]
+        },
+        {
+          "cell": 26,
+          "value": 2,
+          "rule": "gap",
+          "axis": "column",
+          "line": 3,
+          "supports": [
+            20,
+            32
+          ]
+        },
+        {
+          "cell": 27,
+          "value": 1,
+          "rule": "pair",
+          "axis": "row",
+          "line": 5,
+          "supports": [
+            25,
+            26
+          ]
+        }
+      ],
+      "walkthrough": [
+        {
+          "cell": 4,
+          "value": 2,
+          "reason": "Column 5 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 8,
+          "value": 2,
+          "reason": "Row 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 11,
+          "value": 2,
+          "reason": "Row 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 12,
+          "value": 2,
+          "reason": "Row 3 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 20,
+          "value": 1,
+          "reason": "= requires matching symbols."
+        },
+        {
+          "cell": 2,
+          "value": 2,
+          "reason": "Column 3 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 3,
+          "value": 1,
+          "reason": "Row 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 18,
+          "value": 2,
+          "reason": "Row 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 6,
+          "value": 1,
+          "reason": "Column 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 7,
+          "value": 2,
+          "reason": "Row 2 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 1,
+          "value": 1,
+          "reason": "Column 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 5,
+          "value": 2,
+          "reason": "Row 1 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 21,
+          "value": 2,
+          "reason": "Row 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 22,
+          "value": 2,
+          "reason": "Column 5 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 23,
+          "value": 1,
+          "reason": "Row 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 24,
+          "value": 1,
+          "reason": "Column 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 26,
+          "value": 2,
+          "reason": "Column 3 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 27,
+          "value": 1,
+          "reason": "Row 5 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 28,
+          "value": 1,
+          "reason": "= requires matching symbols."
+        },
+        {
+          "cell": 29,
+          "value": 2,
+          "reason": "Row 5 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 33,
+          "value": 2,
+          "reason": "Row 6 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 34,
+          "value": 2,
+          "reason": "Row 6 needs 3 suns and 3 moons."
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "size": 6,
+      "givens": 15,
+      "links": 3,
+      "solutions": 1,
+      "directDeductions": 21,
+      "checkpoint": false,
+      "recipe": "equalH+quotaV",
+      "proof": [
+        {
+          "cell": 26,
+          "value": 1,
+          "rule": "equal",
+          "axis": "row",
+          "line": 5,
+          "supports": [
+            27
+          ]
+        },
+        {
+          "cell": 2,
+          "value": 2,
+          "rule": "quota",
+          "axis": "column",
+          "line": 3,
+          "supports": [
+            14,
+            26,
+            32
+          ]
+        }
+      ],
+      "walkthrough": [
+        {
+          "cell": 0,
+          "value": 2,
+          "reason": "Column 1 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 4,
+          "value": 1,
+          "reason": "= requires matching symbols."
+        },
+        {
+          "cell": 2,
+          "value": 2,
+          "reason": "Row 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 1,
+          "value": 1,
+          "reason": "Row 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 5,
+          "value": 2,
+          "reason": "Row 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 6,
+          "value": 2,
+          "reason": "Column 1 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 13,
+          "value": 2,
+          "reason": "Row 3 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 15,
+          "value": 2,
+          "reason": "Row 3 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 9,
+          "value": 1,
+          "reason": "Column 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 8,
+          "value": 2,
+          "reason": "Row 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 7,
+          "value": 1,
+          "reason": "Row 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 11,
+          "value": 2,
+          "reason": "Row 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 16,
+          "value": 2,
+          "reason": "Row 3 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 23,
+          "value": 1,
+          "reason": "Column 6 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 20,
+          "value": 2,
+          "reason": "Row 4 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 25,
+          "value": 2,
+          "reason": "Column 2 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 26,
+          "value": 1,
+          "reason": "= requires matching symbols."
+        },
+        {
+          "cell": 31,
+          "value": 2,
+          "reason": "Row 6 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 33,
+          "value": 2,
+          "reason": "Column 4 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 34,
+          "value": 2,
+          "reason": "= requires matching symbols."
+        },
+        {
+          "cell": 35,
+          "value": 1,
+          "reason": "Row 6 cannot contain three identical symbols together."
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "size": 6,
+      "givens": 15,
+      "links": 3,
+      "solutions": 1,
+      "directDeductions": 21,
+      "checkpoint": false,
+      "recipe": "equalV+pairH",
+      "proof": [
+        {
+          "cell": 31,
+          "value": 1,
+          "rule": "equal",
+          "axis": "column",
+          "line": 2,
+          "supports": [
+            25
+          ]
+        },
+        {
+          "cell": 33,
+          "value": 2,
+          "rule": "pair",
+          "axis": "row",
+          "line": 6,
+          "supports": [
+            31,
+            32
+          ]
+        }
+      ],
+      "walkthrough": [
+        {
+          "cell": 16,
+          "value": 1,
+          "reason": "Column 5 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 15,
+          "value": 2,
+          "reason": "Row 3 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 17,
+          "value": 2,
+          "reason": "Row 3 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 20,
+          "value": 1,
+          "reason": "Row 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 2,
+          "value": 2,
+          "reason": "Column 3 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 0,
+          "value": 1,
+          "reason": "Row 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 3,
+          "value": 1,
+          "reason": "Row 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 4,
+          "value": 2,
+          "reason": "Row 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 6,
+          "value": 2,
+          "reason": "Column 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 8,
+          "value": 2,
+          "reason": "Column 3 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 9,
+          "value": 1,
+          "reason": "= requires matching symbols."
+        },
+        {
+          "cell": 11,
+          "value": 1,
+          "reason": "Row 2 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 21,
+          "value": 1,
+          "reason": "Row 4 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 23,
+          "value": 1,
+          "reason": "Row 4 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 27,
+          "value": 2,
+          "reason": "Column 4 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 28,
+          "value": 1,
+          "reason": "Row 5 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 29,
+          "value": 2,
+          "reason": "Row 5 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 31,
+          "value": 1,
+          "reason": "= requires matching symbols."
+        },
+        {
+          "cell": 33,
+          "value": 2,
+          "reason": "Row 6 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 34,
+          "value": 1,
+          "reason": "= requires matching symbols."
+        },
+        {
+          "cell": 35,
+          "value": 2,
+          "reason": "Row 6 needs 3 suns and 3 moons."
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "size": 6,
+      "givens": 14,
+      "links": 2,
+      "solutions": 1,
+      "directDeductions": 22,
+      "checkpoint": false,
+      "recipe": "equalH+equalV",
+      "proof": [
+        {
+          "cell": 7,
+          "value": 1,
+          "rule": "equal",
+          "axis": "row",
+          "line": 2,
+          "supports": [
+            6
+          ]
+        },
+        {
+          "cell": 13,
+          "value": 1,
+          "rule": "equal",
+          "axis": "column",
+          "line": 2,
+          "supports": [
+            7
+          ]
+        }
+      ],
+      "walkthrough": [
+        {
+          "cell": 7,
+          "value": 1,
+          "reason": "= requires matching symbols."
+        },
+        {
+          "cell": 8,
+          "value": 2,
+          "reason": "Row 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 10,
+          "value": 1,
+          "reason": "Column 5 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 9,
+          "value": 2,
+          "reason": "Row 2 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 11,
+          "value": 2,
+          "reason": "Row 2 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 13,
+          "value": 1,
+          "reason": "= requires matching symbols."
+        },
+        {
+          "cell": 1,
+          "value": 2,
+          "reason": "Column 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 0,
+          "value": 1,
+          "reason": "Row 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 3,
+          "value": 1,
+          "reason": "Row 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 5,
+          "value": 2,
+          "reason": "Row 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 15,
+          "value": 2,
+          "reason": "Row 3 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 17,
+          "value": 1,
+          "reason": "Row 3 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 19,
+          "value": 2,
+          "reason": "Column 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 23,
+          "value": 1,
+          "reason": "Row 4 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 25,
+          "value": 1,
+          "reason": "Column 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 26,
+          "value": 1,
+          "reason": "Column 3 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 27,
+          "value": 2,
+          "reason": "Row 5 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 28,
+          "value": 1,
+          "reason": "Column 5 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 29,
+          "value": 2,
+          "reason": "Row 5 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 30,
+          "value": 2,
+          "reason": "Column 1 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 32,
+          "value": 1,
+          "reason": "Row 6 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 33,
+          "value": 1,
+          "reason": "Row 6 needs 3 suns and 3 moons."
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "size": 6,
+      "givens": 14,
+      "links": 3,
+      "solutions": 1,
+      "directDeductions": 22,
+      "checkpoint": false,
+      "recipe": "equalH+equalV+quotaH",
+      "proof": [
+        {
+          "cell": 11,
+          "value": 2,
+          "rule": "equal",
+          "axis": "row",
+          "line": 2,
+          "supports": [
+            10
+          ]
+        },
+        {
+          "cell": 5,
+          "value": 2,
+          "rule": "equal",
+          "axis": "column",
+          "line": 6,
+          "supports": [
+            11
+          ]
+        },
+        {
+          "cell": 0,
+          "value": 1,
+          "rule": "quota",
+          "axis": "row",
+          "line": 1,
+          "supports": [
+            1,
+            2,
+            5
+          ]
+        }
+      ],
+      "walkthrough": [
+        {
+          "cell": 0,
+          "value": 1,
+          "reason": "Row 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 3,
+          "value": 1,
+          "reason": "Row 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 11,
+          "value": 2,
+          "reason": "= requires matching symbols."
+        },
+        {
+          "cell": 5,
+          "value": 2,
+          "reason": "= requires matching symbols."
+        },
+        {
+          "cell": 4,
+          "value": 1,
+          "reason": "Row 1 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 9,
+          "value": 1,
+          "reason": "Row 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 12,
+          "value": 2,
+          "reason": "Column 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 16,
+          "value": 2,
+          "reason": "Column 5 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 14,
+          "value": 1,
+          "reason": "Row 3 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 17,
+          "value": 1,
+          "reason": "Row 3 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 18,
+          "value": 1,
+          "reason": "Column 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 19,
+          "value": 2,
+          "reason": "Row 4 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 7,
+          "value": 1,
+          "reason": "Column 2 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 8,
+          "value": 2,
+          "reason": "Row 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 20,
+          "value": 2,
+          "reason": "Row 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 23,
+          "value": 2,
+          "reason": "Row 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 26,
+          "value": 1,
+          "reason": "Row 5 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 29,
+          "value": 1,
+          "reason": "Row 5 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 30,
+          "value": 2,
+          "reason": "Column 1 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 31,
+          "value": 1,
+          "reason": "Column 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 32,
+          "value": 1,
+          "reason": "Column 3 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 33,
+          "value": 2,
+          "reason": "= requires matching symbols."
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "size": 6,
+      "givens": 17,
+      "links": 2,
+      "solutions": 1,
+      "directDeductions": 19,
+      "checkpoint": true,
+      "recipe": "equalH/equalV",
+      "proof": [
+        {
+          "cell": 31,
+          "value": 1,
+          "rule": "equal",
+          "axis": "row",
+          "line": 6,
+          "supports": [
+            30
+          ]
+        },
+        {
+          "cell": 8,
+          "value": 2,
+          "rule": "equal",
+          "axis": "column",
+          "line": 3,
+          "supports": [
+            14
+          ]
+        }
+      ],
+      "walkthrough": [
+        {
+          "cell": 2,
+          "value": 1,
+          "reason": "Row 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 4,
+          "value": 1,
+          "reason": "Column 5 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 3,
+          "value": 2,
+          "reason": "Row 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 5,
+          "value": 1,
+          "reason": "Row 1 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 8,
+          "value": 2,
+          "reason": "= requires matching symbols."
+        },
+        {
+          "cell": 7,
+          "value": 1,
+          "reason": "Row 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 11,
+          "value": 1,
+          "reason": "Row 2 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 12,
+          "value": 1,
+          "reason": "Row 3 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 13,
+          "value": 1,
+          "reason": "Row 3 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 15,
+          "value": 1,
+          "reason": "Row 3 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 19,
+          "value": 2,
+          "reason": "Row 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 22,
+          "value": 1,
+          "reason": "Column 5 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 23,
+          "value": 2,
+          "reason": "Row 4 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 24,
+          "value": 2,
+          "reason": "Column 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 25,
+          "value": 2,
+          "reason": "Row 5 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 29,
+          "value": 1,
+          "reason": "Row 5 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 31,
+          "value": 1,
+          "reason": "= requires matching symbols."
+        },
+        {
+          "cell": 32,
+          "value": 2,
+          "reason": "Row 6 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 33,
+          "value": 2,
+          "reason": "Row 6 needs 3 suns and 3 moons."
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "size": 6,
+      "givens": 14,
+      "links": 2,
+      "solutions": 1,
+      "directDeductions": 22,
+      "checkpoint": false,
+      "recipe": "equalH+oppositeV",
+      "proof": [
+        {
+          "cell": 33,
+          "value": 1,
+          "rule": "equal",
+          "axis": "row",
+          "line": 6,
+          "supports": [
+            34
+          ]
+        },
+        {
+          "cell": 27,
+          "value": 2,
+          "rule": "opposite",
+          "axis": "column",
+          "line": 4,
+          "supports": [
+            33
+          ]
+        }
+      ],
+      "walkthrough": [
+        {
+          "cell": 10,
+          "value": 1,
+          "reason": "Row 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 11,
+          "value": 1,
+          "reason": "Row 2 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 13,
+          "value": 2,
+          "reason": "Column 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 18,
+          "value": 2,
+          "reason": "Column 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 19,
+          "value": 1,
+          "reason": "Column 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 22,
+          "value": 2,
+          "reason": "Column 5 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 27,
+          "value": 2,
+          "reason": "Row 5 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 31,
+          "value": 2,
+          "reason": "Column 2 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 33,
+          "value": 1,
+          "reason": "= requires matching symbols."
+        },
+        {
+          "cell": 32,
+          "value": 2,
+          "reason": "Row 6 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 30,
+          "value": 1,
+          "reason": "Row 6 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 0,
+          "value": 2,
+          "reason": "Column 1 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 35,
+          "value": 2,
+          "reason": "Row 6 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 23,
+          "value": 1,
+          "reason": "Column 6 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 17,
+          "value": 2,
+          "reason": "Column 6 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 5,
+          "value": 1,
+          "reason": "Column 6 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 14,
+          "value": 1,
+          "reason": "Row 3 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 15,
+          "value": 1,
+          "reason": "Row 3 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 20,
+          "value": 2,
+          "reason": "Column 3 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 2,
+          "value": 1,
+          "reason": "Column 3 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 3,
+          "value": 2,
+          "reason": "Row 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 21,
+          "value": 1,
+          "reason": "Row 4 cannot contain three identical symbols together."
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "size": 6,
+      "givens": 14,
+      "links": 3,
+      "solutions": 1,
+      "directDeductions": 22,
+      "checkpoint": false,
+      "recipe": "equalH+equalV+quotaH",
+      "proof": [
+        {
+          "cell": 13,
+          "value": 1,
+          "rule": "equal",
+          "axis": "row",
+          "line": 3,
+          "supports": [
+            12
+          ]
+        },
+        {
+          "cell": 19,
+          "value": 1,
+          "rule": "equal",
+          "axis": "column",
+          "line": 2,
+          "supports": [
+            13
+          ]
+        },
+        {
+          "cell": 22,
+          "value": 2,
+          "rule": "quota",
+          "axis": "row",
+          "line": 4,
+          "supports": [
+            19,
+            21,
+            23
+          ]
+        }
+      ],
+      "walkthrough": [
+        {
+          "cell": 8,
+          "value": 1,
+          "reason": "Column 3 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 10,
+          "value": 2,
+          "reason": "\u00d7 requires opposite symbols."
+        },
+        {
+          "cell": 13,
+          "value": 1,
+          "reason": "= requires matching symbols."
+        },
+        {
+          "cell": 15,
+          "value": 2,
+          "reason": "Row 3 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 3,
+          "value": 1,
+          "reason": "Column 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 0,
+          "value": 2,
+          "reason": "Row 1 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 1,
+          "value": 2,
+          "reason": "Row 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 4,
+          "value": 2,
+          "reason": "Row 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 18,
+          "value": 2,
+          "reason": "Column 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 19,
+          "value": 1,
+          "reason": "= requires matching symbols."
+        },
+        {
+          "cell": 7,
+          "value": 2,
+          "reason": "Column 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 6,
+          "value": 1,
+          "reason": "Row 2 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 22,
+          "value": 2,
+          "reason": "Row 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 25,
+          "value": 2,
+          "reason": "Column 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 26,
+          "value": 1,
+          "reason": "Column 3 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 27,
+          "value": 2,
+          "reason": "Column 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 28,
+          "value": 1,
+          "reason": "Column 5 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 29,
+          "value": 2,
+          "reason": "Row 5 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 30,
+          "value": 2,
+          "reason": "Column 1 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 32,
+          "value": 2,
+          "reason": "Row 6 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 34,
+          "value": 1,
+          "reason": "Column 5 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 35,
+          "value": 2,
+          "reason": "Row 6 cannot contain three identical symbols together."
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "size": 6,
+      "givens": 14,
+      "links": 3,
+      "solutions": 1,
+      "directDeductions": 22,
+      "checkpoint": false,
+      "recipe": "equalV+gapH",
+      "proof": [
+        {
+          "cell": 11,
+          "value": 2,
+          "rule": "equal",
+          "axis": "column",
+          "line": 6,
+          "supports": [
+            17
+          ]
+        },
+        {
+          "cell": 10,
+          "value": 1,
+          "rule": "gap",
+          "axis": "row",
+          "line": 2,
+          "supports": [
+            9,
+            11
+          ]
+        }
+      ],
+      "walkthrough": [
+        {
+          "cell": 10,
+          "value": 1,
+          "reason": "\u00d7 requires opposite symbols."
+        },
+        {
+          "cell": 11,
+          "value": 2,
+          "reason": "= requires matching symbols."
+        },
+        {
+          "cell": 5,
+          "value": 1,
+          "reason": "Column 6 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 15,
+          "value": 1,
+          "reason": "Row 3 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 13,
+          "value": 2,
+          "reason": "Row 3 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 12,
+          "value": 1,
+          "reason": "Row 3 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 6,
+          "value": 2,
+          "reason": "Column 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 7,
+          "value": 1,
+          "reason": "Row 2 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 20,
+          "value": 2,
+          "reason": "\u00d7 requires opposite symbols."
+        },
+        {
+          "cell": 21,
+          "value": 1,
+          "reason": "Row 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 3,
+          "value": 2,
+          "reason": "Column 4 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 1,
+          "value": 1,
+          "reason": "Row 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 4,
+          "value": 1,
+          "reason": "Row 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 0,
+          "value": 2,
+          "reason": "Row 1 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 19,
+          "value": 2,
+          "reason": "Row 4 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 24,
+          "value": 2,
+          "reason": "Column 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 25,
+          "value": 1,
+          "reason": "Column 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 27,
+          "value": 2,
+          "reason": "Row 5 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 29,
+          "value": 2,
+          "reason": "Row 5 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 30,
+          "value": 1,
+          "reason": "Row 6 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 34,
+          "value": 2,
+          "reason": "Column 5 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 35,
+          "value": 1,
+          "reason": "Row 6 needs 3 suns and 3 moons."
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "size": 6,
+      "givens": 14,
+      "links": 2,
+      "solutions": 1,
+      "directDeductions": 22,
+      "checkpoint": false,
+      "recipe": "equalH+quotaV+pairH",
+      "proof": [
+        {
+          "cell": 28,
+          "value": 1,
+          "rule": "equal",
+          "axis": "row",
+          "line": 5,
+          "supports": [
+            29
+          ]
+        },
+        {
+          "cell": 34,
+          "value": 2,
+          "rule": "quota",
+          "axis": "column",
+          "line": 5,
+          "supports": [
+            4,
+            16,
+            28
+          ]
+        },
+        {
+          "cell": 35,
+          "value": 1,
+          "rule": "pair",
+          "axis": "row",
+          "line": 6,
+          "supports": [
+            33,
+            34
+          ]
+        }
+      ],
+      "walkthrough": [
+        {
+          "cell": 21,
+          "value": 1,
+          "reason": "Row 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 15,
+          "value": 2,
+          "reason": "Column 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 14,
+          "value": 1,
+          "reason": "Row 3 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 28,
+          "value": 1,
+          "reason": "= requires matching symbols."
+        },
+        {
+          "cell": 24,
+          "value": 2,
+          "reason": "Row 5 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 26,
+          "value": 2,
+          "reason": "Row 5 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 27,
+          "value": 2,
+          "reason": "Row 5 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 3,
+          "value": 1,
+          "reason": "Column 4 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 2,
+          "value": 2,
+          "reason": "Row 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 8,
+          "value": 1,
+          "reason": "Column 3 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 7,
+          "value": 2,
+          "reason": "Row 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 1,
+          "value": 1,
+          "reason": "Column 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 0,
+          "value": 2,
+          "reason": "Row 1 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 11,
+          "value": 2,
+          "reason": "Row 2 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 17,
+          "value": 1,
+          "reason": "\u00d7 requires opposite symbols."
+        },
+        {
+          "cell": 12,
+          "value": 2,
+          "reason": "Row 3 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 18,
+          "value": 1,
+          "reason": "Column 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 23,
+          "value": 2,
+          "reason": "Row 4 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 30,
+          "value": 1,
+          "reason": "Column 1 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 31,
+          "value": 2,
+          "reason": "Row 6 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 34,
+          "value": 2,
+          "reason": "Column 5 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 35,
+          "value": 1,
+          "reason": "Row 6 cannot contain three identical symbols together."
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "size": 6,
+      "givens": 14,
+      "links": 3,
+      "solutions": 1,
+      "directDeductions": 22,
+      "checkpoint": false,
+      "recipe": "equalH+equalV+oppositeH+quotaV",
+      "proof": [
+        {
+          "cell": 12,
+          "value": 2,
+          "rule": "equal",
+          "axis": "row",
+          "line": 3,
+          "supports": [
+            13
+          ]
+        },
+        {
+          "cell": 18,
+          "value": 2,
+          "rule": "equal",
+          "axis": "column",
+          "line": 1,
+          "supports": [
+            12
+          ]
+        },
+        {
+          "cell": 19,
+          "value": 1,
+          "rule": "opposite",
+          "axis": "row",
+          "line": 4,
+          "supports": [
+            18
+          ]
+        },
+        {
+          "cell": 31,
+          "value": 2,
+          "rule": "quota",
+          "axis": "column",
+          "line": 2,
+          "supports": [
+            1,
+            7,
+            19
+          ]
+        }
+      ],
+      "walkthrough": [
+        {
+          "cell": 8,
+          "value": 2,
+          "reason": "Row 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 11,
+          "value": 2,
+          "reason": "Column 6 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 12,
+          "value": 2,
+          "reason": "= requires matching symbols."
+        },
+        {
+          "cell": 6,
+          "value": 1,
+          "reason": "Column 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 10,
+          "value": 2,
+          "reason": "Row 2 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 4,
+          "value": 1,
+          "reason": "Column 5 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 14,
+          "value": 1,
+          "reason": "Row 3 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 16,
+          "value": 1,
+          "reason": "Column 5 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 15,
+          "value": 2,
+          "reason": "Row 3 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 18,
+          "value": 2,
+          "reason": "= requires matching symbols."
+        },
+        {
+          "cell": 19,
+          "value": 1,
+          "reason": "\u00d7 requires opposite symbols."
+        },
+        {
+          "cell": 20,
+          "value": 2,
+          "reason": "Column 3 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 22,
+          "value": 1,
+          "reason": "Column 5 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 21,
+          "value": 2,
+          "reason": "Row 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 3,
+          "value": 1,
+          "reason": "Column 4 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 2,
+          "value": 2,
+          "reason": "Row 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 25,
+          "value": 2,
+          "reason": "Row 5 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 27,
+          "value": 1,
+          "reason": "Column 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 29,
+          "value": 2,
+          "reason": "Row 5 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 31,
+          "value": 2,
+          "reason": "Column 2 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 32,
+          "value": 1,
+          "reason": "Row 6 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 35,
+          "value": 1,
+          "reason": "Row 6 cannot contain three identical symbols together."
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "size": 6,
+      "givens": 15,
+      "links": 3,
+      "solutions": 1,
+      "directDeductions": 21,
+      "checkpoint": false,
+      "recipe": "oppositeH+quotaV",
+      "proof": [
+        {
+          "cell": 13,
+          "value": 2,
+          "rule": "opposite",
+          "axis": "row",
+          "line": 3,
+          "supports": [
+            14
+          ]
+        },
+        {
+          "cell": 19,
+          "value": 1,
+          "rule": "quota",
+          "axis": "column",
+          "line": 2,
+          "supports": [
+            13,
+            25,
+            31
+          ]
+        }
+      ],
+      "walkthrough": [
+        {
+          "cell": 3,
+          "value": 1,
+          "reason": "Row 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 10,
+          "value": 2,
+          "reason": "\u00d7 requires opposite symbols."
+        },
+        {
+          "cell": 13,
+          "value": 2,
+          "reason": "\u00d7 requires opposite symbols."
+        },
+        {
+          "cell": 7,
+          "value": 1,
+          "reason": "Column 2 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 8,
+          "value": 2,
+          "reason": "Row 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 6,
+          "value": 1,
+          "reason": "Row 2 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 0,
+          "value": 2,
+          "reason": "Column 1 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 5,
+          "value": 1,
+          "reason": "Row 1 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 12,
+          "value": 2,
+          "reason": "Column 1 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 15,
+          "value": 2,
+          "reason": "Column 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 16,
+          "value": 1,
+          "reason": "Row 3 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 18,
+          "value": 2,
+          "reason": "Column 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 19,
+          "value": 1,
+          "reason": "Column 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 20,
+          "value": 1,
+          "reason": "\u00d7 requires opposite symbols."
+        },
+        {
+          "cell": 21,
+          "value": 2,
+          "reason": "Row 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 23,
+          "value": 2,
+          "reason": "Column 6 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 22,
+          "value": 1,
+          "reason": "Row 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 28,
+          "value": 2,
+          "reason": "Row 5 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 32,
+          "value": 1,
+          "reason": "Column 3 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 33,
+          "value": 2,
+          "reason": "Row 6 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 35,
+          "value": 2,
+          "reason": "Row 6 needs 3 suns and 3 moons."
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "size": 6,
+      "givens": 15,
+      "links": 2,
+      "solutions": 1,
+      "directDeductions": 21,
+      "checkpoint": false,
+      "recipe": "oppositeV+pairH",
+      "proof": [
+        {
+          "cell": 11,
+          "value": 2,
+          "rule": "opposite",
+          "axis": "column",
+          "line": 6,
+          "supports": [
+            17
+          ]
+        },
+        {
+          "cell": 9,
+          "value": 1,
+          "rule": "pair",
+          "axis": "row",
+          "line": 2,
+          "supports": [
+            10,
+            11
+          ]
+        }
+      ],
+      "walkthrough": [
+        {
+          "cell": 11,
+          "value": 2,
+          "reason": "\u00d7 requires opposite symbols."
+        },
+        {
+          "cell": 8,
+          "value": 1,
+          "reason": "Row 2 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 9,
+          "value": 1,
+          "reason": "Row 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 12,
+          "value": 2,
+          "reason": "Column 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 13,
+          "value": 1,
+          "reason": "Column 2 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 16,
+          "value": 1,
+          "reason": "Column 5 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 14,
+          "value": 2,
+          "reason": "Row 3 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 15,
+          "value": 2,
+          "reason": "Row 3 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 19,
+          "value": 1,
+          "reason": "Column 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 20,
+          "value": 2,
+          "reason": "Row 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 23,
+          "value": 2,
+          "reason": "Row 4 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 24,
+          "value": 2,
+          "reason": "\u00d7 requires opposite symbols."
+        },
+        {
+          "cell": 26,
+          "value": 1,
+          "reason": "Row 5 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 2,
+          "value": 2,
+          "reason": "Column 3 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 3,
+          "value": 1,
+          "reason": "Row 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 27,
+          "value": 1,
+          "reason": "Row 5 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 29,
+          "value": 1,
+          "reason": "Row 5 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 5,
+          "value": 2,
+          "reason": "Column 6 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 0,
+          "value": 1,
+          "reason": "Row 1 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 30,
+          "value": 2,
+          "reason": "Row 6 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 33,
+          "value": 2,
+          "reason": "Row 6 cannot contain three identical symbols together."
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "size": 6,
+      "givens": 13,
+      "links": 2,
+      "solutions": 1,
+      "directDeductions": 23,
+      "checkpoint": false,
+      "recipe": "oppositeH+oppositeH",
+      "proof": [
+        {
+          "cell": 16,
+          "value": 2,
+          "rule": "opposite",
+          "axis": "row",
+          "line": 3,
+          "supports": [
+            15
+          ]
+        },
+        {
+          "cell": 17,
+          "value": 1,
+          "rule": "opposite",
+          "axis": "row",
+          "line": 3,
+          "supports": [
+            16
+          ]
+        }
+      ],
+      "walkthrough": [
+        {
+          "cell": 5,
+          "value": 1,
+          "reason": "Row 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 7,
+          "value": 1,
+          "reason": "Row 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 10,
+          "value": 1,
+          "reason": "Row 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 16,
+          "value": 2,
+          "reason": "\u00d7 requires opposite symbols."
+        },
+        {
+          "cell": 17,
+          "value": 1,
+          "reason": "\u00d7 requires opposite symbols."
+        },
+        {
+          "cell": 11,
+          "value": 2,
+          "reason": "Column 6 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 6,
+          "value": 1,
+          "reason": "Row 2 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 0,
+          "value": 2,
+          "reason": "Column 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 1,
+          "value": 1,
+          "reason": "Row 1 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 13,
+          "value": 2,
+          "reason": "Row 3 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 14,
+          "value": 2,
+          "reason": "Row 3 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 18,
+          "value": 2,
+          "reason": "Column 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 22,
+          "value": 1,
+          "reason": "Column 5 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 19,
+          "value": 2,
+          "reason": "Row 4 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 24,
+          "value": 2,
+          "reason": "Column 1 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 25,
+          "value": 1,
+          "reason": "Column 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 27,
+          "value": 1,
+          "reason": "Column 4 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 26,
+          "value": 2,
+          "reason": "Row 5 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 28,
+          "value": 1,
+          "reason": "Column 5 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 29,
+          "value": 2,
+          "reason": "Row 5 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 31,
+          "value": 2,
+          "reason": "Column 2 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 32,
+          "value": 1,
+          "reason": "Column 3 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 35,
+          "value": 2,
+          "reason": "Row 6 needs 3 suns and 3 moons."
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "size": 6,
+      "givens": 13,
+      "links": 4,
+      "solutions": 1,
+      "directDeductions": 23,
+      "checkpoint": false,
+      "recipe": "oppositeH+oppositeV+pairH",
+      "proof": [
+        {
+          "cell": 16,
+          "value": 2,
+          "rule": "opposite",
+          "axis": "row",
+          "line": 3,
+          "supports": [
+            15
+          ]
+        },
+        {
+          "cell": 10,
+          "value": 1,
+          "rule": "opposite",
+          "axis": "column",
+          "line": 5,
+          "supports": [
+            16
+          ]
+        },
+        {
+          "cell": 9,
+          "value": 2,
+          "rule": "pair",
+          "axis": "row",
+          "line": 2,
+          "supports": [
+            10,
+            11
+          ]
+        }
+      ],
+      "walkthrough": [
+        {
+          "cell": 5,
+          "value": 2,
+          "reason": "Column 6 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 3,
+          "value": 1,
+          "reason": "Row 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 9,
+          "value": 2,
+          "reason": "Column 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 8,
+          "value": 1,
+          "reason": "Row 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 2,
+          "value": 2,
+          "reason": "Column 3 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 0,
+          "value": 1,
+          "reason": "Row 1 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 1,
+          "value": 1,
+          "reason": "Row 1 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 6,
+          "value": 2,
+          "reason": "Column 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 10,
+          "value": 1,
+          "reason": "Row 2 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 13,
+          "value": 2,
+          "reason": "Row 3 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 14,
+          "value": 2,
+          "reason": "Row 3 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 16,
+          "value": 2,
+          "reason": "\u00d7 requires opposite symbols."
+        },
+        {
+          "cell": 19,
+          "value": 1,
+          "reason": "Column 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 18,
+          "value": 2,
+          "reason": "Row 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 21,
+          "value": 2,
+          "reason": "\u00d7 requires opposite symbols."
+        },
+        {
+          "cell": 23,
+          "value": 2,
+          "reason": "Row 4 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 28,
+          "value": 2,
+          "reason": "Column 5 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 27,
+          "value": 1,
+          "reason": "Row 5 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 29,
+          "value": 1,
+          "reason": "Column 6 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 24,
+          "value": 2,
+          "reason": "Row 5 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 30,
+          "value": 1,
+          "reason": "Column 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 31,
+          "value": 2,
+          "reason": "Row 6 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 33,
+          "value": 2,
+          "reason": "\u00d7 requires opposite symbols."
+        }
+      ]
+    },
+    {
+      "id": 45,
+      "size": 6,
+      "givens": 17,
+      "links": 2,
+      "solutions": 1,
+      "directDeductions": 19,
+      "checkpoint": true,
+      "recipe": "oppositeH/oppositeV",
+      "proof": [
+        {
+          "cell": 27,
+          "value": 2,
+          "rule": "opposite",
+          "axis": "row",
+          "line": 5,
+          "supports": [
+            26
+          ]
+        },
+        {
+          "cell": 12,
+          "value": 2,
+          "rule": "opposite",
+          "axis": "column",
+          "line": 1,
+          "supports": [
+            18
+          ]
+        }
+      ],
+      "walkthrough": [
+        {
+          "cell": 5,
+          "value": 2,
+          "reason": "Column 6 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 12,
+          "value": 2,
+          "reason": "\u00d7 requires opposite symbols."
+        },
+        {
+          "cell": 0,
+          "value": 1,
+          "reason": "Column 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 20,
+          "value": 2,
+          "reason": "Column 3 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 8,
+          "value": 1,
+          "reason": "Column 3 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 2,
+          "value": 2,
+          "reason": "Column 3 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 7,
+          "value": 2,
+          "reason": "Row 2 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 19,
+          "value": 1,
+          "reason": "Row 4 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 21,
+          "value": 1,
+          "reason": "Row 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 24,
+          "value": 2,
+          "reason": "Row 5 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 25,
+          "value": 2,
+          "reason": "Row 5 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 1,
+          "value": 1,
+          "reason": "Column 2 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 27,
+          "value": 2,
+          "reason": "\u00d7 requires opposite symbols."
+        },
+        {
+          "cell": 3,
+          "value": 1,
+          "reason": "Column 4 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 4,
+          "value": 2,
+          "reason": "Row 1 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 15,
+          "value": 1,
+          "reason": "Column 4 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 16,
+          "value": 2,
+          "reason": "Row 3 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 30,
+          "value": 1,
+          "reason": "Row 6 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 34,
+          "value": 1,
+          "reason": "Row 6 cannot contain three identical symbols together."
+        }
+      ]
+    },
+    {
+      "id": 46,
+      "size": 6,
+      "givens": 13,
+      "links": 3,
+      "solutions": 1,
+      "directDeductions": 23,
+      "checkpoint": false,
+      "recipe": "oppositeH+equalV+oppositeH",
+      "proof": [
+        {
+          "cell": 13,
+          "value": 2,
+          "rule": "opposite",
+          "axis": "row",
+          "line": 3,
+          "supports": [
+            12
+          ]
+        },
+        {
+          "cell": 19,
+          "value": 2,
+          "rule": "equal",
+          "axis": "column",
+          "line": 2,
+          "supports": [
+            13
+          ]
+        },
+        {
+          "cell": 20,
+          "value": 1,
+          "rule": "opposite",
+          "axis": "row",
+          "line": 4,
+          "supports": [
+            19
+          ]
+        }
+      ],
+      "walkthrough": [
+        {
+          "cell": 13,
+          "value": 2,
+          "reason": "\u00d7 requires opposite symbols."
+        },
+        {
+          "cell": 15,
+          "value": 2,
+          "reason": "Row 3 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 17,
+          "value": 2,
+          "reason": "Row 3 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 5,
+          "value": 1,
+          "reason": "Column 6 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 18,
+          "value": 2,
+          "reason": "Column 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 19,
+          "value": 2,
+          "reason": "= requires matching symbols."
+        },
+        {
+          "cell": 1,
+          "value": 1,
+          "reason": "Column 2 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 7,
+          "value": 1,
+          "reason": "Column 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 8,
+          "value": 2,
+          "reason": "Row 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 10,
+          "value": 1,
+          "reason": "Row 2 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 4,
+          "value": 2,
+          "reason": "Column 5 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 20,
+          "value": 1,
+          "reason": "\u00d7 requires opposite symbols."
+        },
+        {
+          "cell": 22,
+          "value": 2,
+          "reason": "Row 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 23,
+          "value": 1,
+          "reason": "Row 4 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 25,
+          "value": 1,
+          "reason": "Column 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 26,
+          "value": 2,
+          "reason": "Row 5 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 32,
+          "value": 1,
+          "reason": "Row 6 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 2,
+          "value": 2,
+          "reason": "Column 3 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 3,
+          "value": 1,
+          "reason": "Row 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 27,
+          "value": 2,
+          "reason": "Column 4 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 28,
+          "value": 1,
+          "reason": "Row 5 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 34,
+          "value": 2,
+          "reason": "Column 5 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 35,
+          "value": 1,
+          "reason": "Row 6 cannot contain three identical symbols together."
+        }
+      ]
+    },
+    {
+      "id": 47,
+      "size": 6,
+      "givens": 13,
+      "links": 4,
+      "solutions": 1,
+      "directDeductions": 23,
+      "checkpoint": false,
+      "recipe": "oppositeH+quotaV",
+      "proof": [
+        {
+          "cell": 23,
+          "value": 2,
+          "rule": "opposite",
+          "axis": "row",
+          "line": 4,
+          "supports": [
+            22
+          ]
+        },
+        {
+          "cell": 11,
+          "value": 1,
+          "rule": "quota",
+          "axis": "column",
+          "line": 6,
+          "supports": [
+            5,
+            23,
+            29
+          ]
+        }
+      ],
+      "walkthrough": [
+        {
+          "cell": 8,
+          "value": 1,
+          "reason": "Row 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 10,
+          "value": 2,
+          "reason": "Column 5 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 6,
+          "value": 1,
+          "reason": "Row 2 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 11,
+          "value": 1,
+          "reason": "\u00d7 requires opposite symbols."
+        },
+        {
+          "cell": 12,
+          "value": 2,
+          "reason": "Column 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 14,
+          "value": 2,
+          "reason": "\u00d7 requires opposite symbols."
+        },
+        {
+          "cell": 13,
+          "value": 1,
+          "reason": "Row 3 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 16,
+          "value": 2,
+          "reason": "Column 5 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 15,
+          "value": 1,
+          "reason": "Row 3 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 17,
+          "value": 1,
+          "reason": "Row 3 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 23,
+          "value": 2,
+          "reason": "\u00d7 requires opposite symbols."
+        },
+        {
+          "cell": 25,
+          "value": 2,
+          "reason": "Column 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 1,
+          "value": 1,
+          "reason": "Column 2 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 2,
+          "value": 2,
+          "reason": "\u00d7 requires opposite symbols."
+        },
+        {
+          "cell": 3,
+          "value": 2,
+          "reason": "Row 1 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 26,
+          "value": 1,
+          "reason": "Column 3 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 27,
+          "value": 2,
+          "reason": "Row 5 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 21,
+          "value": 1,
+          "reason": "Column 4 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 18,
+          "value": 2,
+          "reason": "Row 4 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 24,
+          "value": 1,
+          "reason": "Row 5 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 32,
+          "value": 1,
+          "reason": "Row 6 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 34,
+          "value": 2,
+          "reason": "Row 6 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 35,
+          "value": 1,
+          "reason": "Row 6 needs 3 suns and 3 moons."
+        }
+      ]
+    },
+    {
+      "id": 48,
+      "size": 6,
+      "givens": 13,
+      "links": 2,
+      "solutions": 1,
+      "directDeductions": 23,
+      "checkpoint": false,
+      "recipe": "oppositeV+gapH",
+      "proof": [
+        {
+          "cell": 32,
+          "value": 2,
+          "rule": "opposite",
+          "axis": "column",
+          "line": 3,
+          "supports": [
+            26
+          ]
+        },
+        {
+          "cell": 31,
+          "value": 1,
+          "rule": "gap",
+          "axis": "row",
+          "line": 6,
+          "supports": [
+            30,
+            32
+          ]
+        }
+      ],
+      "walkthrough": [
+        {
+          "cell": 3,
+          "value": 1,
+          "reason": "Row 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 10,
+          "value": 2,
+          "reason": "Column 5 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 9,
+          "value": 1,
+          "reason": "Row 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 15,
+          "value": 2,
+          "reason": "Column 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 21,
+          "value": 2,
+          "reason": "Row 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 20,
+          "value": 1,
+          "reason": "Row 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 14,
+          "value": 2,
+          "reason": "Column 3 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 8,
+          "value": 1,
+          "reason": "Column 3 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 7,
+          "value": 2,
+          "reason": "Row 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 13,
+          "value": 1,
+          "reason": "\u00d7 requires opposite symbols."
+        },
+        {
+          "cell": 17,
+          "value": 1,
+          "reason": "Row 3 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 18,
+          "value": 2,
+          "reason": "Row 4 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 0,
+          "value": 1,
+          "reason": "Column 1 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 25,
+          "value": 2,
+          "reason": "Row 5 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 1,
+          "value": 1,
+          "reason": "Column 2 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 5,
+          "value": 2,
+          "reason": "Row 1 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 27,
+          "value": 1,
+          "reason": "Column 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 28,
+          "value": 2,
+          "reason": "Row 5 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 31,
+          "value": 1,
+          "reason": "Column 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 32,
+          "value": 2,
+          "reason": "\u00d7 requires opposite symbols."
+        },
+        {
+          "cell": 33,
+          "value": 2,
+          "reason": "Column 4 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 34,
+          "value": 1,
+          "reason": "Row 6 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 35,
+          "value": 1,
+          "reason": "Row 6 needs 3 suns and 3 moons."
+        }
+      ]
+    },
+    {
+      "id": 49,
+      "size": 6,
+      "givens": 13,
+      "links": 2,
+      "solutions": 1,
+      "directDeductions": 23,
+      "checkpoint": false,
+      "recipe": "quotaH+oppositeV+oppositeH",
+      "proof": [
+        {
+          "cell": 18,
+          "value": 1,
+          "rule": "quota",
+          "axis": "row",
+          "line": 4,
+          "supports": [
+            20,
+            21,
+            23
+          ]
+        },
+        {
+          "cell": 12,
+          "value": 2,
+          "rule": "opposite",
+          "axis": "column",
+          "line": 1,
+          "supports": [
+            18
+          ]
+        },
+        {
+          "cell": 13,
+          "value": 1,
+          "rule": "opposite",
+          "axis": "row",
+          "line": 3,
+          "supports": [
+            12
+          ]
+        }
+      ],
+      "walkthrough": [
+        {
+          "cell": 5,
+          "value": 1,
+          "reason": "Column 6 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 4,
+          "value": 2,
+          "reason": "Row 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 11,
+          "value": 1,
+          "reason": "Column 6 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 10,
+          "value": 2,
+          "reason": "Row 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 15,
+          "value": 2,
+          "reason": "Column 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 16,
+          "value": 1,
+          "reason": "Row 3 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 18,
+          "value": 1,
+          "reason": "Row 4 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 12,
+          "value": 2,
+          "reason": "\u00d7 requires opposite symbols."
+        },
+        {
+          "cell": 13,
+          "value": 1,
+          "reason": "\u00d7 requires opposite symbols."
+        },
+        {
+          "cell": 14,
+          "value": 1,
+          "reason": "Row 3 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 19,
+          "value": 1,
+          "reason": "Row 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 7,
+          "value": 2,
+          "reason": "Column 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 22,
+          "value": 1,
+          "reason": "Row 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 25,
+          "value": 2,
+          "reason": "Row 5 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 1,
+          "value": 1,
+          "reason": "Column 2 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 0,
+          "value": 2,
+          "reason": "Row 1 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 6,
+          "value": 1,
+          "reason": "Column 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 8,
+          "value": 2,
+          "reason": "Row 2 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 29,
+          "value": 1,
+          "reason": "Column 6 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 24,
+          "value": 2,
+          "reason": "Row 5 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 30,
+          "value": 1,
+          "reason": "Column 1 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 32,
+          "value": 1,
+          "reason": "Column 3 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 33,
+          "value": 2,
+          "reason": "Row 6 cannot contain three identical symbols together."
+        }
+      ]
+    },
+    {
+      "id": 50,
+      "size": 6,
+      "givens": 13,
+      "links": 4,
+      "solutions": 1,
+      "directDeductions": 23,
+      "checkpoint": false,
+      "recipe": "oppositeH+oppositeV+quotaH",
+      "proof": [
+        {
+          "cell": 18,
+          "value": 1,
+          "rule": "opposite",
+          "axis": "row",
+          "line": 4,
+          "supports": [
+            19
+          ]
+        },
+        {
+          "cell": 12,
+          "value": 2,
+          "rule": "opposite",
+          "axis": "column",
+          "line": 1,
+          "supports": [
+            18
+          ]
+        },
+        {
+          "cell": 16,
+          "value": 1,
+          "rule": "quota",
+          "axis": "row",
+          "line": 3,
+          "supports": [
+            12,
+            15,
+            17
+          ]
+        }
+      ],
+      "walkthrough": [
+        {
+          "cell": 4,
+          "value": 2,
+          "reason": "Row 1 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 7,
+          "value": 2,
+          "reason": "Column 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 6,
+          "value": 1,
+          "reason": "Row 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 9,
+          "value": 1,
+          "reason": "\u00d7 requires opposite symbols."
+        },
+        {
+          "cell": 11,
+          "value": 1,
+          "reason": "Column 6 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 10,
+          "value": 2,
+          "reason": "Row 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 12,
+          "value": 2,
+          "reason": "Column 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 14,
+          "value": 1,
+          "reason": "= requires matching symbols."
+        },
+        {
+          "cell": 16,
+          "value": 1,
+          "reason": "Row 3 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 18,
+          "value": 1,
+          "reason": "\u00d7 requires opposite symbols."
+        },
+        {
+          "cell": 21,
+          "value": 1,
+          "reason": "Column 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 22,
+          "value": 1,
+          "reason": "Column 5 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 20,
+          "value": 2,
+          "reason": "Row 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 24,
+          "value": 2,
+          "reason": "Column 1 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 25,
+          "value": 1,
+          "reason": "Row 5 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 26,
+          "value": 1,
+          "reason": "Row 5 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 29,
+          "value": 1,
+          "reason": "Row 5 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 30,
+          "value": 2,
+          "reason": "Column 1 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 31,
+          "value": 2,
+          "reason": "Column 2 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 32,
+          "value": 1,
+          "reason": "Row 6 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 33,
+          "value": 2,
+          "reason": "Column 4 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 34,
+          "value": 1,
+          "reason": "Row 6 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 35,
+          "value": 1,
+          "reason": "Row 6 needs 3 suns and 3 moons."
+        }
+      ]
+    },
+    {
+      "id": 51,
+      "size": 6,
+      "givens": 15,
+      "links": 2,
+      "solutions": 1,
+      "directDeductions": 21,
+      "checkpoint": false,
+      "recipe": "pairH+quotaV",
+      "proof": [
+        {
+          "cell": 6,
+          "value": 1,
+          "rule": "pair",
+          "axis": "row",
+          "line": 2,
+          "supports": [
+            7,
+            8
+          ]
+        },
+        {
+          "cell": 30,
+          "value": 2,
+          "rule": "quota",
+          "axis": "column",
+          "line": 1,
+          "supports": [
+            6,
+            12,
+            24
+          ]
+        }
+      ],
+      "walkthrough": [
+        {
+          "cell": 0,
+          "value": 2,
+          "reason": "\u00d7 requires opposite symbols."
+        },
+        {
+          "cell": 2,
+          "value": 1,
+          "reason": "\u00d7 requires opposite symbols."
+        },
+        {
+          "cell": 4,
+          "value": 2,
+          "reason": "Row 1 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 6,
+          "value": 1,
+          "reason": "Row 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 9,
+          "value": 1,
+          "reason": "Row 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 10,
+          "value": 1,
+          "reason": "Column 5 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 11,
+          "value": 2,
+          "reason": "Row 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 16,
+          "value": 1,
+          "reason": "Column 5 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 21,
+          "value": 2,
+          "reason": "Row 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 15,
+          "value": 1,
+          "reason": "Column 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 13,
+          "value": 2,
+          "reason": "Row 3 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 14,
+          "value": 2,
+          "reason": "Row 3 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 17,
+          "value": 2,
+          "reason": "Row 3 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 23,
+          "value": 1,
+          "reason": "Row 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 26,
+          "value": 1,
+          "reason": "Column 3 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 25,
+          "value": 2,
+          "reason": "Row 5 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 28,
+          "value": 1,
+          "reason": "Column 5 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 29,
+          "value": 2,
+          "reason": "Row 5 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 30,
+          "value": 2,
+          "reason": "Column 1 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 31,
+          "value": 1,
+          "reason": "Row 6 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 35,
+          "value": 1,
+          "reason": "Row 6 needs 3 suns and 3 moons."
+        }
+      ]
+    },
+    {
+      "id": 52,
+      "size": 6,
+      "givens": 15,
+      "links": 3,
+      "solutions": 1,
+      "directDeductions": 21,
+      "checkpoint": false,
+      "recipe": "quotaV+pairH",
+      "proof": [
+        {
+          "cell": 19,
+          "value": 2,
+          "rule": "quota",
+          "axis": "column",
+          "line": 2,
+          "supports": [
+            7,
+            13,
+            31
+          ]
+        },
+        {
+          "cell": 18,
+          "value": 1,
+          "rule": "pair",
+          "axis": "row",
+          "line": 4,
+          "supports": [
+            19,
+            20
+          ]
+        }
+      ],
+      "walkthrough": [
+        {
+          "cell": 1,
+          "value": 2,
+          "reason": "Column 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 2,
+          "value": 1,
+          "reason": "Column 3 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 3,
+          "value": 2,
+          "reason": "Row 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 12,
+          "value": 2,
+          "reason": "Row 3 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 15,
+          "value": 2,
+          "reason": "Row 3 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 9,
+          "value": 1,
+          "reason": "\u00d7 requires opposite symbols."
+        },
+        {
+          "cell": 10,
+          "value": 2,
+          "reason": "Row 2 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 11,
+          "value": 2,
+          "reason": "Row 2 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 5,
+          "value": 1,
+          "reason": "Column 6 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 0,
+          "value": 2,
+          "reason": "Row 1 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 16,
+          "value": 2,
+          "reason": "= requires matching symbols."
+        },
+        {
+          "cell": 17,
+          "value": 1,
+          "reason": "Row 3 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 18,
+          "value": 1,
+          "reason": "Column 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 19,
+          "value": 2,
+          "reason": "Column 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 21,
+          "value": 1,
+          "reason": "Row 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 25,
+          "value": 2,
+          "reason": "\u00d7 requires opposite symbols."
+        },
+        {
+          "cell": 26,
+          "value": 1,
+          "reason": "Row 5 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 28,
+          "value": 2,
+          "reason": "Row 5 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 29,
+          "value": 1,
+          "reason": "Row 5 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 30,
+          "value": 1,
+          "reason": "Row 6 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 34,
+          "value": 1,
+          "reason": "Row 6 cannot contain three identical symbols together."
+        }
+      ]
+    },
+    {
+      "id": 53,
+      "size": 6,
+      "givens": 13,
+      "links": 3,
+      "solutions": 1,
+      "directDeductions": 23,
+      "checkpoint": false,
+      "recipe": "quotaH+pairV",
+      "proof": [
+        {
+          "cell": 20,
+          "value": 1,
+          "rule": "quota",
+          "axis": "row",
+          "line": 4,
+          "supports": [
+            19,
+            21,
+            22
+          ]
+        },
+        {
+          "cell": 26,
+          "value": 2,
+          "rule": "pair",
+          "axis": "column",
+          "line": 3,
+          "supports": [
+            14,
+            20
+          ]
+        }
+      ],
+      "walkthrough": [
+        {
+          "cell": 8,
+          "value": 2,
+          "reason": "Row 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 11,
+          "value": 1,
+          "reason": "\u00d7 requires opposite symbols."
+        },
+        {
+          "cell": 6,
+          "value": 2,
+          "reason": "Row 2 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 10,
+          "value": 2,
+          "reason": "Row 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 12,
+          "value": 1,
+          "reason": "Column 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 13,
+          "value": 2,
+          "reason": "Row 3 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 1,
+          "value": 1,
+          "reason": "Column 2 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 2,
+          "value": 2,
+          "reason": "Row 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 5,
+          "value": 1,
+          "reason": "Row 1 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 15,
+          "value": 2,
+          "reason": "Column 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 16,
+          "value": 1,
+          "reason": "Row 3 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 18,
+          "value": 1,
+          "reason": "\u00d7 requires opposite symbols."
+        },
+        {
+          "cell": 20,
+          "value": 1,
+          "reason": "Row 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 23,
+          "value": 1,
+          "reason": "Row 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 24,
+          "value": 2,
+          "reason": "Column 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 26,
+          "value": 2,
+          "reason": "Column 3 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 27,
+          "value": 1,
+          "reason": "Row 5 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 28,
+          "value": 1,
+          "reason": "\u00d7 requires opposite symbols."
+        },
+        {
+          "cell": 30,
+          "value": 1,
+          "reason": "Column 1 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 32,
+          "value": 1,
+          "reason": "Column 3 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 33,
+          "value": 2,
+          "reason": "Column 4 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 34,
+          "value": 1,
+          "reason": "Column 5 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 35,
+          "value": 2,
+          "reason": "Row 6 needs 3 suns and 3 moons."
+        }
+      ]
+    },
+    {
+      "id": 54,
+      "size": 6,
+      "givens": 13,
+      "links": 2,
+      "solutions": 1,
+      "directDeductions": 23,
+      "checkpoint": false,
+      "recipe": "equalH+quotaV",
+      "proof": [
+        {
+          "cell": 2,
+          "value": 2,
+          "rule": "equal",
+          "axis": "row",
+          "line": 1,
+          "supports": [
+            1
+          ]
+        },
+        {
+          "cell": 14,
+          "value": 1,
+          "rule": "quota",
+          "axis": "column",
+          "line": 3,
+          "supports": [
+            2,
+            8,
+            20
+          ]
+        }
+      ],
+      "walkthrough": [
+        {
+          "cell": 2,
+          "value": 2,
+          "reason": "= requires matching symbols."
+        },
+        {
+          "cell": 0,
+          "value": 1,
+          "reason": "Row 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 4,
+          "value": 1,
+          "reason": "Row 1 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 10,
+          "value": 1,
+          "reason": "= requires matching symbols."
+        },
+        {
+          "cell": 9,
+          "value": 2,
+          "reason": "Row 2 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 11,
+          "value": 2,
+          "reason": "Row 2 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 12,
+          "value": 2,
+          "reason": "Column 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 14,
+          "value": 1,
+          "reason": "Column 3 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 16,
+          "value": 2,
+          "reason": "Column 5 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 13,
+          "value": 1,
+          "reason": "Row 3 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 17,
+          "value": 1,
+          "reason": "Row 3 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 19,
+          "value": 2,
+          "reason": "Column 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 18,
+          "value": 1,
+          "reason": "Row 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 21,
+          "value": 1,
+          "reason": "Row 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 23,
+          "value": 2,
+          "reason": "Row 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 24,
+          "value": 2,
+          "reason": "Column 1 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 25,
+          "value": 1,
+          "reason": "Column 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 26,
+          "value": 1,
+          "reason": "Column 3 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 27,
+          "value": 2,
+          "reason": "Row 5 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 28,
+          "value": 2,
+          "reason": "Column 5 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 29,
+          "value": 1,
+          "reason": "Row 5 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 30,
+          "value": 2,
+          "reason": "Column 1 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 33,
+          "value": 1,
+          "reason": "Row 6 needs 3 suns and 3 moons."
+        }
+      ]
+    },
+    {
+      "id": 55,
+      "size": 6,
+      "givens": 17,
+      "links": 2,
+      "solutions": 1,
+      "directDeductions": 19,
+      "checkpoint": true,
+      "recipe": "quotaH/quotaV",
+      "proof": [
+        {
+          "cell": 9,
+          "value": 1,
+          "rule": "quota",
+          "axis": "row",
+          "line": 2,
+          "supports": [
+            7,
+            10,
+            11
+          ]
+        },
+        {
+          "cell": 8,
+          "value": 1,
+          "rule": "quota",
+          "axis": "column",
+          "line": 3,
+          "supports": [
+            2,
+            14,
+            32
+          ]
+        }
+      ],
+      "walkthrough": [
+        {
+          "cell": 1,
+          "value": 1,
+          "reason": "Row 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 4,
+          "value": 1,
+          "reason": "Column 5 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 3,
+          "value": 2,
+          "reason": "Row 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 6,
+          "value": 1,
+          "reason": "Row 2 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 8,
+          "value": 1,
+          "reason": "Row 2 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 9,
+          "value": 1,
+          "reason": "Row 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 13,
+          "value": 1,
+          "reason": "Row 3 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 17,
+          "value": 1,
+          "reason": "Row 3 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 20,
+          "value": 1,
+          "reason": "\u00d7 requires opposite symbols."
+        },
+        {
+          "cell": 21,
+          "value": 2,
+          "reason": "Column 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 22,
+          "value": 1,
+          "reason": "Column 5 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 24,
+          "value": 1,
+          "reason": "Column 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 25,
+          "value": 2,
+          "reason": "Row 5 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 19,
+          "value": 1,
+          "reason": "Column 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 23,
+          "value": 2,
+          "reason": "Row 4 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 29,
+          "value": 1,
+          "reason": "Row 5 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 30,
+          "value": 1,
+          "reason": "Row 6 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 34,
+          "value": 1,
+          "reason": "Column 5 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 35,
+          "value": 2,
+          "reason": "\u00d7 requires opposite symbols."
+        }
+      ]
+    },
+    {
+      "id": 56,
+      "size": 6,
+      "givens": 13,
+      "links": 4,
+      "solutions": 1,
+      "directDeductions": 23,
+      "checkpoint": false,
+      "recipe": "equalH+equalV+quotaH",
+      "proof": [
+        {
+          "cell": 1,
+          "value": 2,
+          "rule": "equal",
+          "axis": "row",
+          "line": 1,
+          "supports": [
+            2
+          ]
+        },
+        {
+          "cell": 7,
+          "value": 2,
+          "rule": "equal",
+          "axis": "column",
+          "line": 2,
+          "supports": [
+            1
+          ]
+        },
+        {
+          "cell": 9,
+          "value": 1,
+          "rule": "quota",
+          "axis": "row",
+          "line": 2,
+          "supports": [
+            6,
+            7,
+            10
+          ]
+        }
+      ],
+      "walkthrough": [
+        {
+          "cell": 1,
+          "value": 2,
+          "reason": "= requires matching symbols."
+        },
+        {
+          "cell": 0,
+          "value": 1,
+          "reason": "Row 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 3,
+          "value": 1,
+          "reason": "Row 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 4,
+          "value": 1,
+          "reason": "Row 1 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 7,
+          "value": 2,
+          "reason": "= requires matching symbols."
+        },
+        {
+          "cell": 9,
+          "value": 1,
+          "reason": "Row 2 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 12,
+          "value": 1,
+          "reason": "Column 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 14,
+          "value": 2,
+          "reason": "Row 3 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 15,
+          "value": 2,
+          "reason": "Row 3 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 17,
+          "value": 2,
+          "reason": "Row 3 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 19,
+          "value": 2,
+          "reason": "\u00d7 requires opposite symbols."
+        },
+        {
+          "cell": 20,
+          "value": 1,
+          "reason": "Row 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 21,
+          "value": 2,
+          "reason": "Row 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 23,
+          "value": 1,
+          "reason": "Row 4 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 25,
+          "value": 1,
+          "reason": "Column 2 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 28,
+          "value": 2,
+          "reason": "Column 5 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 32,
+          "value": 1,
+          "reason": "= requires matching symbols."
+        },
+        {
+          "cell": 30,
+          "value": 2,
+          "reason": "Row 6 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 24,
+          "value": 1,
+          "reason": "Column 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 29,
+          "value": 2,
+          "reason": "Row 5 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 33,
+          "value": 2,
+          "reason": "Row 6 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 34,
+          "value": 2,
+          "reason": "Column 5 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 35,
+          "value": 1,
+          "reason": "Row 6 cannot contain three identical symbols together."
+        }
+      ]
+    },
+    {
+      "id": 57,
+      "size": 6,
+      "givens": 13,
+      "links": 2,
+      "solutions": 1,
+      "directDeductions": 23,
+      "checkpoint": false,
+      "recipe": "oppositeH+quotaV",
+      "proof": [
+        {
+          "cell": 35,
+          "value": 1,
+          "rule": "opposite",
+          "axis": "row",
+          "line": 6,
+          "supports": [
+            34
+          ]
+        },
+        {
+          "cell": 23,
+          "value": 2,
+          "rule": "quota",
+          "axis": "column",
+          "line": 6,
+          "supports": [
+            11,
+            17,
+            35
+          ]
+        }
+      ],
+      "walkthrough": [
+        {
+          "cell": 5,
+          "value": 2,
+          "reason": "Column 6 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 4,
+          "value": 1,
+          "reason": "\u00d7 requires opposite symbols."
+        },
+        {
+          "cell": 12,
+          "value": 2,
+          "reason": "Row 3 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 14,
+          "value": 2,
+          "reason": "Row 3 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 16,
+          "value": 2,
+          "reason": "Row 3 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 21,
+          "value": 2,
+          "reason": "Column 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 3,
+          "value": 1,
+          "reason": "Column 4 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 2,
+          "value": 2,
+          "reason": "Row 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 0,
+          "value": 1,
+          "reason": "Row 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 8,
+          "value": 1,
+          "reason": "Column 3 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 23,
+          "value": 2,
+          "reason": "Column 6 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 22,
+          "value": 1,
+          "reason": "Row 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 28,
+          "value": 2,
+          "reason": "Row 5 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 10,
+          "value": 1,
+          "reason": "Column 5 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 6,
+          "value": 2,
+          "reason": "Row 2 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 7,
+          "value": 2,
+          "reason": "Row 2 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 18,
+          "value": 1,
+          "reason": "Column 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 19,
+          "value": 1,
+          "reason": "Column 2 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 20,
+          "value": 2,
+          "reason": "Row 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 24,
+          "value": 1,
+          "reason": "Row 5 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 31,
+          "value": 1,
+          "reason": "Row 6 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 32,
+          "value": 1,
+          "reason": "Row 6 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 35,
+          "value": 1,
+          "reason": "\u00d7 requires opposite symbols."
+        }
+      ]
+    },
+    {
+      "id": 58,
+      "size": 6,
+      "givens": 13,
+      "links": 3,
+      "solutions": 1,
+      "directDeductions": 23,
+      "checkpoint": false,
+      "recipe": "quotaH+quotaV+quotaH",
+      "proof": [
+        {
+          "cell": 1,
+          "value": 2,
+          "rule": "quota",
+          "axis": "row",
+          "line": 1,
+          "supports": [
+            2,
+            3,
+            5
+          ]
+        },
+        {
+          "cell": 31,
+          "value": 1,
+          "rule": "quota",
+          "axis": "column",
+          "line": 2,
+          "supports": [
+            1,
+            13,
+            25
+          ]
+        },
+        {
+          "cell": 32,
+          "value": 2,
+          "rule": "quota",
+          "axis": "row",
+          "line": 6,
+          "supports": [
+            30,
+            31,
+            34
+          ]
+        }
+      ],
+      "walkthrough": [
+        {
+          "cell": 0,
+          "value": 2,
+          "reason": "Row 1 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 1,
+          "value": 2,
+          "reason": "Row 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 7,
+          "value": 1,
+          "reason": "Column 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 8,
+          "value": 2,
+          "reason": "Row 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 10,
+          "value": 1,
+          "reason": "Column 5 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 6,
+          "value": 2,
+          "reason": "Row 2 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 11,
+          "value": 2,
+          "reason": "Row 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 12,
+          "value": 1,
+          "reason": "Row 3 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 14,
+          "value": 1,
+          "reason": "Row 3 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 17,
+          "value": 1,
+          "reason": "Row 3 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 19,
+          "value": 1,
+          "reason": "Column 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 20,
+          "value": 2,
+          "reason": "\u00d7 requires opposite symbols."
+        },
+        {
+          "cell": 22,
+          "value": 2,
+          "reason": "Column 5 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 21,
+          "value": 1,
+          "reason": "Row 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 24,
+          "value": 2,
+          "reason": "= requires matching symbols."
+        },
+        {
+          "cell": 18,
+          "value": 1,
+          "reason": "Column 1 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 23,
+          "value": 2,
+          "reason": "Row 4 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 27,
+          "value": 2,
+          "reason": "\u00d7 requires opposite symbols."
+        },
+        {
+          "cell": 29,
+          "value": 1,
+          "reason": "Row 5 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 31,
+          "value": 1,
+          "reason": "Column 2 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 32,
+          "value": 2,
+          "reason": "Row 6 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 33,
+          "value": 2,
+          "reason": "Row 6 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 35,
+          "value": 2,
+          "reason": "Row 6 needs 3 suns and 3 moons."
+        }
+      ]
+    },
+    {
+      "id": 59,
+      "size": 6,
+      "givens": 13,
+      "links": 4,
+      "solutions": 1,
+      "directDeductions": 23,
+      "checkpoint": false,
+      "recipe": "pairH+quotaV+pairH+quotaV",
+      "proof": [
+        {
+          "cell": 6,
+          "value": 1,
+          "rule": "pair",
+          "axis": "row",
+          "line": 2,
+          "supports": [
+            7,
+            8
+          ]
+        },
+        {
+          "cell": 0,
+          "value": 2,
+          "rule": "quota",
+          "axis": "column",
+          "line": 1,
+          "supports": [
+            6,
+            24,
+            30
+          ]
+        },
+        {
+          "cell": 2,
+          "value": 1,
+          "rule": "pair",
+          "axis": "row",
+          "line": 1,
+          "supports": [
+            0,
+            1
+          ]
+        },
+        {
+          "cell": 26,
+          "value": 2,
+          "rule": "quota",
+          "axis": "column",
+          "line": 3,
+          "supports": [
+            2,
+            14,
+            20
+          ]
+        }
+      ],
+      "walkthrough": [
+        {
+          "cell": 5,
+          "value": 1,
+          "reason": "Column 6 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 6,
+          "value": 1,
+          "reason": "Row 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 0,
+          "value": 2,
+          "reason": "\u00d7 requires opposite symbols."
+        },
+        {
+          "cell": 2,
+          "value": 1,
+          "reason": "Row 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 9,
+          "value": 1,
+          "reason": "Row 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 10,
+          "value": 1,
+          "reason": "Row 2 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 12,
+          "value": 2,
+          "reason": "Row 3 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 15,
+          "value": 2,
+          "reason": "Row 3 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 16,
+          "value": 1,
+          "reason": "= requires matching symbols."
+        },
+        {
+          "cell": 4,
+          "value": 2,
+          "reason": "Column 5 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 3,
+          "value": 1,
+          "reason": "Row 1 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 18,
+          "value": 2,
+          "reason": "Column 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 22,
+          "value": 2,
+          "reason": "Column 5 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 19,
+          "value": 1,
+          "reason": "Row 4 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 23,
+          "value": 1,
+          "reason": "Row 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 25,
+          "value": 2,
+          "reason": "Column 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 26,
+          "value": 2,
+          "reason": "Column 3 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 29,
+          "value": 1,
+          "reason": "Row 5 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 31,
+          "value": 1,
+          "reason": "Column 2 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 32,
+          "value": 2,
+          "reason": "= requires matching symbols."
+        },
+        {
+          "cell": 33,
+          "value": 2,
+          "reason": "Column 4 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 34,
+          "value": 1,
+          "reason": "Row 6 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 35,
+          "value": 2,
+          "reason": "\u00d7 requires opposite symbols."
+        }
+      ]
+    },
+    {
+      "id": 60,
+      "size": 6,
+      "givens": 13,
+      "links": 2,
+      "solutions": 1,
+      "directDeductions": 23,
+      "checkpoint": false,
+      "recipe": "quotaH+gapV+oppositeH",
+      "proof": [
+        {
+          "cell": 23,
+          "value": 2,
+          "rule": "quota",
+          "axis": "row",
+          "line": 4,
+          "supports": [
+            19,
+            21,
+            22
+          ]
+        },
+        {
+          "cell": 29,
+          "value": 1,
+          "rule": "gap",
+          "axis": "column",
+          "line": 6,
+          "supports": [
+            23,
+            35
+          ]
+        },
+        {
+          "cell": 28,
+          "value": 2,
+          "rule": "opposite",
+          "axis": "row",
+          "line": 5,
+          "supports": [
+            29
+          ]
+        }
+      ],
+      "walkthrough": [
+        {
+          "cell": 2,
+          "value": 2,
+          "reason": "Row 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 0,
+          "value": 1,
+          "reason": "Row 1 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 14,
+          "value": 1,
+          "reason": "Row 3 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 18,
+          "value": 2,
+          "reason": "Row 4 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 6,
+          "value": 1,
+          "reason": "Column 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 20,
+          "value": 2,
+          "reason": "Row 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 8,
+          "value": 1,
+          "reason": "Column 3 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 7,
+          "value": 2,
+          "reason": "Row 2 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 9,
+          "value": 2,
+          "reason": "\u00d7 requires opposite symbols."
+        },
+        {
+          "cell": 23,
+          "value": 2,
+          "reason": "Row 4 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 11,
+          "value": 1,
+          "reason": "Column 6 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 10,
+          "value": 2,
+          "reason": "Row 2 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 16,
+          "value": 1,
+          "reason": "Column 5 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 15,
+          "value": 2,
+          "reason": "Row 3 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 24,
+          "value": 1,
+          "reason": "Column 1 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 28,
+          "value": 2,
+          "reason": "Column 5 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 27,
+          "value": 1,
+          "reason": "Row 5 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 29,
+          "value": 1,
+          "reason": "\u00d7 requires opposite symbols."
+        },
+        {
+          "cell": 25,
+          "value": 2,
+          "reason": "Row 5 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 30,
+          "value": 2,
+          "reason": "Column 1 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 31,
+          "value": 1,
+          "reason": "Column 2 needs 3 suns and 3 moons."
+        },
+        {
+          "cell": 33,
+          "value": 2,
+          "reason": "Row 6 cannot contain three identical symbols together."
+        },
+        {
+          "cell": 34,
+          "value": 1,
+          "reason": "Row 6 cannot contain three identical symbols together."
+        }
+      ]
+    }
+  ]
+}
