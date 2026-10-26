@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Tango
+namespace Soluna
 {
     // Geometry keeps both symbols legible without relying on platform emoji fonts.
     [ExecuteAlways,RequireComponent(typeof(CanvasRenderer))]

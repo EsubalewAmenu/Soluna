@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "designRows": 500,
+  "implemented": 10,
+  "planned": 490,
+  "distinctIdeaTitles": 500,
+  "version": "1.0.0",
+  "androidVersionCode": 1,
+  "iosBuildNumber": "1",
+  "applicationId": "com.herma.solunagame",
+  "productionAndroidAdIdsConfigured": true,
+  "renamedAssetGuidsPreserved": 45,
+  "oldGameSourceReferences": 0,
+  "standaloneRuntimeChecks": 733,
+  "unityAssertions": 912,
+  "uiCompletionChecks": [
+    1,
+    4,
+    5,
+    7,
+    10
+  ],
+  "nativeAdDelivery": "Not tested on a physical device"
+}

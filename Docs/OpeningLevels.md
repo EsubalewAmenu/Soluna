@@ -1,6 +1,6 @@
-# Opening 10 levels — Tango (working title)
+# Opening 10 levels — Soluna
 
-Recommended final name: **Soluna**. This is a creative suggestion; store and trademark availability has not been checked.
+The game is named **Soluna**.
 
 Original authored puzzles using the rules described by [LinkedIn Help](https://www.linkedin.com/help/linkedin/answer/a6861672/). No boards were copied. Every row and column has equal numbers of sun and moon; triples are forbidden; = matches and × differs. Identical rows are allowed: there is no extra binary-puzzle uniqueness-of-rows rule.
 

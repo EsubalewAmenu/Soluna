@@ -1,2 +1,2 @@
-PASS: 713 checks against the actual C# TangoPuzzle.cs. All ten unique puzzles solve by direct rules; givens, cycle, Undo, undoable Clear, atomic drag, revision-safe restore, conflicts, and answer-independent hints pass.
-Unity UI validation was not executed: local Unity licensing IPC could not initialize.
+PASS: 733 checks against the actual C# puzzle engine and ad policy. All ten unique puzzles solve by direct rules; givens, cycle, Undo, undoable Clear, atomic drag, revision-safe restore, conflicts, and answer-independent hints, production/test unit routing, hint credits and ad thresholds pass.
+For Unity-specific interaction results, see Docs/unity-validation.txt when present.

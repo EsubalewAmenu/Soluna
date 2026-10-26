@@ -46,3 +46,8 @@ rc.apk
 Keystore/
 *.keystore
 *.jks
+
+# Python authoring caches and Unity crash dumps
+__pycache__/
+*.py[cod]
+mono_crash.*

@@ -24,6 +24,6 @@ def png(path,n,notification=False):
     path.write_bytes(b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR',struct.pack('>IIBBBBB',n,n,8,6,0,0,0))+chunk(b'IDAT',zlib.compress(b''.join(rows),9))+chunk(b'IEND',b''))
 
 if __name__=='__main__':
-    png(ROOT/'Assets/Art/TangoIcon.png',512)
-    png(ROOT/'Assets/Art/TangoAppStoreIcon.png',1024)
-    png(ROOT/'Assets/Art/TangoNotificationSun.png',96,True)
+    png(ROOT/'Assets/Art/SolunaIcon.png',512)
+    png(ROOT/'Assets/Art/SolunaAppStoreIcon.png',1024)
+    png(ROOT/'Assets/Art/SolunaNotificationSun.png',96,True)

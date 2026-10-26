@@ -1,4 +1,4 @@
-"""Deterministic original Tango boards, uniqueness proof and direct-rule walkthroughs.
+"""Deterministic original Soluna boards, uniqueness proof and direct-rule walkthroughs.
 Run from the project root: python3 Tools/Authoring/generate_opening.py
 No downloaded puzzles or external dependencies.
 """
@@ -103,9 +103,9 @@ SPECS=[
 
 
 def generate():
-    out=ROOT/'Assets/Resources/TangoLevels';out.mkdir(exist_ok=True)
-    doc=['# Opening 10 levels — Tango (working title)','',
-         'Recommended final name: **Soluna**. This is a creative suggestion; store and trademark availability has not been checked.','',
+    out=ROOT/'Assets/Resources/SolunaLevels';out.mkdir(exist_ok=True)
+    doc=['# Opening 10 levels — Soluna','',
+         'The game is named **Soluna**.','',
          'Original authored puzzles using the rules described by [LinkedIn Help](https://www.linkedin.com/help/linkedin/answer/a6861672/). No boards were copied. Every row and column has equal numbers of sun and moon; triples are forbidden; = matches and × differs. Identical rows are allowed: there is no extra binary-puzzle uniqueness-of-rows rule.','',
          'Campaign target: 500. This build ships only levels 1–10. Difficulty labels are provisional design targets, not playtest measurements. Levels 1–4 use 4×4; levels 5–10 use 6×6. Each board has exactly one solution and a complete direct-rule solve; no guessing or hidden solution lookup is needed.','',
          'Legend: S = sun, M = moon, . = editable blank. Coordinates are one-based. All shown starting symbols are immutable. Each level includes a reproducible walkthrough, not just an intended answer.','']

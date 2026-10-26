@@ -1,0 +1,2 @@
+PASS: 912 assertions. Ten unique puzzles, direct-rule solve walkthroughs, immutable givens, cycle/Undo/Clear, atomic drag, revision-safe saves, row/column quotas, triples, links, ad thresholds/gap, daily rotation, and share copy.
+PASS: UI button solve and completion checks for levels 1, 4, 5, 7, 10; portrait previews rendered. Preferences restored.

@@ -43,7 +43,7 @@
         },
         "DrawableResources": [
             {
-                "Id": "tango_sun",
+                "Id": "soluna_sun",
                 "Type": 0,
                 "Asset": {
                     "fileID": 2800000,

@@ -1,0 +1,14 @@
+{
+  "name": "Soluna.Editor",
+  "rootNamespace": "Soluna.Editor",
+  "references": [
+    "Soluna",
+    "UnityEngine.UI",
+    "Unity.InputSystem",
+    "Unity.Notifications"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "autoReferenced": true
+}

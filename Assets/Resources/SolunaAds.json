@@ -1,0 +1,12 @@
+{
+  "useTestAds": false,
+  "androidBanner": "ca-app-pub-8011674951494696/4291484168",
+  "androidInterstitial": "ca-app-pub-8011674951494696/1565460508",
+  "androidRewarded": "ca-app-pub-8011674951494696/6339063005",
+  "iosBanner": "",
+  "iosInterstitial": "",
+  "iosRewarded": "",
+  "underAgeOfConsent": false,
+  "childDirected": false,
+  "iosUseTestAds": true
+}
