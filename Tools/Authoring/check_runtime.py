@@ -15,7 +15,7 @@ with tempfile.TemporaryDirectory(prefix='soluna-runtime-') as tmp:
     out=Path(tmp)/'RuntimeChecks.dll'
     args=['-nologo','-target:exe','-out:'+str(out)]
     args += ['-r:'+str(p) for p in FRAMEWORK.glob('*.dll')]
-    args += [str(ROOT/'Assets/Scripts/SolunaPuzzle.cs'),str(ROOT/'Assets/Scripts/SolunaAdPolicy.cs'),str(ROOT/'Tools/Authoring/RuntimeChecks.cs')]
+    args += [str(ROOT/'Assets/Scripts/SolunaPuzzle.cs'),str(ROOT/'Assets/Scripts/SolunaLinkedLogic.cs'),str(ROOT/'Assets/Scripts/SolunaAdPolicy.cs'),str(ROOT/'Tools/Authoring/RuntimeChecks.cs')]
     subprocess.run([str(DOTNET),str(CSC),*args],check=True,cwd=ROOT)
     out.with_suffix('.runtimeconfig.json').write_text(json.dumps({'runtimeOptions':{'tfm':'net6.0','framework':{'name':'Microsoft.NETCore.App','version':FRAMEWORK.name}}}))
     subprocess.run([str(DOTNET),str(out)],check=True,cwd=ROOT)

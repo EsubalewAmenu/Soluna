@@ -1,0 +1,121 @@
+{
+  "id": 464,
+  "size": 6,
+  "revision": 1,
+  "title": "Gentle Crescent \u2014 Bent Connection",
+  "focus": "mixed",
+  "introduction": "A compact review: use pairs, gaps, links and three of each symbol per line.",
+  "givens": [
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    2,
+    1,
+    2,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    2
+  ],
+  "solution": [
+    2,
+    1,
+    2,
+    2,
+    1,
+    1,
+    2,
+    2,
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1,
+    2,
+    2,
+    2,
+    1,
+    2,
+    1,
+    1,
+    2,
+    1,
+    2,
+    1,
+    2,
+    2,
+    1,
+    1,
+    2,
+    1,
+    1,
+    2,
+    2
+  ],
+  "links": [
+    {
+      "a": 3,
+      "b": 9,
+      "same": true
+    },
+    {
+      "a": 4,
+      "b": 5,
+      "same": true
+    },
+    {
+      "a": 8,
+      "b": 14,
+      "same": false
+    },
+    {
+      "a": 10,
+      "b": 11,
+      "same": true
+    },
+    {
+      "a": 10,
+      "b": 16,
+      "same": false
+    },
+    {
+      "a": 13,
+      "b": 19,
+      "same": true
+    },
+    {
+      "a": 23,
+      "b": 29,
+      "same": false
+    }
+  ]
+}

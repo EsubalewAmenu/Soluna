@@ -1,0 +1,121 @@
+{
+  "id": 299,
+  "size": 6,
+  "revision": 1,
+  "title": "Return to Dusk \u2014 Meeting Proofs",
+  "focus": "mixed",
+  "introduction": "Combine pairs, gaps and links. Each line needs three suns and moons; follow one fact into its crossing line.",
+  "givens": [
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    2,
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    2,
+    0,
+    0,
+    1,
+    0
+  ],
+  "solution": [
+    1,
+    2,
+    1,
+    1,
+    2,
+    2,
+    2,
+    1,
+    2,
+    2,
+    1,
+    1,
+    2,
+    1,
+    2,
+    1,
+    2,
+    1,
+    1,
+    2,
+    1,
+    1,
+    2,
+    2,
+    2,
+    1,
+    2,
+    2,
+    1,
+    1,
+    1,
+    2,
+    1,
+    2,
+    1,
+    2
+  ],
+  "links": [
+    {
+      "a": 9,
+      "b": 15,
+      "same": false
+    },
+    {
+      "a": 11,
+      "b": 17,
+      "same": true
+    },
+    {
+      "a": 14,
+      "b": 20,
+      "same": false
+    },
+    {
+      "a": 27,
+      "b": 28,
+      "same": false
+    },
+    {
+      "a": 27,
+      "b": 33,
+      "same": true
+    },
+    {
+      "a": 29,
+      "b": 35,
+      "same": false
+    },
+    {
+      "a": 31,
+      "b": 32,
+      "same": false
+    }
+  ]
+}

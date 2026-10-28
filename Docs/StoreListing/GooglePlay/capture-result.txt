@@ -1,0 +1,1 @@
+PASS: four 1080x1920 RGB screenshots rendered from the runtime UI. Fresh levels 1, 31, 81 and 151; no hint previews or editor ad simulation. Player preferences restored after capture.

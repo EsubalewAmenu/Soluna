@@ -1,0 +1,121 @@
+{
+  "id": 296,
+  "size": 6,
+  "revision": 1,
+  "title": "Return to Dusk \u2014 Separated Counts",
+  "focus": "mixed",
+  "introduction": "Combine pairs, gaps and links. Each line needs three suns and moons; follow one fact into its crossing line.",
+  "givens": [
+    0,
+    1,
+    2,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    2,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0
+  ],
+  "solution": [
+    1,
+    1,
+    2,
+    2,
+    1,
+    2,
+    1,
+    2,
+    1,
+    2,
+    1,
+    2,
+    2,
+    1,
+    2,
+    1,
+    2,
+    1,
+    1,
+    2,
+    1,
+    2,
+    1,
+    2,
+    2,
+    2,
+    1,
+    1,
+    2,
+    1,
+    2,
+    1,
+    2,
+    1,
+    2,
+    1
+  ],
+  "links": [
+    {
+      "a": 1,
+      "b": 7,
+      "same": false
+    },
+    {
+      "a": 4,
+      "b": 5,
+      "same": false
+    },
+    {
+      "a": 8,
+      "b": 14,
+      "same": false
+    },
+    {
+      "a": 10,
+      "b": 16,
+      "same": false
+    },
+    {
+      "a": 14,
+      "b": 20,
+      "same": false
+    },
+    {
+      "a": 21,
+      "b": 22,
+      "same": false
+    },
+    {
+      "a": 28,
+      "b": 34,
+      "same": true
+    }
+  ]
+}

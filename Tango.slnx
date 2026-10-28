@@ -1,0 +1,4 @@
+﻿<Solution>
+  <Project Path="Soluna.csproj" />
+  <Project Path="Soluna.Editor.csproj" />
+</Solution>

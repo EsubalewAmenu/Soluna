@@ -1,0 +1,121 @@
+{
+  "id": 368,
+  "size": 6,
+  "revision": 1,
+  "title": "Shorter Night \u2014 Backward Connection",
+  "focus": "mixed",
+  "introduction": "A compact review: use pairs, gaps, links and three of each symbol per line.",
+  "givens": [
+    0,
+    1,
+    1,
+    2,
+    1,
+    0,
+    0,
+    2,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    0
+  ],
+  "solution": [
+    2,
+    1,
+    1,
+    2,
+    1,
+    2,
+    2,
+    2,
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1,
+    2,
+    2,
+    2,
+    2,
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1,
+    2,
+    2,
+    1,
+    2,
+    2,
+    1,
+    2,
+    1
+  ],
+  "links": [
+    {
+      "a": 0,
+      "b": 6,
+      "same": true
+    },
+    {
+      "a": 16,
+      "b": 22,
+      "same": false
+    },
+    {
+      "a": 20,
+      "b": 26,
+      "same": false
+    },
+    {
+      "a": 21,
+      "b": 22,
+      "same": false
+    },
+    {
+      "a": 22,
+      "b": 23,
+      "same": true
+    },
+    {
+      "a": 31,
+      "b": 32,
+      "same": true
+    },
+    {
+      "a": 34,
+      "b": 35,
+      "same": false
+    }
+  ]
+}

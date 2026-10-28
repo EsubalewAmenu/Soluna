@@ -273,7 +273,7 @@ namespace Soluna
                     if(Application.isPlaying){completionPending=true;StartCoroutine(CompletionAd());}
                 }
                 message.text=IsDaily?"Daily puzzle complete · "+SolunaDaily.Streak(DateTime.Today)+" day streak. Come back tomorrow!":SelectedLevel<SolunaCampaign.Levels.Length?
-                    "Beautifully solved. Your next puzzle is ready.":"All "+SolunaCampaign.Levels.Length+" available puzzles complete! More levels are planned.";
+                    "Beautifully solved. Your next puzzle is ready.":"All "+SolunaCampaign.Levels.Length+" Soluna puzzles complete. Beautifully balanced!";
             }
             ShowRemainingGroup();Save();Refresh();
             if(Puzzle.Solved&&!Application.isPlaying)ShowCompletionPopup();

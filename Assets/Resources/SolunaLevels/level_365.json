@@ -1,0 +1,121 @@
+{
+  "id": 365,
+  "size": 6,
+  "revision": 1,
+  "title": "Shorter Night \u2014 Quiet Checkpoint",
+  "focus": "mixed",
+  "introduction": "A compact review: use pairs, gaps, links and three of each symbol per line.",
+  "givens": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    2,
+    0,
+    0,
+    0,
+    1,
+    2,
+    0,
+    0,
+    2,
+    0,
+    2,
+    0,
+    0,
+    1,
+    0,
+    2,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    2,
+    2,
+    2,
+    2,
+    0,
+    0,
+    2,
+    0
+  ],
+  "solution": [
+    1,
+    1,
+    2,
+    2,
+    1,
+    2,
+    2,
+    1,
+    1,
+    2,
+    1,
+    2,
+    1,
+    2,
+    2,
+    1,
+    2,
+    1,
+    2,
+    1,
+    2,
+    2,
+    1,
+    1,
+    1,
+    2,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1,
+    2,
+    1
+  ],
+  "links": [
+    {
+      "a": 0,
+      "b": 1,
+      "same": true
+    },
+    {
+      "a": 3,
+      "b": 9,
+      "same": true
+    },
+    {
+      "a": 4,
+      "b": 5,
+      "same": false
+    },
+    {
+      "a": 7,
+      "b": 13,
+      "same": false
+    },
+    {
+      "a": 12,
+      "b": 13,
+      "same": false
+    },
+    {
+      "a": 15,
+      "b": 16,
+      "same": false
+    },
+    {
+      "a": 22,
+      "b": 23,
+      "same": true
+    }
+  ]
+}

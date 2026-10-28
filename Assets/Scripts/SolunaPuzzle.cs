@@ -33,14 +33,14 @@ namespace Soluna
             if(CountSolutions()!=1)throw new ArgumentException("Puzzle must have exactly one solution.");
             var board=(int[])givens.Clone();int cell,value;string reason;
             while(SolunaLogic.Deduction(this,board,out cell,out value,out reason))board[cell]=value;
-            if(board.Any(v=>v==0))throw new ArgumentException("Opening campaign must be solvable with direct logical deductions.");
+            if(board.Any(v=>v==0))throw new ArgumentException("Campaign puzzles must be solvable with explained logical deductions.");
         }
         public int CountSolutions(int limit=2)=>SolunaLogic.Count(this,givens,limit);
     }
     public static class SolunaCampaign
     {
         public const int PlannedLevelCount=500;
-        public const int ReleasedLevelCount=160;
+        public const int ReleasedLevelCount=500;
         private static SolunaLevel[] cached;
         public static SolunaLevel[] Levels
         {
@@ -81,6 +81,7 @@ namespace Soluna
         }
         public static bool Deduction(SolunaLevel level,int[] cells,out int cell,out int value,out string reason)
         {
+            if(level.id>=261&&(level.focus=="parity"||level.focus=="finale"||(level.id>=311&&level.focus=="chains"))&&SolunaLinkedLogic.PathDeduction(level,cells,out cell,out value,out reason))return true;
             for(int i=0;i<cells.Length;i++)if(cells[i]==0)
             {
                 int mask=Mask(level,cells,i);
@@ -90,7 +91,57 @@ namespace Soluna
                 reason="R"+(i/level.size+1)+" C"+(i%level.size+1)+" must be a "+(value==1?"sun":"moon")+". "+reason;
                 return true;
             }
-            cell=-1;value=0;reason="Look for a pair, a gap, a completed symbol count, or a link.";return false;
+            if(level.id>=261&&SolunaLinkedLogic.BudgetDeduction(level,cells,out cell,out value,out reason))return true;
+            if(LineDeduction(level,cells,out cell,out value,out reason))return true;
+            cell=-1;value=0;reason="Look for a pair, a gap, a completed count, a link, or agreement among legal line patterns.";return false;
+        }
+        // Enumerate one line only. This proves agreement from the published rules;
+        // it never reads the authored answer or searches full-board solutions.
+        public static bool LineDeduction(SolunaLevel level,int[] cells,out int cell,out int value,out string reason)
+        {
+            cell=-1;value=0;reason="";
+            if(Conflicts(level,cells).Count>0)return false;
+            int n=level.size;
+            for(int axis=0;axis<2;axis++)for(int line=0;line<n;line++)
+            {
+                int[] indices=Enumerable.Range(0,n).Select(p=>axis==0?line*n+p:p*n+line).ToArray();
+                if(indices.All(i=>cells[i]!=0))continue;
+                var options=LinePatterns(level,cells,axis,line);
+                if(options.Count==0){cell=-1;value=0;reason="";return false;} // No inference on an inconsistent board.
+                if(cell>=0)continue;
+                for(int p=0;p<n;p++)if(cells[indices[p]]==0)
+                {
+                    int agreed=options[0][p];
+                    if(options.Any(pattern=>pattern[p]!=agreed))continue;
+                    cell=indices[p];value=agreed;
+                    string name=(axis==0?"row ":"column ")+(line+1);
+                    reason="R"+(cell/n+1)+" C"+(cell%n+1)+" must be a "+(value==1?"sun":"moon")+". "+
+                        "All legal patterns for "+name+" agree here ("+options.Count+" remaining). Balance, triples, clues, links and crossing cells filter the patterns.";
+                    break;
+                }
+            }
+            return cell>=0;
+        }
+        public static List<int[]> LinePatterns(SolunaLevel level,int[] cells,int axis,int line)
+        {
+            int n=level.size;
+            if(axis<0||axis>1||line<0||line>=n)throw new ArgumentOutOfRangeException();
+            var results=new List<int[]>();
+            int[] trial=(int[])cells.Clone();
+            for(int bits=0;bits<(1<<n);bits++)
+            {
+                int suns=0;var pattern=new int[n];bool matches=true;
+                for(int p=0;p<n;p++)
+                {
+                    int i=axis==0?line*n+p:p*n+line;
+                    int symbol=(bits&(1<<p))==0?1:2;pattern[p]=symbol;if(symbol==1)suns++;
+                    if(cells[i]!=0&&cells[i]!=symbol){matches=false;break;}
+                    trial[i]=symbol;
+                }
+                if(!matches||suns!=n/2||Conflicts(level,trial).Count>0)continue;
+                results.Add(pattern);
+            }
+            return results;
         }
         private static string Violation(SolunaLevel level,int[] cells)
         {

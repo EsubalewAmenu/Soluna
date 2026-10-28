@@ -45,12 +45,45 @@ public static class RuntimeChecks
             puzzle.BeginMarkStroke();foreach(int i in Enumerable.Range(0,puzzle.Cells.Length).Where(i=>!puzzle.IsGiven(i)).Take(3))puzzle.Paint(i,1);puzzle.EndMarkStroke();puzzle.Undo();Check(puzzle.Cells.SequenceEqual(level.givens),"Atomic drag");
             var hint=puzzle.GroupedHint();Check(puzzle.Cells.SequenceEqual(level.givens),"Hint mutated");
             int[] answer=level.solution;level.solution=new int[answer.Length];var blind=puzzle.GroupedHint();Check(blind.Cells.SequenceEqual(hint.Cells)&&blind.Value==hint.Value,"Hint answer dependency");level.solution=answer;
-            int steps=0;
+            int steps=0,lineSteps=0,budgetSteps=0,pathSteps=0;
             while(!puzzle.Solved)
             {
-                hint=puzzle.GroupedHint();Check(hint.Cells.Length==1&&hint.Value>0,"Stalled hint");int cell=hint.Cells[0];Check(hint.Value==answer[cell],"Bad deduction");puzzle.Paint(cell,hint.Value);Check(++steps<=answer.Length,"Hint loop");
+                var unchanged=(int[])puzzle.Cells.Clone();
+                hint=puzzle.GroupedHint();Check(hint.Cells.Length==1&&hint.Value>0,"Stalled hint");int cell=hint.Cells[0];Check(hint.Value==answer[cell],"Bad deduction");
+                Check(unchanged.SequenceEqual(puzzle.Cells),"Hint must not mutate intermediate board");
+                if(hint.Message.Contains("legal patterns"))
+                {
+                    lineSteps++;
+                    Check(SolunaLogic.Mask(level,puzzle.Cells,cell)==6,"Line hint should go beyond a direct placement");
+                    level.solution=new int[answer.Length];var independent=puzzle.GroupedHint();level.solution=answer;
+                    Check(independent.Cells.SequenceEqual(hint.Cells)&&independent.Value==hint.Value&&independent.Message==hint.Message,"Line consensus reads answer");
+                    bool witness=false;
+                    for(int axis=0;axis<2;axis++)
+                    {
+                        int line=axis==0?cell/level.size:cell%level.size,position=axis==0?cell%level.size:cell/level.size;
+                        var patterns=SolunaLogic.LinePatterns(level,puzzle.Cells,axis,line);
+                        if(patterns.Count>0&&patterns.All(p=>p[position]==hint.Value))witness=true;
+                    }
+                    Check(witness,"Consensus hint has no agreeing line patterns");
+                    Check(unchanged.SequenceEqual(puzzle.Cells),"Pattern enumeration mutated board");
+                }
+                if(hint.Message.Contains("Linked groups")||hint.Message.Contains("Linked path"))
+                {
+                    if(hint.Message.Contains("Linked groups"))budgetSteps++;else pathSteps++;
+                    level.solution=new int[answer.Length];var blindAdvanced=puzzle.GroupedHint();level.solution=answer;
+                    Check(blindAdvanced.Cells.SequenceEqual(hint.Cells)&&blindAdvanced.Value==hint.Value&&blindAdvanced.Message==hint.Message,"Linked reasoning depends on authored answer");
+                    Check(unchanged.SequenceEqual(puzzle.Cells),"Linked reasoning mutated board");
+                }
+                puzzle.Paint(cell,hint.Value);Check(++steps<=answer.Length,"Hint loop");
             }
             Check(puzzle.Cells.SequenceEqual(answer),"Wrong result");
+            if(level.id>=251&&level.id<=260)Check(lineSteps>0,"Candidate Lines puzzle never needs line reasoning");
+            if(level.id>=261&&level.focus=="reservation")Check(budgetSteps>0,"Reservation chapter must use a group budget");
+            if(level.id>=261&&(level.focus=="parity"||(level.id>=311&&level.focus=="chains")))Check(pathSteps>0,"Parity chapter must use an anchored path");
+            if(level.id>=261&&(level.focus=="line"||level.focus=="consensus"||(level.id>=401&&level.id<=410)))Check(lineSteps>0,"Line chapter must use pattern agreement");
+            if(level.id>=471&&level.id<=480||level.focus=="finale")Check(lineSteps>0,"Assembly and finale puzzles require a pattern comparison");
+            if(new[]{496,497,499,500}.Contains(level.id))Check(budgetSteps>0,"Finale budget is missing");
+            if(new[]{497,499,500}.Contains(level.id))Check(pathSteps>0,"Finale path is missing");
             Console.WriteLine($"Level {level.id}: unique, {steps} deductions, state controls pass");
         }
         var test=new SolunaLevel{size=6,links=Array.Empty<SolunaLink>()};var cells=new int[36];cells[0]=cells[1]=cells[2]=1;Check(SolunaLogic.Conflicts(test,cells).SetEquals(new[]{0,1,2}),"Horizontal triples");
@@ -65,6 +98,69 @@ public static class RuntimeChecks
         Check(SolunaLogic.Conflicts(wide,wideCells).Count==5,"8x8 column quota");
         wideCells[48]=0;Check(SolunaLogic.Conflicts(wide,wideCells).Count==0,"Four moons in 8x8 column allowed");
         Check(levels.Where(l=>l.id>=151&&l.id<=160).Count(l=>l.size==8)==10,"Wider Horizon board sizes");
+        Check(levels.Where(l=>l.id>=161&&l.id<=210).Count(l=>l.size==8)==50,"New 161-210 chapters must contain fifty 8x8 boards");
+        Check(levels.Where(l=>l.id>=211&&l.id<=220).Count(l=>l.size==6)==10,"Compact Interlude sizes");
+        Check(levels.Where(l=>l.id>=221&&l.id<=260).Count(l=>l.size==8)==40,"New wider chapters sizes");
+        Check(levels.Where(l=>l.id>=261&&l.id<=310&&l.size==6).Count()==10,"Return to Dusk must contain ten compact boards");
+        Check(levels.Where(l=>l.id>=261&&l.id<=310&&l.size==8).Count()==40,"New batch must contain forty wide boards");
+        Check(levels.Where(l=>l.id>=311&&l.id<=360&&l.size==8).Count()==50,"New fifty levels must all use 8x8 grids");
+        foreach(var level in levels.Where(l=>l.id>=331&&l.id<=340))
+            Check(Enumerable.Range(0,64).Count(i=>(level.givens[i]!=0)!=(level.givens[63-i]!=0))==2,"Broken Symmetry must have one missing clue in a symmetric mask");
+        Check(levels.Where(l=>l.id>=361&&l.id<=370&&l.size==6).Count()==10,"Shorter Night must contain ten 6x6 boards");
+        Check(levels.Where(l=>l.id>=371&&l.id<=410&&l.size==8).Count()==40,"New batch must contain forty 8x8 boards");
+        Check(levels.Count(l=>l.id>=411&&l.id<=420&&l.size==6)==10,"Small Eclipse must contain ten 6x6 boards");
+        Check(levels.Count(l=>l.id>=421&&l.id<=460&&l.size==8)==40,"New batch must contain forty 8x8 boards");
+        Check(levels.Count(l=>l.id>=461&&l.id<=470&&l.size==6)==10,"Gentle Crescent must contain ten 6x6 boards");
+        Check(levels.Count(l=>l.id>=471&&l.id<=500&&l.size==8)==30,"Final batch must contain thirty 8x8 boards");
+        Check(levels.Length==SolunaCampaign.PlannedLevelCount,"The complete campaign must reach its target");
+        var empty=new SolunaLevel{size=8,links=Array.Empty<SolunaLink>()};var emptyBoard=new int[64];
+        Check(SolunaLogic.LinePatterns(empty,emptyBoard,0,0).Count==34,"All balanced triple-free 8-cell patterns must remain; repeated rows are legal");
+        int agreedCell,agreedValue;string agreedReason;
+        Check(!SolunaLogic.LineDeduction(empty,emptyBoard,out agreedCell,out agreedValue,out agreedReason),"Empty board has no consensus");
+        emptyBoard[0]=emptyBoard[1]=emptyBoard[2]=1;
+        Check(!SolunaLogic.LineDeduction(empty,emptyBoard,out agreedCell,out agreedValue,out agreedReason),"Conflicting board must not produce line deduction");
+        var impossibleLine=new SolunaLevel{size=6,links=Array.Empty<SolunaLink>()};var impossibleCells=new int[36];
+        impossibleCells[0]=impossibleCells[1]=1;impossibleCells[3]=impossibleCells[4]=2;
+        Check(SolunaLogic.Conflicts(impossibleLine,impossibleCells).Count==0,"Fixture must have no immediate conflict");
+        Check(SolunaLogic.LinePatterns(impossibleLine,impossibleCells,0,0).Count==0,"Impossible line must have no patterns");
+        Check(!SolunaLogic.LineDeduction(impossibleLine,impossibleCells,out agreedCell,out agreedValue,out agreedReason),"No vacuous agreement from zero patterns");
+        var matchingBudget=new SolunaLevel{size=6,links=new[]{new SolunaLink{a=0,b=1,same=true}}};
+        var budgetCells=new int[36];budgetCells[2]=budgetCells[4]=1;
+        Check(SolunaLinkedLogic.BudgetDeduction(matchingBudget,budgetCells,out agreedCell,out agreedValue,out agreedReason)&&agreedCell==0&&agreedValue==2,"Unanchored matching pair must fit the remaining quota");
+        Check(budgetCells[0]==0&&budgetCells[1]==0,"Budget must not write into a board");
+        var bentBudget=new SolunaLevel{size=6,links=new[]{new SolunaLink{a=0,b=1,same=false},new SolunaLink{a=1,b=7,same=true}}};
+        Check(SolunaLinkedLogic.BudgetDeduction(bentBudget,budgetCells,out agreedCell,out agreedValue,out agreedReason)&&agreedCell==3&&agreedValue==2,"Bent group must count only its two cells on the active row, keeping the pair orientation unresolved");
+        var pathLevel=new SolunaLevel{size=6,links=new[]{new SolunaLink{a=0,b=1,same=false},new SolunaLink{a=1,b=7,same=false}}};
+        var pathCells=new int[36];pathCells[0]=1;
+        Check(SolunaLinkedLogic.PathDeduction(pathLevel,pathCells,out agreedCell,out agreedValue,out agreedReason)&&agreedCell==7&&agreedValue==1,"Even opposite path endpoints must match across a bend");
+        pathLevel.links[1].same=true;
+        Check(SolunaLinkedLogic.PathDeduction(pathLevel,pathCells,out agreedCell,out agreedValue,out agreedReason)&&agreedCell==7&&agreedValue==2,"Odd opposite path endpoints must differ across a bend");
+        pathCells[0]=0;
+        Check(!SolunaLinkedLogic.PathDeduction(pathLevel,pathCells,out agreedCell,out agreedValue,out agreedReason),"Unanchored path must not invent an orientation");
+        foreach(string proofFile in new[]{"Docs/levels211-260-validation.json","Docs/levels261-310-validation.json","Docs/levels311-360-validation.json","Docs/levels361-410-validation.json","Docs/levels411-460-validation.json","Docs/levels461-500-validation.json"})
+        using(var proof=JsonDocument.Parse(File.ReadAllText(proofFile)))
+        {
+            foreach(var entry in proof.RootElement.GetProperty("levels").EnumerateArray())
+            {
+                var authored=levels[entry.GetProperty("id").GetInt32()-1];var state=(int[])authored.givens.Clone();
+                foreach(var step in entry.GetProperty("walkthrough").EnumerateArray())
+                {
+                    int target=step.GetProperty("cell").GetInt32(),symbol=step.GetProperty("value").GetInt32();
+                    Check(SolunaLogic.Deduction(authored,state,out agreedCell,out agreedValue,out agreedReason)&&agreedCell==target&&agreedValue==symbol,"C# walkthrough differs from independent Python proof");
+                    var comparison=step.GetProperty("comparison");
+                    if(comparison.ValueKind!=JsonValueKind.Null&&!comparison.TryGetProperty("kind",out var linkedKind))
+                    {
+                        int axis=comparison.GetProperty("axis").GetInt32(),line=comparison.GetProperty("line").GetInt32();
+                        var expected=comparison.GetProperty("patterns").EnumerateArray().Select(p=>string.Join("",p.EnumerateArray().Select(v=>v.GetInt32()))).OrderBy(s=>s).ToArray();
+                        var actual=SolunaLogic.LinePatterns(authored,state,axis,line).Select(p=>string.Join("",p)).OrderBy(s=>s).ToArray();
+                        Check(actual.SequenceEqual(expected),"C# legal pattern set differs from Python enumeration");
+                        Check(agreedReason.Contains("legal patterns"),"Line step must have an explained hint");
+                    }
+                    state[target]=symbol;
+                }
+                Check(state.SequenceEqual(authored.solution),"Independent walkthrough did not reach answer");
+            }
+        }
         var config=SolunaAdsConfig.Load();Check(!config.useTestAds&&config.iosUseTestAds,"Production/test platform settings");
         string[] units={"ca-app-pub-8011674951494696/4291484168","ca-app-pub-8011674951494696/1565460508","ca-app-pub-8011674951494696/6339063005"};
         for(int placement=0;placement<3;placement++)
@@ -80,7 +176,7 @@ public static class RuntimeChecks
         Check(SolunaHintWallet.TrySpend(5)&&SolunaHintWallet.Credits==2,"Hint credit spend");
         Check(SolunaAdPolicy.BannerEligible(1)&&!SolunaAdPolicy.CompletionEligible(5)&&SolunaAdPolicy.CompletionEligible(6),"Ad thresholds");
         Check(!SolunaAdPolicy.CanShowCompletion(6,false,true,59,0,false)&&SolunaAdPolicy.CanShowCompletion(6,false,true,60,0,false),"Fullscreen gap");
-        string result=$"PASS: {checks} checks against the actual C# puzzle engine and ad policy. All {levels.Length} unique puzzles solve by direct rules; givens, cycle, Undo, undoable Clear, atomic drag, revision-safe restore, conflicts, and answer-independent hints, production/test unit routing, hint credits and ad thresholds pass.\nFor Unity-specific interaction results, see Docs/unity-validation.txt when present.\n";
+        string result=$"PASS: {checks} checks against the actual C# puzzle engine and ad policy. All {levels.Length} unique puzzles solve by direct rules, linked-group budgets, anchored path parity and legal-line agreement; givens, cycle, Undo, undoable Clear, atomic drag, revision-safe restore, conflicts, and answer-independent hints, production/test unit routing, hint credits and ad thresholds pass. Chapter-specific deductions, independent Python walkthrough parity, consensus witnesses and hint nonmutation pass.\nFor Unity-specific interaction results, see Docs/unity-validation.txt when present.\n";
         File.WriteAllText("Docs/runtime-validation.txt",result);Console.WriteLine(result);
     }
 }

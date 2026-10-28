@@ -1,0 +1,59 @@
+{
+  "passed": true,
+  "assets": [
+    {
+      "file": "Assets/Art/SolunaIcon.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "bytes": 3252
+    },
+    {
+      "file": "Docs/StoreListing/GooglePlay/feature-graphic.png",
+      "size": [
+        1024,
+        500
+      ],
+      "mode": "RGB",
+      "bytes": 43184
+    },
+    {
+      "file": "Docs/StoreListing/GooglePlay/phone-level-001.png",
+      "size": [
+        1080,
+        1920
+      ],
+      "mode": "RGB",
+      "bytes": 141995
+    },
+    {
+      "file": "Docs/StoreListing/GooglePlay/phone-level-031.png",
+      "size": [
+        1080,
+        1920
+      ],
+      "mode": "RGB",
+      "bytes": 152372
+    },
+    {
+      "file": "Docs/StoreListing/GooglePlay/phone-level-081.png",
+      "size": [
+        1080,
+        1920
+      ],
+      "mode": "RGB",
+      "bytes": 159495
+    },
+    {
+      "file": "Docs/StoreListing/GooglePlay/phone-level-151.png",
+      "size": [
+        1080,
+        1920
+      ],
+      "mode": "RGB",
+      "bytes": 160741
+    }
+  ]
+}

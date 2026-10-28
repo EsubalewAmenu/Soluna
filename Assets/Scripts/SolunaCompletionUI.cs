@@ -18,9 +18,9 @@ namespace Soluna
             completionOverlay=Modal("Level complete popup",new Vector2(880,850));var panel=completionOverlay.transform.Find("Panel");
             var sun=Box("Completion sun",panel,new Vector2(95,75),new Vector2(0,320));sun.gameObject.AddComponent<CelestialGraphic>().color=Accent;
             bool final=!IsDaily&&SelectedLevel==SolunaCampaign.Levels.Length;
-            Label(final?"All available puzzles complete!":IsDaily?"Daily puzzle complete!":"Beautifully solved!",panel,40,new Vector2(800,75),new Vector2(0,225),Accent);
+            Label(final?"Soluna complete!":IsDaily?"Daily puzzle complete!":"Beautifully solved!",panel,40,new Vector2(800,75),new Vector2(0,225),Accent);
             string detail=IsDaily?SelectedDailyDate.Value.ToString("dd MMM yyyy")+" · "+DayCount(SolunaDaily.Streak(DateTime.Today))+" streak":final?
-                "You've finished the first "+SolunaCampaign.Levels.Length+" levels. More are planned!":"Level "+SelectedLevel.ToString("00")+" complete · All lines balanced";
+                "You've completed all "+SolunaCampaign.Levels.Length+" Soluna levels!":"Level "+SelectedLevel.ToString("00")+" complete · All lines balanced";
             Label(detail,panel,27,new Vector2(790,55),new Vector2(0,170),Ink);
             Label("Time "+SolunaLevelTime.Format(elapsedSeconds,true)+" · "+(newBestTime?"New best!":"Best "+SolunaLevelTime.Format(SolunaLevelTime.Best(timeKey),true)),panel,24,new Vector2(790,45),new Vector2(0,115),Accent);
             if(!IsDaily)

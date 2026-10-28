@@ -85,7 +85,7 @@ namespace Soluna
             Label("Earn stars · Improve your best",help.transform,23,new Vector2(520,60),Vector2.zero,Accent);
             var rules=Card("How to play button",landingFooter,new Vector2(300,110),new Vector2(290,0),Color.white,ShowHowToPlay);
             Label("How to play",rules.transform,23,new Vector2(280,60),Vector2.zero,Accent);
-            Label(SolunaCampaign.Levels.Length+" available · "+SolunaCampaign.PlannedLevelCount+" planned",landingSection,18,new Vector2(600,26),new Vector2(-140,-29),Muted,TextAnchor.MiddleLeft);
+            Label(SolunaCampaign.Levels.Length+" puzzles · Complete campaign",landingSection,18,new Vector2(600,26),new Vector2(-140,-29),Muted,TextAnchor.MiddleLeft);
             LayoutLanding();
         }
         private void LayoutLanding()

@@ -1,0 +1,121 @@
+{
+  "id": 461,
+  "size": 6,
+  "revision": 1,
+  "title": "Gentle Crescent \u2014 First Light",
+  "focus": "mixed",
+  "introduction": "A compact review: use pairs, gaps, links and three of each symbol per line.",
+  "givens": [
+    0,
+    2,
+    0,
+    1,
+    0,
+    1,
+    1,
+    0,
+    2,
+    1,
+    2,
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    2,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0
+  ],
+  "solution": [
+    2,
+    2,
+    1,
+    1,
+    2,
+    1,
+    1,
+    2,
+    2,
+    1,
+    2,
+    1,
+    1,
+    1,
+    2,
+    2,
+    1,
+    2,
+    2,
+    1,
+    1,
+    2,
+    1,
+    2,
+    1,
+    2,
+    2,
+    1,
+    2,
+    1,
+    2,
+    1,
+    1,
+    2,
+    1,
+    2
+  ],
+  "links": [
+    {
+      "a": 1,
+      "b": 7,
+      "same": true
+    },
+    {
+      "a": 4,
+      "b": 5,
+      "same": false
+    },
+    {
+      "a": 7,
+      "b": 13,
+      "same": false
+    },
+    {
+      "a": 13,
+      "b": 19,
+      "same": true
+    },
+    {
+      "a": 17,
+      "b": 23,
+      "same": true
+    },
+    {
+      "a": 24,
+      "b": 30,
+      "same": false
+    },
+    {
+      "a": 28,
+      "b": 34,
+      "same": false
+    }
+  ]
+}

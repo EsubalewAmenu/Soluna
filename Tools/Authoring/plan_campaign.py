@@ -259,7 +259,7 @@ def build():
         if row['id'] not in implemented:continue
         level=implemented[row['id']]
         row.update(title=level['title'],givens=str(sum(bool(v) for v in level['givens'])),links=str(len(level['links'])),
-                   proof='Verified unique; complete direct-rule walkthrough and runtime checks.',status='Implemented')
+                   proof=('Verified unique; explained linked-group/path/line walkthrough and runtime checks.' if level['id']>=261 else 'Verified unique; direct-rule and legal-line walkthrough and runtime checks.' if level['id']>=251 else 'Verified unique; complete direct-rule walkthrough and runtime checks.'),status='Implemented')
     shipped=len(implemented)
     assert len(rows)==500 and [r['id'] for r in rows]==list(range(1,501))
     assert len({r['title'] for r in rows})==500
@@ -269,24 +269,26 @@ def build():
     with (ROOT/'Docs/Soluna500LevelIdeas.csv').open('w',newline='') as f:
         writer=csv.DictWriter(f,fieldnames=fields,lineterminator="\n");writer.writeheader();writer.writerows(rows)
     lines=['# Soluna — 500-level design table','',
-        f'**{shipped} implemented puzzles + {500-shipped} future level ideas.** IDs 1–{shipped} are playable; IDs {shipped+1}–500 are design briefs only. Future rows are not puzzle files and have not yet been proved unique or playtested. Implement them individually in ID order.','',
+        ('**All 500 campaign puzzles are implemented.** Every row corresponds to a playable board with a unique solution and a complete explained walkthrough. Difficulty labels remain provisional pending human playtesting.' if shipped==500 else f'**{shipped} implemented puzzles + {500-shipped} future level ideas.** IDs 1–{shipped} are playable; IDs {shipped+1}–500 are design briefs only. Future rows are not puzzle files and have not yet been proved unique or playtested. Implement them individually in ID order.'),'',
         '## Campaign design commitments','',
         '- Preserve the same four rules throughout: equal counts in every row and column; no three identical consecutive symbols; = matches; × differs. There are no diagonal rules, colored regions, or distinct-row requirements.',
         '- All difficulty labels and clue budgets for unimplemented levels are targets. Adjust clue placement and density until the intended proof works; fewer givens alone do not define difficulty.',
         '- Every fifth puzzle in each ten-level chapter is a lighter checkpoint. Compact 6×6 recovery chapters recur between larger-board phases. Later 8×8 puzzles need mobile readability and touch-target review before shipping.',
         '- Teach new deductions with visible anchors before combining them. Avoid ambiguous signs, redundant fixed-to-fixed links, unanchored polarity ambiguity, or decorative symmetry masquerading as a clue.',
         '- Acceptance for every new board: exactly one solution; valid stored answer and immutable clues; a complete explained solve without guessing; no duplicate puzzle under rotation, reflection, or global sun/moon swap; human difficulty review; hint parity with the required techniques; Undo/Clear/save/UI smoke checks.',
-        '- The current hint engine supports direct rule placements. Line-pattern consensus and unresolved linked-group reservations are planned techniques: extend and test the solver/hints when their chapters are implemented. Do not silently use the answer or trial-and-error search as a teaching hint.',
+        '- The current hint engine supports direct placements, single-line pattern agreement, linked-group quota budgets and anchored path parity. Extend and test further deductions when future chapters require them. Do not silently use the answer or trial-and-error search as a teaching hint.',
         '- Ads, Undo, Clear, and earned hint credits must never determine whether a puzzle is logically solvable. Every shipped puzzle must be finishable without buying or watching anything.','',
         '## Chapter map','',
         '| Levels | Chapter | Grid | Target difficulty | Design purpose |','|---|---|---|---|---|',
         '| 1–10 | Opening lessons | 4×4 → 6×6 | Guided easy → easy–medium | Implemented; balance, pairs, gaps, links, crossing deductions. |']
     for i,(name,focus,size,tier,landmark,goal) in enumerate(CHAPTERS):lines.append(f'| {11+i*10}–{20+i*10} | {name} | {size}×{size} | {tier} | {goal} |')
-    lines+=['','## Level table','','Givens and link counts are exact for implemented rows and flexible targets for future rows. “Proof / implementation gate” is an acceptance requirement, not a claim that a planned board already exists. Detailed grids and steps are in [OpeningLevels.md](OpeningLevels.md), [Levels11-60.md](Levels11-60.md), [Levels61-110.md](Levels61-110.md), and [Levels111-160.md](Levels111-160.md).','',
+    lines+=['','## Level table','','Givens and link counts are exact for implemented rows and flexible targets for future rows. “Proof / implementation gate” is an acceptance requirement, not a claim that a planned board already exists. Detailed grids and steps are in [OpeningLevels.md](OpeningLevels.md), [Levels11-60.md](Levels11-60.md), [Levels61-110.md](Levels61-110.md), [Levels111-160.md](Levels111-160.md), [Levels161-210.md](Levels161-210.md), [Levels211-260.md](Levels211-260.md), [Levels261-310.md](Levels261-310.md), [Levels311-360.md](Levels311-360.md), [Levels361-410.md](Levels361-410.md), [Levels411-460.md](Levels411-460.md), and [Levels461-500.md](Levels461-500.md).','',
         '| ID | Level idea | Grid | Target difficulty | Focus | Puzzle brief | Spatial premise | Givens | Links | Proof / implementation gate | Status |',
         '|---:|---|---|---|---|---|---|---|---|---|---|']
     for r in rows:lines.append('| '+' | '.join(str(r[k]).replace('|','/') for k in ['id','title','size','difficulty','focus','idea','layout','givens','links','proof','status'])+' |')
-    lines+=['','## Implementing the next level','',
+    if shipped==500:
+        lines+=['','## Completed campaign','','All 500 boards are implemented. Continue human difficulty review and device testing; keep existing puzzle revisions stable to preserve saved progress. Exact boards, solutions and logical walkthroughs are linked above.','']
+    else:lines+=['','## Implementing the next level','',
         'Start at the next Planned row. Design the exact givens and links, author the solution, verify uniqueness and a no-guess walkthrough, then add one JSON file with the next consecutive ID. Expand any required hint technique first. Run regression checks on all shipped boards, inspect the new board on a phone-sized view, and update that row to Implemented with its actual clue counts. Do not create placeholder playable levels for the remaining ideas.','']
     (ROOT/'Docs/Soluna500LevelIdeas.md').write_text('\n'.join(lines))
     print(f'Wrote 500 design rows: {shipped} implemented, {500-shipped} planned.')
