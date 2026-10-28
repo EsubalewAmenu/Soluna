@@ -62,6 +62,14 @@ namespace Soluna.Editor
             cells=new int[36];foreach(int c in new[]{0,6,18,24})cells[c]=2;Check(SolunaLogic.Conflicts(test,cells).Count==4,"Column quota missing.");
             test.links=new[]{new SolunaLink{a=0,b=1,same=true}};cells=new int[36];cells[0]=1;cells[1]=2;Check(SolunaLogic.Conflicts(test,cells).Count==2,"Equal link missing.");
             test.links[0].same=false;cells[1]=1;Check(SolunaLogic.Conflicts(test,cells).Count==2,"Different link missing.");
+            var wide=new SolunaLevel{size=8,links=new SolunaLink[0]};var wideCells=new int[64];
+            foreach(int c in new[]{0,1,3,4,6})wideCells[c]=1;
+            Check(SolunaLogic.Conflicts(wide,wideCells).Count==5,"8x8 row quota must be four, not three or five.");
+            wideCells[6]=0;Check(SolunaLogic.Conflicts(wide,wideCells).Count==0,"Four suns in an 8x8 row must be allowed.");
+            wideCells=new int[64];foreach(int c in new[]{0,8,24,32,48})wideCells[c]=2;
+            Check(SolunaLogic.Conflicts(wide,wideCells).Count==5,"8x8 column quota missing.");
+            wideCells[48]=0;Check(SolunaLogic.Conflicts(wide,wideCells).Count==0,"Four moons in an 8x8 column must be allowed.");
+            Check(levels.Where(l=>l.id>=151&&l.id<=160).All(l=>l.size==8),"Wider Horizon must use 8x8 boards.");
             Check(!SolunaAdPolicy.Eligible(4)&&SolunaAdPolicy.Eligible(5),"Hint credit threshold changed.");
             Check(SolunaAdPolicy.BannerEligible(1)&&!SolunaAdPolicy.CompletionEligible(5)&&SolunaAdPolicy.CompletionEligible(6),"Ad placements changed.");
             Check(!SolunaAdPolicy.CanShowCompletion(6,false,true,59,0,false)&&SolunaAdPolicy.CanShowCompletion(6,false,true,60,0,false),"Fullscreen gap lost.");
@@ -77,7 +85,7 @@ namespace Soluna.Editor
             Check(SolunaAndroidManifest.AppId=="ca-app-pub-8011674951494696~5628616561","Wrong AdMob app ID.");
             Check(SolunaDaily.Index(SolunaDaily.Epoch)==1&&SolunaDaily.Index(SolunaDaily.Epoch.AddDays(SolunaDaily.PoolSize))==1,"Daily rotation invalid.");
             Check(!SolunaShare.Text(levels.Length).Contains("500"),"Sharing claims unfinished campaign.");
-            Check(SolunaShare.Text(60).Contains("Level 60"),"Old final level still claims campaign completion.");
+            Check(SolunaShare.Text(110).Contains("Level 110"),"Old final level still claims campaign completion.");
             Directory.CreateDirectory("Docs");
             File.WriteAllText("Docs/unity-validation.txt","PASS: "+assertions+" assertions. "+levels.Length+" unique puzzles, direct-rule solve walkthroughs, immutable givens, cycle/Undo/Clear, atomic drag, revision-safe saves, row/column quotas, triples, links, ad thresholds/gap, daily rotation, and share copy.\n");
             Debug.Log("SOLUNA VALIDATION PASSED: "+assertions+" assertions.");
@@ -93,7 +101,7 @@ namespace Soluna.Editor
             var keys=new List<string>{SolunaGame.SavePrefix+"Selected",SolunaHintWallet.Key};
             for(int id=1;id<=count;id++)keys.AddRange(new[]{SolunaGame.SavePrefix+"Complete."+id,SolunaGame.SavePrefix+"Board."+id,SolunaMastery.Prefix+"Stars."+id,SolunaMastery.Prefix+"Hints."+id,SolunaLevelTime.Key(id)+".Elapsed",SolunaLevelTime.Key(id)+".Best"});
             var snapshots=keys.ToDictionary(k=>k,k=>EditorJsonUtility.ToJson(new Pref{exists=PlayerPrefs.HasKey(k),text=PlayerPrefs.GetString(k,""),number=PlayerPrefs.GetInt(k,0),real=PlayerPrefs.GetFloat(k,0)}));
-            var rendered=new HashSet<int>{1,10,11,15,20,21,25,30,31,35,40,41,45,50,51,55,60,61,65,70,71,75,80,81,85,90,91,95,100,101,105,110};
+            var rendered=new HashSet<int>{1,10,11,15,20,21,25,30,31,35,40,41,45,50,51,55,60,61,65,70,71,75,80,81,85,90,91,95,100,101,105,110,111,115,120,121,125,130,131,135,140,141,145,150,151,152,153,155,156,160};
             try
             {
                 typeof(SolunaGame).GetProperty("SelectedDailyDate").SetValue(null,null);
@@ -101,6 +109,8 @@ namespace Soluna.Editor
                 PlayerPrefs.SetInt(SolunaGame.SavePrefix+"Complete.10",1);Check(SolunaGame.Unlocked(11),"Existing level-10 win did not unlock level 11.");
                 PlayerPrefs.SetInt(SolunaGame.SavePrefix+"Complete.60",0);Check(!SolunaGame.Unlocked(61),"Level 61 unlocked before level 60.");
                 PlayerPrefs.SetInt(SolunaGame.SavePrefix+"Complete.60",1);Check(SolunaGame.Unlocked(61),"Existing level-60 win did not unlock level 61.");
+                PlayerPrefs.SetInt(SolunaGame.SavePrefix+"Complete.110",0);Check(!SolunaGame.Unlocked(111),"Level 111 unlocked before level 110.");
+                PlayerPrefs.SetInt(SolunaGame.SavePrefix+"Complete.110",1);Check(SolunaGame.Unlocked(111),"Existing level-110 win did not unlock level 111.");
                 for(int id=1;id<=count;id++)PlayerPrefs.SetInt(SolunaGame.SavePrefix+"Complete."+id,1);
                 Check(!SolunaGame.Unlocked(count+1),"Unimplemented level unlocked.");
                 PlayerPrefs.SetInt(SolunaHintWallet.Key,count+10);
@@ -118,6 +128,21 @@ namespace Soluna.Editor
                         var undo=buttons.First(b=>b.name=="Undo button");var clear=buttons.First(b=>b.name=="Clear button");var hint=buttons.First(b=>b.name=="Hint button");
                         int n=game.Puzzle.Level.size;
                         Func<int,Button> cellButton=i=>buttons.First(b=>b.name=="R"+(i/n+1)+" C"+(i%n+1));
+                        foreach(var link in game.Puzzle.Level.links.Where(l=>l.b-l.a==n&&game.Puzzle.IsGiven(l.a)))
+                        {
+                            var fixedText=cellButton(link.a).GetComponentsInChildren<Text>(true).First(t=>t.text=="FIXED").rectTransform;
+                            float labelBottom=fixedText.anchoredPosition.y-fixedText.rect.height/2;
+                            float linkTop=-800f/n/2+(n>=8?36:42)/2f;
+                            Check(labelBottom>=linkTop,"Vertical link obscures fixed label at level "+id);
+                        }
+                        if(id==151)
+                        {
+                            buttons.First(b=>b.name=="How to play  › button").onClick.Invoke();
+                            Check(obj.GetComponentsInChildren<Text>().Any(t=>t.text.Contains("four suns and four moons")),"8x8 rules missing from help.");
+                            Render(game,"Docs/Previews/rules-8x8.png");
+                            var dismiss=obj.GetComponentsInChildren<Button>().First(b=>b.name=="Let's play button");
+                            UnityEngine.Object.DestroyImmediate(dismiss.transform.parent.parent.gameObject);
+                        }
                         int given=Array.FindIndex(game.Puzzle.Level.givens,v=>v!=0),blank=Array.FindIndex(game.Puzzle.Level.givens,v=>v==0);
                         Check(!cellButton(given).interactable,"Given button is editable: "+id);
                         cellButton(given).onClick.Invoke();Check(game.Puzzle.Cells.SequenceEqual(game.Puzzle.Level.givens),"Fixed clue click changed board.");

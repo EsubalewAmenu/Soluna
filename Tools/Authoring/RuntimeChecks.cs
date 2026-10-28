@@ -58,6 +58,13 @@ public static class RuntimeChecks
         cells=new int[36];foreach(int c in new[]{0,1,3,4})cells[c]=1;Check(SolunaLogic.Conflicts(test,cells).Count==4,"Horizontal balance");
         cells=new int[36];foreach(int c in new[]{0,6,18,24})cells[c]=2;Check(SolunaLogic.Conflicts(test,cells).Count==4,"Vertical balance");
         test.links=new[]{new SolunaLink{a=0,b=1,same=true}};cells=new int[36];cells[0]=1;cells[1]=2;Check(SolunaLogic.Conflicts(test,cells).Count==2,"Equal link");test.links[0].same=false;cells[1]=1;Check(SolunaLogic.Conflicts(test,cells).Count==2,"Opposite link");
+        var wide=new SolunaLevel{size=8,links=Array.Empty<SolunaLink>()};var wideCells=new int[64];
+        foreach(int c in new[]{0,1,3,4,6})wideCells[c]=1;Check(SolunaLogic.Conflicts(wide,wideCells).Count==5,"8x8 row quota");
+        wideCells[6]=0;Check(SolunaLogic.Conflicts(wide,wideCells).Count==0,"Four suns in 8x8 row allowed");
+        wideCells=new int[64];foreach(int c in new[]{0,8,24,32,48})wideCells[c]=2;
+        Check(SolunaLogic.Conflicts(wide,wideCells).Count==5,"8x8 column quota");
+        wideCells[48]=0;Check(SolunaLogic.Conflicts(wide,wideCells).Count==0,"Four moons in 8x8 column allowed");
+        Check(levels.Where(l=>l.id>=151&&l.id<=160).Count(l=>l.size==8)==10,"Wider Horizon board sizes");
         var config=SolunaAdsConfig.Load();Check(!config.useTestAds&&config.iosUseTestAds,"Production/test platform settings");
         string[] units={"ca-app-pub-8011674951494696/4291484168","ca-app-pub-8011674951494696/1565460508","ca-app-pub-8011674951494696/6339063005"};
         for(int placement=0;placement<3;placement++)

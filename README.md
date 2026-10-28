@@ -2,15 +2,17 @@
 
 A portrait Unity sun-and-moon logic game.
 
-Open `Assets/Scenes/Landing_Page.unity` in Unity **6000.3.26f1** and press Play. The scene bootstrap builds the new home and gameplay UI. **110 playable levels are implemented; the campaign target is 500.** Levels 111–500 are not populated or presented as playable.
+Open `Assets/Scenes/Landing_Page.unity` in Unity **6000.3.26f1** and press Play. The scene bootstrap builds the new home and gameplay UI. **160 playable levels are implemented; the campaign target is 500.** Levels 161–500 are not populated or presented as playable.
 
 ## Campaign plan
 
-[500-level idea table](Docs/Soluna500LevelIdeas.md) · [CSV table](Docs/Soluna500LevelIdeas.csv). Levels 1–110 are implemented; 111–500 are planning briefs to implement individually.
+[500-level idea table](Docs/Soluna500LevelIdeas.md) · [CSV table](Docs/Soluna500LevelIdeas.csv). Levels 1–160 are implemented; 161–500 are planning briefs to implement individually.
 
 Regenerate the table with `python3 Tools/Authoring/plan_campaign.py`.
 
 ## Implemented puzzle designs
+
+[Levels 111–160: exact boards, opening proofs and full walkthroughs](Docs/Levels111-160.md). Levels 151–160 introduce 8×8 boards with four suns and four moons per line. Regenerate this batch with `python3 Tools/Authoring/generate_levels_111_160.py`; it preserves levels 1–110.
 
 [Levels 61–110: exact boards, opening proofs and full walkthroughs](Docs/Levels61-110.md). Regenerate this batch with `python3 Tools/Authoring/generate_levels_61_110.py`; it preserves levels 1–60.
 
@@ -33,7 +35,7 @@ Tap cycles **empty → sun → moon → empty**. Gray cells labeled FIXED are im
 
 Hints highlight a faded symbol and explain a deduction from the rules, without using the stored solution or changing the board. Incorrect and contradictory boards receive free guidance. Repeated hints on an unchanged board are free. Levels 1–4 have free hints; from level 5 a new actionable hint costs one credit. Voluntary rewarded ads grant three credits. Banners begin at level 1; completion interstitials begin at level 6 with a 60-second fullscreen gap. Consent/privacy UI and native ad integrations remain. Android release builds use the supplied **production AdMob app and unit IDs**. Editor and development builds use Google test units; iOS remains in test mode pending separate iOS IDs. [Ad configuration](Docs/Ads.md).
 
-Saved boards, revision checking, level unlocking, replay, stars, best times, audio, animation, optional haptics, settings, native sharing, reminder scheduling, and the daily calendar/streak systems remain. Soluna uses its own save namespace. Daily mode currently rotates the 110 campaign boards, repeating every 110 days; a separately authored daily catalog is future work.
+Saved boards, revision checking, level unlocking, replay, stars, best times, audio, animation, optional haptics, settings, native sharing, reminder scheduling, and the daily calendar/streak systems remain. Soluna uses its own save namespace. Daily mode currently rotates the 160 campaign boards, repeating every 160 days; a separately authored daily catalog is future work.
 
 Sharing omits a store link until a new destination is configured. Android/iOS build helpers and native share/tracking bridges remain. The package identifier is `com.herma.solunagame`. Version **1.0.0**, Android version code **1**, and platform build numbers **1**. Configure this app’s signing, store entry, and public URLs for release. App and reminder icons now show sun/moon geometry.
 
@@ -41,7 +43,7 @@ Sharing omits a store link until a new destination is configured. Android/iOS bu
 
 Run `python3 Tools/Authoring/generate_opening.py` to deterministically regenerate the 10 levels and detailed design document. The independent Python search checks exactly one solution and a complete walkthrough using direct rule deductions. `python3 Tools/Authoring/generate_identity.py` regenerates the geometric icons.
 
-Unity menu **Tools → Soluna → Validate Campaign** independently checks every level using the runtime C# rules and exercises immutable clues, cycle/Undo/Clear, drag, saves, conflicts, hints, ad policy, and daily rotation. **Preview and Check Campaign Screens** additionally solves all 110 boards through their actual UI buttons and renders representative portrait previews. Test preferences are restored afterward.
+Unity menu **Tools → Soluna → Validate Campaign** independently checks every level using the runtime C# rules and exercises immutable clues, cycle/Undo/Clear, drag, saves, conflicts, hints, ad policy, and daily rotation. **Preview and Check Campaign Screens** additionally solves all 160 boards through their actual UI buttons and renders representative portrait previews. Test preferences are restored afterward.
 
 For a closed project:
 

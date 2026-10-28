@@ -40,7 +40,7 @@ namespace Soluna
     public static class SolunaCampaign
     {
         public const int PlannedLevelCount=500;
-        public const int ReleasedLevelCount=110;
+        public const int ReleasedLevelCount=160;
         private static SolunaLevel[] cached;
         public static SolunaLevel[] Levels
         {

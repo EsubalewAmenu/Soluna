@@ -227,8 +227,8 @@ namespace Soluna
                     int before=Puzzle.Cells[index];Puzzle.Cycle(index);Changed();
                     if(Puzzle.Cells[index]!=0&&before!=Puzzle.Cells[index]&&!Puzzle.Solved)presentation.Place(symbols[index].rectTransform);
                 });
-                marks[i]=Label("",rect,14,new Vector2(cell*.8f,18),new Vector2(0,-cell*.27f),Ink);
-                var symbol=Box("Symbol",rect,new Vector2(cell*.63f,cell*.63f),new Vector2(0,cell*.06f));
+                marks[i]=Label("",rect,n>=8?12:14,new Vector2(cell*.8f,n>=8?16:18),new Vector2(0,-cell*(n>=8?.23f:.27f)),Ink);
+                var symbol=Box("Symbol",rect,new Vector2(cell*.63f,cell*.63f),new Vector2(0,cell*(n>=8?.08f:.06f)));
                 symbols[i]=symbol.gameObject.AddComponent<CelestialGraphic>();
                 if(Puzzle.IsGiven(i))marks[i].text="FIXED";
                 outlines[i]=rect.gameObject.AddComponent<Outline>();outlines[i].effectDistance=new Vector2(5,-5);outlines[i].effectColor=new Color(.80f,.12f,.23f);outlines[i].enabled=false;
@@ -241,12 +241,13 @@ namespace Soluna
                 GuideEdge(guide,new Vector2(5,cell-14),new Vector2(-inset,0));
             }
             // Render link badges after all cells so both horizontal and vertical edges remain visible.
+            float badgeSize=n>=8?36:42;
             foreach(var link in Puzzle.Level.links)
             {
                 int ar=link.a/n,ac=link.a%n,br=link.b/n,bc=link.b%n;
-                var badge=Box("Link "+link.a+" "+link.b,board,new Vector2(42,42),new Vector2(-span/2+cell*(ac+bc+1)/2,span/2-cell*(ar+br+1)/2));
+                var badge=Box("Link "+link.a+" "+link.b,board,new Vector2(badgeSize,badgeSize),new Vector2(-span/2+cell*(ac+bc+1)/2,span/2-cell*(ar+br+1)/2));
                 var bg=badge.gameObject.AddComponent<Image>();bg.color=Paper;bg.raycastTarget=false;
-                Label(link.same?"=":"×",badge,30,new Vector2(42,42),Vector2.zero,Ink);
+                Label(link.same?"=":"×",badge,n>=8?26:30,new Vector2(badgeSize,badgeSize),Vector2.zero,Ink);
             }
         }
         private void GuideEdge(Transform parent,Vector2 size,Vector2 pos)
