@@ -1,0 +1,1 @@
+PASS: Escape / Android Back input returned from gameplay to the landing scene in Play mode. Test preferences restored on leaving Play mode.

@@ -6,22 +6,22 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem.UI;
+using UnityEngine.InputSystem;
 #endif
 
 namespace Soluna
 {
     public sealed partial class SolunaGame : MonoBehaviour
     {
-        private static readonly Color Ink = new Color(.18f, .15f, .26f);
-        private static readonly Color Paper = new Color(.98f, .97f, .94f);
-        private static readonly Color Accent = new Color(.40f, .28f, .67f);
+        private static readonly Color Ink = SolunaTheme.Text;
+        private static readonly Color Paper = SolunaTheme.Background;
+        private static readonly Color Accent = SolunaTheme.Primary;
         public static int SelectedLevel { get; private set; } = 1;
         public SolunaPuzzle Puzzle { get; private set; }
         public static DateTime? SelectedDailyDate {get;private set;}
         public bool IsDaily=>SelectedDailyDate.HasValue;
         private int AdLevel=>IsDaily?5:SelectedLevel;
         private SolunaFeedback presentation;
-        private readonly System.Collections.Generic.HashSet<int> hintErrors=new System.Collections.Generic.HashSet<int>();
         private RectTransform safe, page, canvasRect;
         private bool landingLayout;
         private Text status, message;
@@ -43,12 +43,14 @@ namespace Soluna
         private Button[] cellButtons;
         private bool awarded,completionPending;
         private int hintCell = -1;
+        private float conflictDue;
+        private bool conflictFeedbackVisible;
+        public const float ConflictGraceSeconds=.65f;
+        public bool ConflictFeedbackVisible=>conflictFeedbackVisible;
         private SolunaPuzzle.HintGroup activeHintGroup;
         private int[] activeHintBoard;
-        private readonly System.Collections.Generic.HashSet<int> hintGroupCells=new System.Collections.Generic.HashSet<int>();
         private bool ShowRemainingGroup()
         {
-            hintGroupCells.Clear();
             if(activeHintGroup==null||activeHintBoard==null||!activeHintBoard.SequenceEqual(Puzzle.Cells))
             {activeHintGroup=null;activeHintBoard=null;hintCell=-1;return false;}
             if(activeHintGroup.Cells.Length>0)hintCell=activeHintGroup.Cells[0];
@@ -60,9 +62,9 @@ namespace Soluna
         private const string Prefix = SavePrefix;
 
         public static bool Completed(int id) => PlayerPrefs.GetInt(Prefix + "Complete." + id, 0) == 1;
-        public static bool Unlocked(int id) => id >= 1 && id <= SolunaCampaign.Levels.Length && (id == 1 || Completed(id - 1));
-        public static int CurrentLevel => SolunaCampaign.Levels.LastOrDefault(l=>Unlocked(l.id)&&!Completed(l.id))?.id
-            ?? SolunaCampaign.Levels.Last(l=>Unlocked(l.id)).id;
+        public static bool Unlocked(int id) => id >= 1 && id <= SolunaCampaign.Levels.Length && (id == 1 || Completed(id - 1)) && SolunaPhases.Unlocked(SolunaPhases.ForLevel(id),Completed);
+        public static int CurrentLevel => SolunaCampaign.Levels.FirstOrDefault(l=>!Completed(l.id))?.id
+            ?? SolunaCampaign.Levels.Length;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         private static void Register()
@@ -97,14 +99,14 @@ namespace Soluna
             var scaler = root.GetComponent<CanvasScaler>(); scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1000,1600); scaler.matchWidthOrHeight = .5f;
             canvasRect = root.GetComponent<RectTransform>();
-            root.AddComponent<Image>().color = Paper;
+            SolunaTheme.Bind(root.AddComponent<Image>(),Paper);
             safe = Box("Safe area", canvasRect, Vector2.zero, Vector2.zero);
             page = Box("Page", safe, new Vector2(1000,1600), Vector2.zero);
             Canvas.ForceUpdateCanvases(); Layout();
             pageInput=page.gameObject.AddComponent<CanvasGroup>();
             ads=SolunaAds.Instance;ads.Changed+=AdsChanged;ads.Enter(gameplay?AdLevel:0);
             bannerStrip=Box("Ad strip",canvasRect,Vector2.zero,Vector2.zero);
-            bannerStrip.gameObject.AddComponent<Image>().color=Paper;
+            SolunaTheme.Bind(bannerStrip.gameObject.AddComponent<Image>(),Paper);
             bannerStrip.anchorMin=new Vector2(0,1);bannerStrip.anchorMax=Vector2.one;bannerStrip.pivot=new Vector2(.5f,1);
 #if UNITY_EDITOR
             var bannerLabel=Label("TEST BANNER · Editor simulation",bannerStrip,20,new Vector2(900,60),Vector2.zero,Ink);
@@ -112,16 +114,25 @@ namespace Soluna
             bannerLabel.rectTransform.offsetMin=bannerLabel.rectTransform.offsetMax=Vector2.zero;
 #endif
             if (gameplay) BuildPuzzle(); else BuildLanding();
-            privacy=MakeButton("Ad privacy",new Vector2(200,50),new Vector2(320,gameplay?-755:page.rect.height/2-185),()=>ads.ShowPrivacyOptions(text=>{if(message!=null)message.text=text;}),Color.white);
-            MakeButton("Settings",new Vector2(190,68),new Vector2(gameplay?335:-335,gameplay?705:page.rect.height/2-185),ShowSettings,Color.white);
+            MakeButton("Settings",new Vector2(205,68),new Vector2(gameplay?335:-335,gameplay?705:page.rect.height/2-185),ShowSettings,Color.white);
             AdsChanged();
             if(!gameplay&&Application.isPlaying)MaybeOfferReminders();
         }
         private void Update()
         {
             TickLevelTimer(Time.unscaledDeltaTime);
+#if ENABLE_INPUT_SYSTEM
+            if(Keyboard.current!=null&&Keyboard.current.escapeKey.wasPressedThisFrame||Gamepad.current!=null&&Gamepad.current.buttonEast.wasPressedThisFrame)HandleBack();
+#else
+            if(Input.GetKeyDown(KeyCode.Escape))HandleBack();
+#endif
+            if(Puzzle!=null&&(dragBoard==null||!dragBoard.IsPainting)&&!conflictFeedbackVisible&&Time.unscaledTime>=conflictDue&&Puzzle.ConflictCells().Count>0)
+            {
+                conflictFeedbackVisible=true;message.text=Puzzle.ConflictExplanation();Refresh();
+            }
             RefreshDailyDate();
             RefreshReminderSettings();
+            TickConnectionReminder();
             if(SolunaReminders.HasDailyOpenRequest&&!completionPending&&ads!=null&&!ads.Busy)
             {
                 SolunaReminders.ConsumeDailyOpenRequest();
@@ -157,13 +168,26 @@ namespace Soluna
         public void OpenLevel(int id)
         {
             if (!Unlocked(id) || completionPending || (ads!=null&&ads.Busy)) return;
+            if(ConnectionRequired){TickConnectionReminder();return;}
             Save();SelectedDailyDate=null; SelectedLevel = id; PlayerPrefs.SetInt(Prefix + "Selected",id); PlayerPrefs.Save();
             SceneManager.LoadScene("Gameplay");
+        }
+        private void DismissModal(GameObject modal)
+        {modal.SetActive(false);if(Application.isPlaying)Destroy(modal);else DestroyImmediate(modal);}
+        public void HandleBack()
+        {
+            if(ads!=null&&ads.Busy)return;
+            if(connectionOverlay!=null&&connectionOverlay.activeSelf)return;
+            if(creditOverlay!=null&&creditOverlay.activeSelf){creditOverlay.SetActive(false);return;}
+            for(int i=timerModals.Count-1;i>=0;i--)
+                if(timerModals[i]!=null&&timerModals[i].activeSelf){DismissModal(timerModals[i]);return;}
+            if(!landingLayout)Home();
         }
         private void Home() { if(completionPending||ads!=null&&ads.Busy)return;Save();SelectedDailyDate=null; SceneManager.LoadScene("Landing_Page"); }
         public void OpenDaily()
         {
             if(ads!=null&&ads.Busy)return;
+            if(ConnectionRequired){TickConnectionReminder();return;}
             Save();SelectedDailyDate=DateTime.Today;SceneManager.LoadScene("Gameplay");
         }
         public static SolunaPuzzle LoadBoard(int id)
@@ -196,11 +220,11 @@ namespace Soluna
             BuildBoard();
             status = Label("",page,28,new Vector2(900,55),new Vector2(0,-440),Accent);
             message = Label(Puzzle.Level.introduction,page,25,new Vector2(870,120),new Vector2(0,-520),Ink);
-            var help=MakeButton("How to play  ›",new Vector2(400,55),new Vector2(0,-610),ShowHowToPlay,Color.white);
+            var help=MakeButton("How to play  ›",new Vector2(400,52),new Vector2(0,-600),ShowHowToPlay,Color.white);
             help.GetComponentInChildren<Text>().fontSize=24;
-            undo = MakeButton("Undo",new Vector2(260,80),new Vector2(-290,-675),()=>{ dragBoard.Cancel();Puzzle.Undo(); Changed(); },Color.white);
-            MakeButton("Clear",new Vector2(260,80),new Vector2(0,-675),()=>{ dragBoard.Cancel();Puzzle.Clear(); awarded=false; Changed(); },Color.white);
-            MakeButton("Hint",new Vector2(260,80),new Vector2(290,-675),RequestHint,Color.white);
+            undo = MakeButton("Undo",new Vector2(260,80),new Vector2(-290,-700),()=>{ dragBoard.Cancel();Puzzle.Undo(); Changed(); },Color.white);
+            MakeButton("Clear",new Vector2(260,80),new Vector2(0,-700),()=>{ dragBoard.Cancel();Puzzle.Clear(); awarded=false; Changed(); },Color.white);
+            MakeButton("Hint",new Vector2(260,80),new Vector2(290,-700),RequestHint,Color.white);
             next = MakeButton("Level complete · Results",new Vector2(840,65),new Vector2(0,-755),ShowCompletionPopup,Accent);
             next.GetComponentInChildren<Text>().color=Color.white;
             BuildCreditPanel();
@@ -211,7 +235,7 @@ namespace Soluna
         {
             int n=Puzzle.Level.size; float span=800,cell=span/n;
             var board=Box("Board",page,new Vector2(span+8,span+8),new Vector2(0,400-span/2));
-            board.gameObject.AddComponent<Image>().color=Ink;
+            SolunaTheme.Bind(board.gameObject.AddComponent<Image>(),SolunaTheme.Subtle);
             dragBoard=board.gameObject.AddComponent<SolunaBoardDrag>();
             dragBoard.Configure(Puzzle,span,()=>!ads.Busy&&pageInput.interactable&&!creditOverlay.activeSelf,()=>Changed());
             guideFrames=new GameObject[n*n];cellButtons=new Button[n*n];cellImages=new Image[n*n]; marks=new Text[n*n]; symbols=new CelestialGraphic[n*n]; outlines=new Outline[n*n];
@@ -227,10 +251,10 @@ namespace Soluna
                     int before=Puzzle.Cells[index];Puzzle.Cycle(index);Changed();
                     if(Puzzle.Cells[index]!=0&&before!=Puzzle.Cells[index]&&!Puzzle.Solved)presentation.Place(symbols[index].rectTransform);
                 });
-                marks[i]=Label("",rect,n>=8?12:14,new Vector2(cell*.8f,n>=8?16:18),new Vector2(0,-cell*(n>=8?.23f:.27f)),Ink);
-                var symbol=Box("Symbol",rect,new Vector2(cell*.63f,cell*.63f),new Vector2(0,cell*(n>=8?.08f:.06f)));
+                marks[i]=Label("",rect,n>=8?12:14,new Vector2(10,10),new Vector2(cell*.34f,cell*.34f),Ink);
+                var symbol=Box("Symbol",rect,new Vector2(cell*.84f,cell*.84f),Vector2.zero);
                 symbols[i]=symbol.gameObject.AddComponent<CelestialGraphic>();
-                if(Puzzle.IsGiven(i))marks[i].text="FIXED";
+                if(Puzzle.IsGiven(i)){marks[i].text="";var dot=Box("Fixed clue dot",marks[i].transform,new Vector2(8,8),Vector2.zero).gameObject.AddComponent<SolunaUiGraphic>();dot.radius=4;dot.raycastTarget=false;SolunaTheme.Bind(dot,SolunaTheme.Secondary);}
                 outlines[i]=rect.gameObject.AddComponent<Outline>();outlines[i].effectDistance=new Vector2(5,-5);outlines[i].effectColor=new Color(.80f,.12f,.23f);outlines[i].enabled=false;
                 var guide=Box("Guide frame",rect,new Vector2(cell-14,cell-14),Vector2.zero);
                 guideFrames[i]=guide.gameObject;
@@ -241,13 +265,13 @@ namespace Soluna
                 GuideEdge(guide,new Vector2(5,cell-14),new Vector2(-inset,0));
             }
             // Render link badges after all cells so both horizontal and vertical edges remain visible.
-            float badgeSize=n>=8?36:42;
+            float badgeSize=n>=8?40:46;
             foreach(var link in Puzzle.Level.links)
             {
                 int ar=link.a/n,ac=link.a%n,br=link.b/n,bc=link.b%n;
                 var badge=Box("Link "+link.a+" "+link.b,board,new Vector2(badgeSize,badgeSize),new Vector2(-span/2+cell*(ac+bc+1)/2,span/2-cell*(ar+br+1)/2));
-                var bg=badge.gameObject.AddComponent<Image>();bg.color=Paper;bg.raycastTarget=false;
-                Label(link.same?"=":"×",badge,n>=8?26:30,new Vector2(badgeSize,badgeSize),Vector2.zero,Ink);
+                var bg=badge.gameObject.AddComponent<Image>();SolunaTheme.Bind(bg,Paper);bg.raycastTarget=false;
+                Label(link.same?"=":"×",badge,n>=8?34:38,new Vector2(badgeSize,badgeSize),Vector2.zero,Ink);
             }
         }
         private void GuideEdge(Transform parent,Vector2 size,Vector2 pos)
@@ -257,15 +281,16 @@ namespace Soluna
         }
         private void Changed(string feedback=null)
         {
-            hintErrors.Clear();
+            CheckCompletedLines();
             string guidance=Puzzle.Guidance(out hintCell);
-            string conflict=Puzzle.ConflictExplanation();
-            message.text=conflict.Length>0?conflict:feedback==null?guidance:feedback+"\n"+guidance;
+            conflictFeedbackVisible=false;conflictDue=Time.unscaledTime+ConflictGraceSeconds;
+            message.text=feedback==null?guidance:feedback+"\n"+guidance;
             if(Puzzle.Solved)
             {
                 if(!awarded)
                 {
                     awarded=true;
+                    RecordConnectionCompletion();
                     newBestTime=SolunaLevelTime.Complete(timeKey,elapsedSeconds);RefreshTimer();
                     if(IsDaily)SolunaDaily.Complete(SelectedDailyDate.Value);
                     else{SolunaMastery.Complete(SelectedLevel);PlayerPrefs.SetInt(Prefix+"Complete."+SelectedLevel,1);PlayerPrefs.Save();}
@@ -289,29 +314,29 @@ namespace Soluna
         }
         private void Refresh()
         {
-            var conflicts=hintErrors.Count>0?hintErrors:Puzzle.ConflictCells();
+            var conflicts=conflictFeedbackVisible?Puzzle.ConflictCells():new System.Collections.Generic.HashSet<int>();
             for(int i=0;i<Puzzle.Cells.Length;i++)
             {
                 bool preview=activeHintGroup!=null&&hintCell==i&&activeHintBoard!=null&&activeHintBoard.SequenceEqual(Puzzle.Cells)&&conflicts.Count==0;
-                cellImages[i].color=Puzzle.IsGiven(i)?new Color(.90f,.89f,.92f):Paper;
+                cellImages[i].color=SolunaTheme.Resolve(Puzzle.IsGiven(i)?SolunaTheme.Subtle:SolunaTheme.Surface);
                 marks[i].gameObject.SetActive(Puzzle.IsGiven(i));
                 int value=preview?activeHintGroup.Value:Puzzle.Cells[i];
                 symbols[i].gameObject.SetActive(value!=0);symbols[i].Moon=value==2;
-                Color symbolColor=value==1?new Color(.88f,.51f,.08f):new Color(.26f,.32f,.64f);
+                Color symbolColor=SolunaTheme.Resolve(value==1?SolunaTheme.Sun:SolunaTheme.Moon);
                 symbols[i].color=conflicts.Contains(i)?new Color(.80f,.12f,.23f):preview?new Color(symbolColor.r,symbolColor.g,symbolColor.b,.45f):symbolColor;
                 cellButtons[i].interactable=Puzzle.CanCycle(i);
-                guideFrames[i].SetActive(conflicts.Contains(i)||hintCell==i||hintGroupCells.Contains(i));
+                guideFrames[i].SetActive(conflicts.Contains(i)||hintCell==i);
                 foreach(var line in guideFrames[i].GetComponentsInChildren<Image>())
-                    line.color=conflicts.Contains(i)?new Color(.80f,.12f,.23f):Accent;
-                outlines[i].enabled=conflicts.Contains(i)||hintCell==i||hintGroupCells.Contains(i);
-                outlines[i].effectColor=conflicts.Contains(i)?new Color(.80f,.12f,.23f):Accent;
+                    line.color=conflicts.Contains(i)?new Color(.95f,.25f,.34f):SolunaTheme.Resolve(Accent,true);
+                outlines[i].enabled=conflicts.Contains(i)||hintCell==i;
+                outlines[i].effectColor=conflicts.Contains(i)?new Color(.95f,.25f,.34f):SolunaTheme.Resolve(Accent,true);
             }
             status.text=Puzzle.Solved?"Sun and moon in balance":conflicts.Count>0?"Rule conflict · check the red cells":
                 Puzzle.FilledCount+" / "+Puzzle.Cells.Length+" cells filled · "+Puzzle.Level.givens.Count(v=>v!=0)+" fixed";
             undo.interactable=Puzzle.CanUndo;
             if(!Puzzle.Solved&&completionOverlay!=null)completionOverlay.SetActive(false);
             next.gameObject.SetActive(Puzzle.Solved&&!CompletionVisible);next.interactable=!completionPending&&!ads.Busy;
-            if(privacy!=null)privacy.gameObject.SetActive(ads.PrivacyRequired&&!Puzzle.Solved);
+            if(privacy!=null)privacy.gameObject.SetActive(ads.PrivacyRequired);
         }
         private void RequestHint()
         {
@@ -319,14 +344,14 @@ namespace Soluna
             dragBoard.Cancel();
             if(ShowRemainingGroup()){Refresh();return;}
             var group=Puzzle.GroupedHint();int target=(group.Cells.Length>0?group.Cells[0]:-1);string text=group.Explain(group.Cells.Length);
-            hintErrors.Clear();
             bool cached=target==paidHintCell&&text==paidHintText&&paidHintBoard==string.Join(",",Puzzle.Cells);
             // Rule-error feedback never costs a credit. A new actionable hint costs one from Level 5.
-            if(target<0||hintErrors.Count>0||Puzzle.ConflictCells().Count>0||cached||SolunaHintWallet.TrySpend(AdLevel))
+            if(target<0||Puzzle.ConflictCells().Count>0||cached||SolunaHintWallet.TrySpend(AdLevel))
             {
-                if(!IsDaily&&target>=0&&!cached&&hintErrors.Count==0&&Puzzle.ConflictCells().Count==0)SolunaMastery.RecordHint(SelectedLevel);
+                if(!IsDaily&&target>=0&&!cached&&Puzzle.ConflictCells().Count==0)SolunaMastery.RecordHint(SelectedLevel);
+                conflictFeedbackVisible=Puzzle.ConflictCells().Count>0;
                 activeHintGroup=group;activeHintBoard=(int[])Puzzle.Cells.Clone();
-                hintGroupCells.Clear();hintCell=target;message.text=text;
+                hintCell=target;message.text=text;
                 if(target>=0&&Puzzle.ConflictCells().Count==0)
                     message.text+="\nFaded symbol is a preview · Tap to cycle sun → moon → empty.";
                 if(target>=0){paidHintCell=target;paidHintText=text;paidHintBoard=string.Join(",",Puzzle.Cells);}
@@ -338,7 +363,7 @@ namespace Soluna
         {
             var overlay=Box("Hint credits overlay",page,new Vector2(1000,1600),Vector2.zero);
             overlay.gameObject.AddComponent<Image>().color=new Color(.10f,.08f,.15f,.75f);creditOverlay=overlay.gameObject;
-            var panel=Box("Hint credits",overlay,new Vector2(900,440),Vector2.zero);panel.gameObject.AddComponent<Image>().color=Paper;
+            var panel=Box("Hint credits",overlay,new Vector2(900,440),Vector2.zero);SolunaTheme.Bind(panel.gameObject.AddComponent<Image>(),Paper);
             Label("Need a hint?",panel,42,new Vector2(800,70),new Vector2(0,140),Ink);
             creditText=Label("",panel,27,new Vector2(800,115),new Vector2(0,40),Ink);
             watchReward=MakeButton("Watch ad · Get 3 hints",new Vector2(760,75),new Vector2(0,-75),()=>{
@@ -357,7 +382,7 @@ namespace Soluna
             if(this==null||ads==null)return;
             if(ads.Busy&&dragBoard!=null)dragBoard.Cancel();
             if(pageInput!=null)pageInput.interactable=!ads.Busy;
-            if(privacy!=null)privacy.gameObject.SetActive(ads.PrivacyRequired&&(Puzzle==null||!Puzzle.Solved));
+            if(privacy!=null)privacy.gameObject.SetActive(ads.PrivacyRequired);
             if(watchReward!=null)watchReward.interactable=ads.RewardReady(RewardPlacement.Hint);
             if(creditOverlay!=null&&creditOverlay.activeSelf)
                 creditText.text=ads.RewardReady(RewardPlacement.Hint)?"Watch a rewarded ad for 3 hint credits. Each new hint uses 1 credit.":"An ad is not ready yet. You can keep playing and try again later.";
@@ -383,14 +408,29 @@ namespace Soluna
         private static Text Label(string text,Transform parent,int fontSize,Vector2 size,Vector2 pos,Color color,TextAnchor align=TextAnchor.MiddleCenter)
         {
             var rect=Box(text,parent,size,pos);var label=rect.gameObject.AddComponent<Text>();
-            label.font=Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");label.text=text;label.fontSize=fontSize;label.color=color;
+            label.font=Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");label.text=text;label.fontSize=fontSize;SolunaTheme.Bind(label,color,true);
             label.alignment=align;label.raycastTarget=false;label.horizontalOverflow=HorizontalWrapMode.Wrap;label.verticalOverflow=VerticalWrapMode.Truncate;return label;
+        }
+        private SolunaIconGraphic Icon(SolunaIconGraphic.Kind kind,Transform parent,Vector2 position,float size,Color color)
+        {
+            var rect=Box(kind+" icon",parent,new Vector2(size,size),position);
+            var graphic=rect.gameObject.AddComponent<SolunaIconGraphic>();graphic.kind=kind;SolunaTheme.Bind(graphic,color,true);graphic.raycastTarget=false;return graphic;
         }
         private Button MakeButton(string text,Vector2 size,Vector2 pos,UnityEngine.Events.UnityAction action,Color background)
         {
-            var rect=Box(text+" button",page,size,pos);var image=rect.gameObject.AddComponent<Image>();image.color=background;
-            var button=rect.gameObject.AddComponent<Button>();button.targetGraphic=image;button.onClick.AddListener(action);
-            Label(text,rect,29,size-Vector2.one*12,Vector2.zero,Ink);return button;
+            var rect=Box(text+" button",page,size,pos);var image=rect.gameObject.AddComponent<SolunaUiGraphic>();SolunaTheme.Bind(image,background);image.radius=20;
+            var button=rect.gameObject.AddComponent<Button>();button.targetGraphic=image;
+            button.onClick.AddListener(action);
+            SolunaIconGraphic.Kind kind;bool icon=true;
+            if(text.Contains("Home"))kind=SolunaIconGraphic.Kind.Home;
+            else if(text=="Settings")kind=SolunaIconGraphic.Kind.Settings;
+            else if(text=="Undo")kind=SolunaIconGraphic.Kind.Undo;
+            else if(text=="Clear")kind=SolunaIconGraphic.Kind.Clear;
+            else if(text=="Hint")kind=SolunaIconGraphic.Kind.Hint;
+            else if(text.StartsWith("How to play"))kind=SolunaIconGraphic.Kind.Book;
+            else {kind=SolunaIconGraphic.Kind.Book;icon=false;}
+            if(icon)Icon(kind,rect,new Vector2(-size.x/2+34,0),32,Accent);
+            Label(text.Contains("Home")?"Home":text,rect,icon?26:29,size-new Vector2(icon?76:12,12),new Vector2(icon?20:0,0),background==Accent?Color.white:Ink);return button;
         }
     }
 

@@ -161,6 +161,29 @@ public static class RuntimeChecks
                 Check(state.SequenceEqual(authored.solution),"Independent walkthrough did not reach answer");
             }
         }
+        var cadence=new SolunaCompletionCadence(10);
+        cadence.RecordCompletion();Check(!SolunaAdPolicy.CanShowCompletion(2,false,true,20,cadence.LastFullscreenAt,false,cadence.CompletedSinceFullscreen),"One quick win should not trigger");
+        cadence.RecordCompletion();Check(SolunaAdPolicy.CanShowCompletion(2,false,true,21,cadence.LastFullscreenAt,false,cadence.CompletedSinceFullscreen),"Two quick completions must trigger");
+        Check(!SolunaAdPolicy.CanShowCompletion(2,false,false,21,cadence.LastFullscreenAt,false,cadence.CompletedSinceFullscreen),"Unavailable ads must never block play");
+        cadence.FullscreenClosed(21,false);Check(cadence.CompletedSinceFullscreen==2&&cadence.LastFullscreenAt==10,"Failed show must retain the due opportunity");
+        cadence.RecordCompletion();Check(SolunaAdPolicy.CanShowCompletion(3,false,true,22,cadence.LastFullscreenAt,false,cadence.CompletedSinceFullscreen),"Next completion must retry");
+        cadence.FullscreenClosed(22,true);Check(cadence.CompletedSinceFullscreen==0,"Shown ad resets completion count");
+        cadence.RecordCompletion();Check(SolunaAdPolicy.CanShowCompletion(4,false,true,82,cadence.LastFullscreenAt,false,cadence.CompletedSinceFullscreen),"A slow single completion must trigger at sixty seconds");
+        for(int phase=0;phase<10;phase++)
+        {
+            Check(SolunaPhases.First(phase)==phase*50+1&&SolunaPhases.Last(phase)==(phase+1)*50,"Phase boundaries");
+            Check(SolunaPhases.Unlocked(phase,id=>id<=phase*50),"Completed prior phase unlocks the road");
+            if(phase>0)Check(!SolunaPhases.Unlocked(phase,id=>id<phase*50),"Incomplete prior road must stay locked");
+            Check(SolunaPhases.ForLevel(phase*50+1)==phase&&SolunaPhases.ForLevel((phase+1)*50)==phase,"Level-to-phase mapping");
+        }
+        var connection=new SolunaConnectionPolicy();
+        for(int i=1;i<=4;i++){connection.Completed(false);Check(!connection.RequiresConnection,"Connection gate appeared before five offline completions");}
+        connection.Completed(false);Check(connection.RequiresConnection,"Five offline levels must require a connection");
+        var resumed=new SolunaConnectionPolicy(connection.OfflineCompletions);Check(resumed.RequiresConnection,"Restart must preserve offline count");
+        resumed.Retried(false);Check(resumed.RequiresConnection,"Failed retry must retain the gate");
+        resumed.Retried(true);Check(!resumed.RequiresConnection&&resumed.OfflineCompletions==0,"Successful retry must clear the gate");
+        resumed.Completed(false);resumed.Completed(true);Check(resumed.OfflineCompletions==0,"Online completion resets consecutive offline count");
+        Check(new SolunaConnectionPolicy(-2).OfflineCompletions==0,"Corrupt negative offline count");
         var config=SolunaAdsConfig.Load();Check(!config.useTestAds&&config.iosUseTestAds,"Production/test platform settings");
         string[] units={"ca-app-pub-8011674951494696/4291484168","ca-app-pub-8011674951494696/1565460508","ca-app-pub-8011674951494696/6339063005"};
         for(int placement=0;placement<3;placement++)
@@ -174,7 +197,7 @@ public static class RuntimeChecks
         Check(SolunaHintWallet.TrySpend(4)&&SolunaHintWallet.Credits==0,"Introductory free hints");
         Check(!SolunaHintWallet.TrySpend(5),"Empty wallet spends credits");SolunaHintWallet.GrantReward();Check(SolunaHintWallet.Credits==3,"Reward amount");
         Check(SolunaHintWallet.TrySpend(5)&&SolunaHintWallet.Credits==2,"Hint credit spend");
-        Check(SolunaAdPolicy.BannerEligible(1)&&!SolunaAdPolicy.CompletionEligible(5)&&SolunaAdPolicy.CompletionEligible(6),"Ad thresholds");
+        Check(SolunaAdPolicy.BannerEligible(1)&&!SolunaAdPolicy.CompletionEligible(1)&&SolunaAdPolicy.CompletionEligible(2),"Ad thresholds");
         Check(!SolunaAdPolicy.CanShowCompletion(6,false,true,59,0,false)&&SolunaAdPolicy.CanShowCompletion(6,false,true,60,0,false),"Fullscreen gap");
         string result=$"PASS: {checks} checks against the actual C# puzzle engine and ad policy. All {levels.Length} unique puzzles solve by direct rules, linked-group budgets, anchored path parity and legal-line agreement; givens, cycle, Undo, undoable Clear, atomic drag, revision-safe restore, conflicts, and answer-independent hints, production/test unit routing, hint credits and ad thresholds pass. Chapter-specific deductions, independent Python walkthrough parity, consensus witnesses and hint nonmutation pass.\nFor Unity-specific interaction results, see Docs/unity-validation.txt when present.\n";
         File.WriteAllText("Docs/runtime-validation.txt",result);Console.WriteLine(result);

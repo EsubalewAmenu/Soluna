@@ -20,12 +20,16 @@ namespace Soluna
         readonly ConcurrentQueue<Action> callbacks=new ConcurrentQueue<Action>();
         SolunaAdsConfig settings;BannerView banner;InterstitialAd interstitial;readonly RewardedAd[] rewards=new RewardedAd[1];
         readonly bool[] loadingReward=new bool[1];readonly float[] rewardRetry=new float[1],rewardLoaded=new float[1];
-        bool initialized,sdkReady,initializing,loadingInterstitial,wantsBanner,bannerVisible,busy,oldAudioPause;
-        float interstitialRetry,bannerRetry,interstitialLoaded,lastRewardAt=-999,consentRetry;
+        bool initialized,sdkReady,initializing,loadingInterstitial,wantsBanner,bannerVisible,bannerLoaded,busy,oldAudioPause;
+        float interstitialRetry,bannerRetry,interstitialLoaded,consentRetry;
         int bannerWidth;float bannerPixels;
         public bool Busy=>busy;
         public int CurrentLevel {get;private set;}
-        public double LastFullscreenAt {get;private set;} = -999;
+        SolunaCompletionCadence cadence;
+        public double LastFullscreenAt=>cadence==null?0:cadence.LastFullscreenAt;
+        public int CompletionsSinceFullscreen=>cadence==null?0:cadence.CompletedSinceFullscreen;
+        public string LastAdStatus {get;private set;}="Starting";
+        void AdStatus(string text){LastAdStatus=text;Debug.Log("Soluna ads: "+text);}
         public int Credits=>SolunaHintWallet.Credits;
         public float BannerPixels=>wantsBanner&&bannerVisible&&!busy?bannerPixels:0;
         public float BannerReservedPixels=>BannerPixels>0?BannerPixels+Mathf.Max(0,Screen.height-Screen.safeArea.yMax):0;
@@ -39,9 +43,16 @@ namespace Soluna
 #endif
         void Awake()
         {
-            settings=SolunaAdsConfig.Load();
+            settings=SolunaAdsConfig.Load();cadence=new SolunaCompletionCadence(Time.realtimeSinceStartupAsDouble);
 #if UNITY_EDITOR
             initialized=sdkReady=true;
+#endif
+        }
+        public void RetryAfterConnection()
+        {
+#if !UNITY_EDITOR && (UNITY_ANDROID || UNITY_IOS)
+            interstitialRetry=bannerRetry=consentRetry=0;
+            for(int i=0;i<rewardRetry.Length;i++)rewardRetry[i]=0;
 #endif
         }
         public void Enter(int level)
@@ -101,7 +112,7 @@ namespace Soluna
             if(busy){done?.Invoke("Please close the current ad first.");return;}
             if(!PrivacyRequired){done?.Invoke("No privacy form is required right now.");return;}
             BeginFullScreen();ConsentForm.ShowPrivacyOptionsForm(error=>Main(()=>{
-                banner?.Destroy();banner=null;bannerVisible=false;interstitial?.Destroy();interstitial=null;
+                banner?.Destroy();banner=null;bannerVisible=bannerLoaded=false;interstitial?.Destroy();interstitial=null;
                 for(int i=0;i<1;i++){rewards[i]?.Destroy();rewards[i]=null;}
                 initialized=sdkReady=false;EndFullScreen();InitializeIfAllowed();done?.Invoke(error==null?"Privacy choices updated.":"Privacy form is unavailable. Please try again.");
             }));
@@ -131,8 +142,8 @@ namespace Soluna
 #else
             if(!wantsBanner||busy){banner?.Hide();bannerVisible=false;Changed?.Invoke();return;}
             if(!sdkReady||!ConsentInformation.CanRequestAds())return;
-            if(banner!=null&&bannerWidth==Screen.width){banner.Show();bannerVisible=true;Changed?.Invoke();return;}
-            banner?.Destroy();bannerWidth=Screen.width;
+            if(banner!=null&&bannerWidth==Screen.width){if(bannerLoaded)banner.Show();bannerVisible=bannerLoaded;Changed?.Invoke();return;}
+            banner?.Destroy();bannerLoaded=bannerVisible=false;bannerWidth=Screen.width;
             // Use the safe width in dp, matching Google's adaptive-banner sample
             // and accounting for display cutouts instead of the full display.
             int safeWidth=MobileAds.Utils.GetDeviceSafeWidth();
@@ -140,8 +151,8 @@ namespace Soluna
             var size=AdSize.GetCurrentOrientationAnchoredAdaptiveBannerAdSizeWithWidth(safeWidth);
             Debug.Log("Soluna banner: requesting adaptive banner, width="+safeWidth+"dp.");
             banner=new BannerView(settings.Unit(0),size,AdPosition.Top);var current=banner;
-            current.OnBannerAdLoaded+=()=>Main(()=>{if(banner!=current)return;bannerPixels=current.GetHeightInPixels();bannerVisible=wantsBanner&&!busy;if(bannerVisible)current.Show();else current.Hide();Debug.Log("Soluna banner: loaded, height="+bannerPixels+"px, visible="+bannerVisible+".");Changed?.Invoke();});
-            current.OnBannerAdLoadFailed+=error=>Main(()=>{if(banner!=current)return;Debug.LogWarning("Soluna banner: load failed; retry in 60 seconds. "+error);current.Destroy();banner=null;bannerVisible=false;bannerRetry=Time.unscaledTime+60;Changed?.Invoke();});
+            current.OnBannerAdLoaded+=()=>Main(()=>{if(banner!=current)return;bannerLoaded=true;bannerPixels=current.GetHeightInPixels();bannerVisible=wantsBanner&&!busy;if(bannerVisible)current.Show();else current.Hide();Debug.Log("Soluna banner: loaded, height="+bannerPixels+"px, visible="+bannerVisible+".");Changed?.Invoke();});
+            current.OnBannerAdLoadFailed+=error=>Main(()=>{if(banner!=current)return;Debug.LogWarning("Soluna banner: load failed; retry in 60 seconds. "+error);current.Destroy();banner=null;bannerVisible=bannerLoaded=false;bannerRetry=Time.unscaledTime+60;Changed?.Invoke();});
             current.OnAdFullScreenContentOpened+=()=>Main(BeginFullScreen);
             current.OnAdFullScreenContentClosed+=()=>Main(EndFullScreen);
             current.LoadAd(new AdRequest());
@@ -149,8 +160,8 @@ namespace Soluna
         }
         void LoadInterstitial()
         {
-            if(loadingInterstitial||!sdkReady||!ConsentInformation.CanRequestAds()||!SolunaAdPolicy.CompletionEligible(CurrentLevel))return;loadingInterstitial=true;
-            InterstitialAd.Load(settings.Unit(1),new AdRequest(),(ad,error)=>Main(()=>{loadingInterstitial=false;interstitialRetry=Time.unscaledTime+60;if(error!=null||ad==null){ad?.Destroy();return;}interstitial=ad;interstitialLoaded=Time.unscaledTime;}));
+            if(loadingInterstitial||!sdkReady||!ConsentInformation.CanRequestAds()||interstitial!=null)return;loadingInterstitial=true;AdStatus("Preloading completion ad");
+            InterstitialAd.Load(settings.Unit(1),new AdRequest(),(ad,error)=>Main(()=>{loadingInterstitial=false;interstitialRetry=Time.unscaledTime+60;if(this==null){ad?.Destroy();return;}if(error!=null||ad==null){ad?.Destroy();AdStatus("Completion ad load failed; retry in 60 seconds. "+error);return;}interstitial=ad;interstitialLoaded=Time.unscaledTime;AdStatus("Completion ad ready");}));
         }
         void LoadReward(int slot)
         {
@@ -168,32 +179,42 @@ namespace Soluna
         public bool ShowReward(RewardPlacement placement,Action<bool> done)
         {
             if(!RewardReady(placement))return false;
-            bool granted=false,finished=false;
+            bool granted=false,finished=false,shown=false;
             Action grant=()=>{if(granted)return;granted=true;SolunaHintWallet.GrantReward();Changed?.Invoke();};
-            Action finish=()=>{if(finished)return;finished=true;lastRewardAt=Time.unscaledTime;LastFullscreenAt=Time.realtimeSinceStartupAsDouble;EndFullScreen();done?.Invoke(granted);};
+            Action finish=()=>{if(finished)return;finished=true;cadence.FullscreenClosed(Time.realtimeSinceStartupAsDouble,shown);EndFullScreen();done?.Invoke(granted);};
             BeginFullScreen();
 #if UNITY_EDITOR
-            editorReward=earned=>{if(earned)grant();finish();};ShowEditorAd();
+            editorReward=earned=>{shown=true;if(earned)grant();finish();};ShowEditorAd();
 #else
             int slot=(int)placement;var ad=rewards[slot];rewards[slot]=null;
-            ad.OnAdFullScreenContentClosed+=()=>Main(()=>{finish();ad.Destroy();LoadReward(slot);});
+            ad.OnAdFullScreenContentOpened+=()=>Main(()=>shown=true);
+            ad.OnAdFullScreenContentClosed+=()=>Main(()=>{shown=true;finish();ad.Destroy();LoadReward(slot);});
             ad.OnAdFullScreenContentFailed+=error=>Main(()=>{finish();ad.Destroy();LoadReward(slot);});
-            ad.Show(reward=>Main(grant));
+            try{ad.Show(reward=>Main(grant));}catch(Exception error){AdStatus("Rewarded ad failed to open. "+error.Message);finish();ad.Destroy();LoadReward(slot);}
 #endif
             return true;
         }
         public void ShowCompletion(int level,Action closed)
         {
-            if(level!=CurrentLevel||!SolunaAdPolicy.CanShowCompletion(level,busy,true,Time.realtimeSinceStartupAsDouble,LastFullscreenAt,false)){closed?.Invoke();return;}
+            if(level!=CurrentLevel){closed?.Invoke();return;}
+            cadence.RecordCompletion();
+            if(!SolunaAdPolicy.CanShowCompletion(level,busy,true,Time.realtimeSinceStartupAsDouble,LastFullscreenAt,false,CompletionsSinceFullscreen))
+            {AdStatus("Completion ad not due; wins="+CompletionsSinceFullscreen);closed?.Invoke();return;}
 #if UNITY_EDITOR
-            if(SimulateUnavailable){closed?.Invoke();return;}BeginFullScreen();editorInterstitial=true;editorClosed=()=>{LastFullscreenAt=Time.realtimeSinceStartupAsDouble;closed?.Invoke();};ShowEditorAd();
+            if(SimulateUnavailable){AdStatus("Completion ad unavailable; retry next completion");closed?.Invoke();return;}
+            BeginFullScreen();editorInterstitial=true;editorClosed=()=>{cadence.FullscreenClosed(Time.realtimeSinceStartupAsDouble,true);closed?.Invoke();};ShowEditorAd();
 #else
-            if(!sdkReady||!ConsentInformation.CanRequestAds()||interstitial==null||!interstitial.CanShowAd()){closed?.Invoke();return;}
-            var ad=interstitial;interstitial=null;bool finished=false;BeginFullScreen();
-            Action finish=()=>{if(finished)return;finished=true;LastFullscreenAt=Time.realtimeSinceStartupAsDouble;EndFullScreen();ad.Destroy();LoadInterstitial();closed?.Invoke();};
-            ad.OnAdFullScreenContentClosed+=()=>Main(finish);ad.OnAdFullScreenContentFailed+=error=>Main(finish);ad.Show();
+            if(!sdkReady||!ConsentInformation.CanRequestAds()||interstitial==null||!interstitial.CanShowAd())
+            {AdStatus("Completion ad unavailable; opportunity stays due for next completion");if(interstitial!=null){interstitial.Destroy();interstitial=null;}if(Time.unscaledTime>=interstitialRetry)LoadInterstitial();closed?.Invoke();return;}
+            var ad=interstitial;interstitial=null;bool finished=false,shown=false;BeginFullScreen();
+            Action finish=()=>{if(finished)return;finished=true;cadence.FullscreenClosed(Time.realtimeSinceStartupAsDouble,shown);EndFullScreen();ad.Destroy();LoadInterstitial();closed?.Invoke();};
+            ad.OnAdFullScreenContentOpened+=()=>Main(()=>{shown=true;AdStatus("Completion ad opened");});
+            ad.OnAdFullScreenContentClosed+=()=>Main(()=>{shown=true;finish();});
+            ad.OnAdFullScreenContentFailed+=error=>Main(()=>{AdStatus("Completion ad failed to open; opportunity stays due. "+error);finish();});
+            try{ad.Show();}catch(Exception error){AdStatus("Completion ad failed to open; retry next completion. "+error.Message);finish();}
 #endif
         }
+
         void BeginFullScreen(){if(busy)return;busy=true;oldAudioPause=AudioListener.pause;AudioListener.pause=true;banner?.Hide();Changed?.Invoke();}
         void EndFullScreen(){busy=false;AudioListener.pause=oldAudioPause;RefreshBanner();Changed?.Invoke();}
 #if UNITY_EDITOR

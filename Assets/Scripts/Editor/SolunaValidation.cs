@@ -77,7 +77,7 @@ namespace Soluna.Editor
             Check(levels.Where(l=>l.id>=211&&l.id<=220).Count(l=>l.size==6)==10,"Compact Interlude must have ten 6x6 boards.");
             Check(levels.Where(l=>l.id>=221&&l.id<=260).Count(l=>l.size==8)==40,"Levels 221-260 must have forty 8x8 boards.");
             Check(!SolunaAdPolicy.Eligible(4)&&SolunaAdPolicy.Eligible(5),"Hint credit threshold changed.");
-            Check(SolunaAdPolicy.BannerEligible(1)&&!SolunaAdPolicy.CompletionEligible(5)&&SolunaAdPolicy.CompletionEligible(6),"Ad placements changed.");
+            Check(SolunaAdPolicy.BannerEligible(1)&&!SolunaAdPolicy.CompletionEligible(1)&&SolunaAdPolicy.CompletionEligible(2),"Ad placements changed.");
             Check(!SolunaAdPolicy.CanShowCompletion(6,false,true,59,0,false)&&SolunaAdPolicy.CanShowCompletion(6,false,true,60,0,false),"Fullscreen gap lost.");
             var config=SolunaAdsConfig.Load();
             Check(!config.useTestAds&&config.iosUseTestAds,"Platform advertising configuration changed.");
@@ -122,6 +122,7 @@ namespace Soluna.Editor
                 // The editor UMP stub logs a stack on every UI refresh. Keep the
                 // synchronous test quiet; assertions still throw on any failure.
                 Debug.unityLogger.logEnabled=false;
+                for(int id=1;id<=count;id++)PlayerPrefs.SetInt(SolunaGame.SavePrefix+"Complete."+id,1);
                 typeof(SolunaGame).GetProperty("SelectedDailyDate").SetValue(null,null);
                 PlayerPrefs.SetInt(SolunaGame.SavePrefix+"Complete.10",0);Check(!SolunaGame.Unlocked(11),"Level 11 unlocked before level 10.");
                 PlayerPrefs.SetInt(SolunaGame.SavePrefix+"Complete.10",1);Check(SolunaGame.Unlocked(11),"Existing level-10 win did not unlock level 11.");
@@ -162,10 +163,10 @@ namespace Soluna.Editor
                         Func<int,Button> cellButton=i=>buttons.First(b=>b.name=="R"+(i/n+1)+" C"+(i%n+1));
                         foreach(var link in game.Puzzle.Level.links.Where(l=>l.b-l.a==n&&game.Puzzle.IsGiven(l.a)))
                         {
-                            var fixedText=cellButton(link.a).GetComponentsInChildren<Text>(true).First(t=>t.text=="FIXED").rectTransform;
-                            float labelBottom=fixedText.anchoredPosition.y-fixedText.rect.height/2;
-                            float linkTop=-800f/n/2+(n>=8?36:42)/2f;
-                            Check(labelBottom>=linkTop,"Vertical link obscures fixed label at level "+id);
+                            var fixedText=cellButton(link.a).GetComponentsInChildren<SolunaUiGraphic>(true).First(g=>g.name=="Fixed clue dot").rectTransform;
+                            float labelBottom=fixedText.parent.GetComponent<RectTransform>().anchoredPosition.y-fixedText.rect.height/2;
+                            float linkTop=-800f/n/2+(n>=8?40:46)/2f;
+                            Check(labelBottom>=linkTop,"Vertical link obscures fixed clue dot at level "+id);
                         }
                         if(id==151)
                         {
@@ -247,13 +248,21 @@ namespace Soluna.Editor
                 try
                 {
                     var game=home.AddComponent<SolunaGame>();game.Build(false);
-                    Check(home.GetComponentsInChildren<Button>(true).Count(b=>b.name.StartsWith("Level ")&&b.name.EndsWith(" button"))==count,"Landing chooser lost levels.");
+                    Check(home.GetComponentsInChildren<Button>(true).Count(b=>b.name.StartsWith("Level ")&&b.name.EndsWith(" button"))==50,"Landing road must contain exactly fifty levels.");
+                    for(int phase=0;phase<10;phase++)
+                    {
+                        Check(game.SelectPhase(phase),"Completed phase cannot be browsed.");
+                        Check(home.GetComponentsInChildren<Button>().Count(b=>b.name.StartsWith("Level ")&&b.name.EndsWith(" button"))==50,"Phase road contains the wrong level count.");
+                        Check(home.GetComponentsInChildren<Button>().Any(b=>b.name=="Level "+SolunaPhases.First(phase)+" button"),"Phase first level missing.");
+                        Check(home.GetComponentsInChildren<Button>().Any(b=>b.name=="Level "+SolunaPhases.Last(phase)+" button"),"Phase final level missing.");
+                    }
                     var scroll=home.GetComponentInChildren<ScrollRect>();
                     var tile=home.GetComponentsInChildren<Button>(true).First(b=>b.name=="Level "+count+" button").GetComponent<RectTransform>();
                     game.ScrollToCurrent();Canvas.ForceUpdateCanvases();
                     var bounds=RectTransformUtility.CalculateRelativeRectTransformBounds(scroll.viewport,tile);
                     Check(bounds.min.y<scroll.viewport.rect.yMax&&bounds.max.y>scroll.viewport.rect.yMin,"Last level is not reachable in chooser.");
                     Render(game,"Docs/Previews/home.png");
+                    game.SelectPhase(0);Render(game,"Docs/Previews/home-phase-1.png");
                 }
                 finally{UnityEngine.Object.DestroyImmediate(home);}
                 File.AppendAllText("Docs/unity-validation.txt","PASS: all "+count+" levels solved through UI buttons; fixed clues, undoable Clear, saved-board resume, paid/repeated hints, completion, next-level unlocks, clean replay, and chooser access to level "+count+". Pattern, budget and path chapters exercise hint credit charges, free repeats and visible explanations; all strategy help checked. Representative portrait previews rendered.\n");
@@ -275,7 +284,7 @@ namespace Soluna.Editor
             }
         }
         [Serializable] private sealed class Pref{public bool exists;public string text;public int number;public float real;}
-        private static void Render(SolunaGame game,string path)
+        internal static void Render(SolunaGame game,string path)
         {
             var canvas=game.GetComponentInChildren<Canvas>();var cameraObj=new GameObject("Preview camera");var camera=cameraObj.AddComponent<Camera>();
             var target=new RenderTexture(1000,1800,24);var before=RenderTexture.active;

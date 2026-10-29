@@ -38,8 +38,17 @@ namespace Soluna
                 }
             }
         }
-        private static Vector2 MoonPoint(float t,float r,bool inner)
-        {float a=Mathf.PI/2+Mathf.PI*t;return new Vector2((inner?.22f:-1)*Mathf.Sin(Mathf.PI*t)*r,Mathf.Sin(a)*r);}
+        public static Vector2 MoonPoint(float t,float r,bool inner)
+        {
+            // Intersect two circles at the same tips. The inner arc curves INTO
+            // the disc, leaving an open crescent rather than a filled half-disc.
+            float tipY=Mathf.Sqrt(.75f),offset=.65f;
+            float innerRadius=Mathf.Sqrt(.15f*.15f+.75f);
+            float start=inner?Mathf.Atan2(tipY,-.15f):Mathf.PI/3;
+            float angle=Mathf.Lerp(start,2*Mathf.PI-start,t);
+            float radius=inner?innerRadius:1;
+            return new Vector2((inner?offset:0)+Mathf.Cos(angle)*radius+.23f,Mathf.Sin(angle)*radius)*r;
+        }
         private void Quad(VertexHelper vh,Vector2 a,Vector2 b,Vector2 c,Vector2 d)
         {int i=vh.currentVertCount;vh.AddVert(a,color,Vector2.zero);vh.AddVert(b,color,Vector2.zero);vh.AddVert(c,color,Vector2.zero);vh.AddVert(d,color,Vector2.zero);vh.AddTriangle(i,i+1,i+2);vh.AddTriangle(i,i+2,i+3);}
     }

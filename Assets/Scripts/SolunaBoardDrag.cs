@@ -14,6 +14,7 @@ namespace Soluna
         private int? pointer;
         private Vector2 previous;
         private int paintValue;
+        public bool IsPainting=>pointer.HasValue;
         public void Configure(SolunaPuzzle puzzle,float span,Func<bool> allowed,Action changed)
         {this.puzzle=puzzle;this.span=span;this.allowed=allowed;this.changed=changed;}
         public void Begin(int pointerId,Vector2 pressPosition,Vector2 position,Camera camera)

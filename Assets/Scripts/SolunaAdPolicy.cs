@@ -7,14 +7,24 @@ namespace Soluna
     {
         public const int FirstAdLevel=5; // Rewarded hints retain their existing threshold.
         public const int FirstBannerLevel=1;
-        public const int FirstCompletionLevel=6;
+        public const int FirstCompletionLevel=2;
         public const int RewardCredits=3;
         public const double InterstitialGapSeconds=60;
         public static bool Eligible(int level)=>level>=FirstAdLevel;
         public static bool BannerEligible(int level)=>level>=FirstBannerLevel;
         public static bool CompletionEligible(int level)=>level>=FirstCompletionLevel;
-        public static bool CanShowCompletion(int level,bool busy,bool available,double now,double lastFullscreen,bool alreadyHandled)
-            =>CompletionEligible(level)&&!busy&&available&&!alreadyHandled&&now-lastFullscreen>=InterstitialGapSeconds;
+        public const int CompletionInterval=2;
+        public static bool CanShowCompletion(int level,bool busy,bool available,double now,double lastFullscreen,bool alreadyHandled,int completedSinceFullscreen=0)
+            =>CompletionEligible(level)&&!busy&&available&&!alreadyHandled&&(now-lastFullscreen>=InterstitialGapSeconds||completedSinceFullscreen>=CompletionInterval);
+    }
+    public sealed class SolunaCompletionCadence
+    {
+        public int CompletedSinceFullscreen {get;private set;}
+        public double LastFullscreenAt {get;private set;}
+        public SolunaCompletionCadence(double startedAt=0){LastFullscreenAt=startedAt;}
+        public void RecordCompletion(){CompletedSinceFullscreen++;}
+        public void FullscreenClosed(double now,bool shown)
+        {if(!shown)return;LastFullscreenAt=now;CompletedSinceFullscreen=0;}
     }
     public static class SolunaHintWallet
     {

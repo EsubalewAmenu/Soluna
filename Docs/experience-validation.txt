@@ -1,0 +1,1 @@
+PASS: 14 Play-mode checks: silent cell taps, row and column chimes, no repeated unchanged-line chime, mute, puzzle celebration, four/five offline boundary, persisted count, visible gate, Back protection, failed Retry recovery, successful Retry dismissal. Player preferences restored on exit.

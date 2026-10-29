@@ -11,7 +11,7 @@ namespace Soluna
         public static bool Haptics {get=>PlayerPrefs.GetInt(Prefix+"Haptics",0)==1;set{PlayerPrefs.SetInt(Prefix+"Haptics",value?1:0);PlayerPrefs.Save();}}
         public static bool Motion {get=>PlayerPrefs.GetInt(Prefix+"Motion",1)==1;set{PlayerPrefs.SetInt(Prefix+"Motion",value?1:0);PlayerPrefs.Save();}}
         private AudioSource source;
-        private AudioClip placement,completion;
+        private AudioClip lineCompletion,completion;
         private readonly Dictionary<RectTransform,float> pops=new Dictionary<RectTransform,float>();
         private readonly List<RectTransform> finished=new List<RectTransform>();
         public int ActiveAnimations=>pops.Count;
@@ -20,7 +20,7 @@ namespace Soluna
             if(source!=null)return;
             source=gameObject.AddComponent<AudioSource>();source.playOnAwake=false;source.spatialBlend=0;source.volume=.23f;
             if(FindFirstObjectByType<AudioListener>()==null)gameObject.AddComponent<AudioListener>();
-            placement=Tone("Symbol placement",new[]{659f,880f},.075f);
+            lineCompletion=Tone("Line balanced",new[]{659.25f,880f},.11f);
             completion=Tone("Puzzle complete",new[]{523.25f,659.25f,783.99f,1046.5f},.13f);
         }
         private static AudioClip Tone(string name,float[] notes,float duration)
@@ -36,8 +36,9 @@ namespace Soluna
         public void Place(RectTransform symbol)
         {
             Pop(symbol);
-            if(Application.isPlaying&&Sound){EnsureAudio();source.PlayOneShot(placement);}
         }
+        public void LineComplete()
+        {if(Application.isPlaying&&Sound){EnsureAudio();source.PlayOneShot(lineCompletion);}}
         public void Complete(IEnumerable<RectTransform> soluna,RectTransform status)
         {
             float delay=0;foreach(var symbol in soluna){Pop(symbol,delay);delay+=.035f;}Pop(status,.05f);
@@ -65,6 +66,6 @@ namespace Soluna
             }
             foreach(var rect in finished)pops.Remove(rect);
         }
-        private void OnDestroy(){if(placement!=null)Destroy(placement);if(completion!=null)Destroy(completion);}
+        private void OnDestroy(){if(lineCompletion!=null)Destroy(lineCompletion);if(completion!=null)Destroy(completion);}
     }
 }

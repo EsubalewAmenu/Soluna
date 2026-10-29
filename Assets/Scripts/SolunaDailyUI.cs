@@ -17,7 +17,7 @@ namespace Soluna
             var shade=Box(name,page,Vector2.zero,Vector2.zero);
             shade.anchorMin=Vector2.zero;shade.anchorMax=Vector2.one;shade.offsetMin=shade.offsetMax=Vector2.zero;
             shade.gameObject.AddComponent<Image>().color=new Color(.10f,.08f,.15f,.82f);
-            var panel=Box("Panel",shade,size,Vector2.zero);panel.gameObject.AddComponent<Image>().color=Paper;
+            var panel=Box("Panel",shade,size,Vector2.zero);Surface(panel,Paper);
             timerModals.RemoveAll(m=>m==null);timerModals.Add(shade.gameObject);
             return shade.gameObject;
         }
@@ -46,9 +46,9 @@ namespace Soluna
                 var date=calendarMonth.AddDays(day-1);int slot=offset+day-1;
                 var rect=Box("Day "+SolunaDaily.Stamp(date),panel,new Vector2(98,84),new Vector2((slot%7-3)*110,235-slot/7*94));
                 bool done=SolunaDaily.Completed(date),today=date==DateTime.Today;
-                rect.gameObject.AddComponent<Image>().color=done?new Color(.89f,.84f,.98f):Color.white;
+                Surface(rect,done?SolunaTheme.Subtle:SolunaTheme.Surface,16);
                 Label(day.ToString(),rect,27,new Vector2(90,40),new Vector2(0,done?15:0),date>DateTime.Today?Color.gray:Ink);
-                if(done){var sun=Box("Completed sun",rect,new Vector2(30,24),new Vector2(0,-20));sun.gameObject.AddComponent<CelestialGraphic>().color=Accent;}
+                if(done){var sun=Box("Completed sun",rect,new Vector2(30,24),new Vector2(0,-20));SolunaTheme.Bind(sun.gameObject.AddComponent<CelestialGraphic>(),SolunaTheme.Sun,true);}
                 if(today){var outline=rect.gameObject.AddComponent<Outline>();outline.effectColor=Accent;outline.effectDistance=new Vector2(3,-3);}
             }
             Label("Sun = completed · Outline = today\nOpening catalog rotates every "+SolunaDaily.PoolSize+" days.",panel,23,new Vector2(800,80),new Vector2(0,-315),Ink);
@@ -60,10 +60,17 @@ namespace Soluna
         {
             if(ads.Busy||settingsOverlay!=null)return;
             settingsOverlay=Modal("Settings",new Vector2(850,1240));var panel=settingsOverlay.transform.Find("Panel");
-            Label("Make it yours",panel,43,new Vector2(750,70),new Vector2(0,455),Accent);
+            Label("Make it yours",panel,43,new Vector2(750,70),new Vector2(0,540),Accent);
+            Button theme=null;
+            theme=PanelButton(panel,"Dark mode · "+(SolunaTheme.Dark?"On":"Off"),new Vector2(650,65),new Vector2(0,455),()=>{
+                SolunaTheme.Dark=!SolunaTheme.Dark;
+                foreach(var binding in GetComponentsInChildren<SolunaThemeColor>(true))binding.Apply();
+                if(Puzzle!=null)Refresh();
+                theme.GetComponentInChildren<Text>().text="Dark mode · "+(SolunaTheme.Dark?"On":"Off");
+            },Color.white);
             Button sound=null,haptics=null,motion=null;
-            sound=PanelButton(panel,"Sound · "+(SolunaFeedback.Sound?"On":"Off"),new Vector2(650,75),new Vector2(0,350),()=>{
-                SolunaFeedback.Sound=!SolunaFeedback.Sound;sound.GetComponentInChildren<Text>().text="Sound · "+(SolunaFeedback.Sound?"On":"Off");
+            sound=PanelButton(panel,"Completion sounds · "+(SolunaFeedback.Sound?"On":"Off"),new Vector2(650,75),new Vector2(0,350),()=>{
+                SolunaFeedback.Sound=!SolunaFeedback.Sound;sound.GetComponentInChildren<Text>().text="Completion sounds · "+(SolunaFeedback.Sound?"On":"Off");
             },Color.white);
             haptics=PanelButton(panel,"Completion haptics · "+(SolunaFeedback.Haptics?"On":"Off"),new Vector2(650,75),new Vector2(0,250),()=>{
                 SolunaFeedback.Haptics=!SolunaFeedback.Haptics;haptics.GetComponentInChildren<Text>().text="Completion haptics · "+(SolunaFeedback.Haptics?"On":"Off");
@@ -90,9 +97,12 @@ namespace Soluna
 #else
             const float footerY=-355,doneY=-445;
 #endif
-            Label("Local time · At most one reminder a day",panel,22,new Vector2(750,45),new Vector2(0,footerY),Ink);
+            privacy=PanelButton(panel,"Ad privacy",new Vector2(650,60),new Vector2(0,footerY),()=>ads.ShowPrivacyOptions(text=>{
+                if(reminderDescription!=null)reminderDescription.text=text;
+            }),Color.white);
+            privacy.gameObject.SetActive(ads.PrivacyRequired);
             var reset=PanelButton(panel,"Reset progress",new Vector2(650,65),new Vector2(0,doneY-20),ConfirmResetProgress,Color.white);
-            reset.GetComponentInChildren<Text>().color=new Color(.72f,.16f,.24f);
+            SolunaTheme.Bind(reset.GetComponentInChildren<Text>(),new Color(.72f,.16f,.24f),true);
             PanelButton(panel,"Done",new Vector2(400,65),new Vector2(0,-565),()=>Destroy(settingsOverlay),Color.white);
             RefreshReminderSettings();
         }

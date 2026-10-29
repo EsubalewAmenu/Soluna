@@ -45,9 +45,11 @@ There is no additional requirement that rows or columns be different. The boards
 
 ## Controls and retained features
 
-Tap cycles **empty → sun → moon → empty**. Gray cells labeled FIXED are immutable. Drag paints the next value from the starting cell across editable cells; one Undo reverses the whole stroke. Undo and undoable Clear stay free. Clear keeps clues.
+The home screen presents ten winding, 50-level phase roads. Complete all levels in a phase to unlock the next key; previous phases remain available for replay. The phase-key button opens the ten-phase overview.
 
-Hints highlight a faded symbol and explain a deduction from the rules, without using the stored solution or changing the board. Incorrect and contradictory boards receive free guidance. Repeated hints on an unchanged board are free. Levels 1–4 have free hints; from level 5 a new actionable hint costs one credit. Voluntary rewarded ads grant three credits. Banners begin at level 1; completion interstitials begin at level 6 with a 60-second fullscreen gap. Consent/privacy UI and native ad integrations remain. Android release builds use the supplied **production AdMob app and unit IDs**. Editor and development builds use Google test units; iOS remains in test mode pending separate iOS IDs. [Ad configuration](Docs/Ads.md).
+Tap cycles **empty → sun → moon → empty**. Fixed clues use a subtle tinted cell and a small corner dot. Symbols use 84% cell bounds, giving 8×8 boards larger suns and crescents. Drag paints the next value from the starting cell across editable cells; one Undo reverses the whole stroke. Undo and undoable Clear stay free. Clear keeps clues. Rule conflicts appear after a 0.65-second pause, avoiding red flashes during a quick sun-to-moon cycle or an active drag. Hints can check errors immediately. Android Back/Escape dismisses the top modal, then returns gameplay to Home. Vector action icons, a crescent moon, larger link signs and visual rule cards keep the controls readable.
+
+Hints highlight a faded symbol and explain a deduction from the rules, without using the stored solution or changing the board. Incorrect and contradictory boards receive free guidance. Repeated hints on an unchanged board are free. Levels 1–4 have free hints; from level 5 a new actionable hint costs one credit. Voluntary rewarded ads grant three credits. Banners begin at level 1. Completion interstitials are eligible from level 2 when either 60 seconds have passed since the last shown fullscreen ad OR two levels have been completed. An unavailable or failed ad retains the due opportunity for the next completion; gameplay never waits for a load. Consent/privacy UI and native ad integrations remain. Android release builds use the supplied **production AdMob app and unit IDs**. Editor and development builds use Google test units; iOS remains in test mode pending separate iOS IDs. [Ad configuration](Docs/Ads.md).
 
 Saved boards, revision checking, level unlocking, replay, stars, best times, audio, animation, optional haptics, settings, native sharing, reminder scheduling, and the daily calendar/streak systems remain. Soluna uses its own save namespace. Daily mode currently rotates the 500 campaign boards, repeating every 500 days; a separately authored daily catalog is future work.
 
@@ -57,7 +59,7 @@ Sharing omits a store link until a new destination is configured. Android/iOS bu
 
 Run `python3 Tools/Authoring/generate_opening.py` to deterministically regenerate the 10 levels and detailed design document. The independent Python search checks exactly one solution and a complete walkthrough using direct rule deductions. `soluna_line_logic.py` independently enumerates legal line patterns for Candidate Lines; these sets and all new walkthrough steps are compared with the C# implementation. `soluna_group_logic.py` independently verifies linked-group budgets and anchored paths for levels 261 onward. Human difficulty calibration remains pending. `python3 Tools/Authoring/generate_identity.py` regenerates the geometric icons.
 
-Unity menu **Tools → Soluna → Validate Campaign** independently checks every level using the runtime C# rules and exercises immutable clues, cycle/Undo/Clear, drag, saves, conflicts, hints, ad policy, and daily rotation. **Preview and Check Campaign Screens** additionally solves all 500 boards through their actual UI buttons and renders representative portrait previews. Test preferences are restored afterward.
+Unity menu **Tools → Soluna → Validate Campaign** independently checks every level using the runtime C# rules and exercises immutable clues, cycle/Undo/Clear, drag, saves, conflicts, hints, ad policy, and daily rotation. **Preview and Check Campaign Screens** additionally solves all 500 boards through their actual UI buttons and renders representative portrait previews. Test preferences are restored afterward. **Preview Redesign** checks phase keys, crescent geometry, visual help, icons, feedback timing, ad cadence and banner restoration. **Start Navigation Check** / **Finish Navigation Check** verify Back through the live input system without retaining test progress.
 
 For a closed project:
 
@@ -69,3 +71,13 @@ Unity -batchmode -projectPath "$PWD" \
 Run `python3 Tools/Authoring/check_runtime.py` to check the actual C# puzzle engine with the Unity-bundled .NET compiler, using only file-loading shims. This path does not require an editor license. Results are in `Docs/runtime-validation.txt`.
 
 Reports are in `Docs/opening-validation.json` and `Docs/unity-validation.txt` when Unity validation has run. Preview PNGs are in `Docs/Previews/`.
+
+### Themes, completion audio, and connectivity
+
+Home, gameplay, rules, calendar and settings share one violet/sun-gold palette. Settings → Dark mode switches the whole interface immediately and saves the preference. Continue, Daily Orbit and Calendar share one compact home row. Ad privacy is available in Settings when the consent SDK requires it.
+
+Cell taps are silent. Newly valid, filled rows and columns play a short chime; the final move plays the level celebration instead. Settings → Completion sounds mutes both. Motion and completion haptics remain independent.
+
+After five consecutive offline level completions, a saved-progress dialog requires internet and offers Retry connection. A bounded HTTPS connectivity check verifies an actual 204 response, with a second endpoint as fallback; Wi-Fi availability alone is insufficient. The counter survives app restarts. A successful check clears the counter and resumes ad preloading. Ad no-fill alone never triggers this dialog.
+
+Verification: `Tools → Soluna → Preview Redesign` checks both themes and captures portraits. `Tools → Soluna → Check Themes Sound and Connection` tests actual AudioSource/coroutine/UI behavior in Play mode with deterministic online/offline outcomes and restores player preferences. `python3 Tools/Authoring/check_runtime.py` checks all 500 puzzles and the five-level policy. Test airplane mode and restored Wi-Fi/mobile data on a phone before release.
