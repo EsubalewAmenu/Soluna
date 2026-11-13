@@ -184,13 +184,14 @@ public static class RuntimeChecks
         resumed.Retried(true);Check(!resumed.RequiresConnection&&resumed.OfflineCompletions==0,"Successful retry must clear the gate");
         resumed.Completed(false);resumed.Completed(true);Check(resumed.OfflineCompletions==0,"Online completion resets consecutive offline count");
         Check(new SolunaConnectionPolicy(-2).OfflineCompletions==0,"Corrupt negative offline count");
-        var config=SolunaAdsConfig.Load();Check(!config.useTestAds&&config.iosUseTestAds,"Production/test platform settings");
+        var config=SolunaAdsConfig.Load();Check(!config.useTestAds&&!config.iosUseTestAds,"Production/test platform settings");
         string[] units={"ca-app-pub-8011674951494696/4291484168","ca-app-pub-8011674951494696/1565460508","ca-app-pub-8011674951494696/6339063005"};
         for(int placement=0;placement<3;placement++)
         {
             Check(config.ResolveUnit(placement,false,false)==units[placement],"Production unit mismatch");
             Check(config.ResolveUnit(placement,false,true).Contains("3940256099942544"),"Development test unit");
-            Check(config.ResolveUnit(placement,true,false).Contains("3940256099942544"),"iOS test unit");
+            Check(config.ResolveUnit(placement,true,false)==new[]{"ca-app-pub-8011674951494696/8533271063","ca-app-pub-8011674951494696/2291442130","ca-app-pub-8011674951494696/3807557992"}[placement],"iOS production unit");
+            Check(config.ResolveUnit(placement,true,true).Contains("3940256099942544"),"iOS development test unit");
             Check(config.Unit(placement)==units[placement],"Android release selection");
         }
         UnityEngine.Debug.isDebugBuild=true;Check(config.Unit(0).Contains("3940256099942544"),"Development flag ignored");

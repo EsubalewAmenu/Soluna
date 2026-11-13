@@ -1,0 +1,39 @@
+{
+  "status": "SUBMITTED_WAITING_FOR_REVIEW",
+  "name": "Soluna: Sun & Moon Logic",
+  "subtitle": "500 puzzles. Find your balance",
+  "primaryLanguage": "en-US",
+  "bundleId": "com.herma.solunagame",
+  "sku": "soluna-ios",
+  "supportEmail": "datascienceplc@gmail.com",
+  "supportUrl": "https://datascienceplc.com/contact/",
+  "privacyPolicyUrl": "https://datascienceplc.com/privacy-policy",
+  "primaryCategory": "Games",
+  "subcategory": "Puzzle",
+  "keywords": "sun,moon,logic,puzzle,balance,brain,grid,daily,relaxing,deduction",
+  "promotionalText": "Find your balance with 500 handcrafted logic puzzles, daily challenges, clear hints, and a calm light or dark theme.",
+  "description": "Find the balance between sun and moon in Soluna.\n\nFill each grid using a few clear rules: every row and column needs equal suns and moons, no three identical symbols can appear consecutively, = means matching neighbors, and × means different neighbors.\n\n500 PUZZLES, ONE JOURNEY\nProgress through ten phases of 50 levels on 4×4, 6×6, and 8×8 boards. Each puzzle has one solution, with challenges that grow from simple deductions to linked chains and line patterns.\n\nPLAY AT YOUR OWN PACE\nTap to cycle symbols or drag to fill several cells. Undo moves, clear editable cells while keeping fixed clues, and return to your saved board. Collect stars and replay puzzles to improve your best results.\n\nUNDERSTAND THE LOGIC\nVisual rules explain the essentials. Hints explain deductions and preview your next move. Early hints are free; later hints use credits, with optional rewarded ads available for more.\n\nA DAILY MOMENT OF BALANCE\nEnjoy daily challenges, a calendar, and streaks. Choose light or dark mode and adjust completion sounds, animations, and haptics.\n\nSoluna contains banner and level-completion ads, plus optional rewarded ads for hint credits. An internet connection is required to continue after five consecutive offline puzzle completions.",
+  "testFlight": {
+    "feedbackEmail": "datascienceplc@gmail.com",
+    "betaDescription": "Test Soluna's 500-level sun-and-moon logic campaign, daily puzzles, explained hints, saved progress, and light/dark themes.",
+    "whatToTest": "Test 4×4, 6×6, and 8×8 boards; quick sun-to-moon taps; Undo and Clear; hint credits and rewarded ads; phase unlocks; daily calendar; saved progress after relaunch; light/dark mode; row/column and level-completion sounds; banners and completion ads; and the connection Retry dialog after five offline completions."
+  },
+  "reviewNotes": "No account or sign-in is required. Tap empty cells to cycle sun, moon, and empty. Fixed clues have a corner dot. Each row/column must balance suns and moons, no three alike are allowed, and adjacent = / × signs constrain symbols. The campaign contains 500 levels in ten sequential phases. Progress is stored locally. Rewarded ads optionally grant hint credits. After five consecutive offline completions a connection Retry dialog appears; connect to the internet to continue.",
+  "pending": [
+    "Apple App Review decision",
+    "Add intended TestFlight testers to Soluna Internal group",
+    "Verify EU trader account status for EU availability"
+  ],
+  "appleAppId": "6833740707",
+  "version": "1.0.2",
+  "build": "1",
+  "screenshots": {
+    "iPhone": "4 uploaded at 1206x2622",
+    "iPad": "4 uploaded at 2048x2732"
+  },
+  "distributionBuild": "1.0.2 (1) selected and saved",
+  "submissionStatus": "1.0.2 (1): Waiting for Review",
+  "privacyStatus": "Published with user-approved legal declaration; Device ID tracking disclosed",
+  "submissionId": "4e977020-88f7-4107-bdb3-5bde40e1564a",
+  "releaseMode": "Automatically release after Apple approval"
+}
